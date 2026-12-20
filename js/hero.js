@@ -26,7 +26,7 @@
   if (scene) {
     // [foto, encuadre en computadora, encuadre en celular] para no cortar cabezas
     const PH = [['photo-1674269695547-6e7419ef7751', '50% 30%', '62% 30%'], ['photo-1562237553-36ad661d6f2c', '50% 55%', '50% 50%'], ['photo-1612438137269-70c848e102e1', '50% 30%', '55% 40%'],
-      ['photo-1656988826404-bbb5ccb779bc', '50% 62%', '40% 55%'], ['photo-1744301062835-b5b8fd23251b', '50% 22%', '45% 25%'], ['photo-1516216628859-9bccecab13ca', '50% 18%', '50% 20%']];
+      ['photo-1656988826404-bbb5ccb779bc', '50% 62%', '40% 55%'], ['photo-1744301062835-b5b8fd23251b', '50% 10%', '45% 25%'], ['photo-1516216628859-9bccecab13ca', '50% 18%', '50% 20%']];
     const mob = matchMedia('(max-width:1199px)').matches;
     const w = Math.min(1800, Math.round(Math.max(innerWidth, 700) * Math.min(1.5, devicePixelRatio || 1) / 100) * 100);
     const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = mob ? p[2] : p[1]; scene.appendChild(im); return im; });
