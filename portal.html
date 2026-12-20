@@ -75,14 +75,14 @@ es:{skip:'Saltar al contenido',draft:'Borrador para revisión. Datos de muestra 
 Object.assign(T,(window.FH_PAGES_T||{}).portal||{});
 const DEMO={email:'',rfqs:[{ref:'RFQ-2026-0148',date:'2026-12-02',items:{en:'12 line items from BOM upload',es:'12 líneas desde la lista subida'},status:'Quoted',total:48250,quoteId:'demo',acceptUrl:'accept.html?demo=1'},{ref:'RFQ-2026-0161',date:'2026-12-16',items:{en:'Spiral wound gaskets, 4" ASME 600',es:'Empaques espirometálicos, 4" ASME 600'},status:'New',total:''}],
  orders:[{ref:'PO-77810',step:3,eta:{en:'Jan 30, 2027',es:'30 ene 2027'},docs:['MTR','CoC'],carrierStatus:'',trackingLink:'',files:[]},{ref:'PO-77792',step:4,eta:{en:'Jan 18, 2027',es:'18 ene 2027'},docs:['MTR','CoC','Packing list','Commercial invoice'],carrierStatus:{en:'In transit · Departed origin port',es:'En tránsito · Salió del puerto de origen'},trackingLink:'',files:[]}]};
-let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let L='en';try{const s=sessionStorage.getItem('fhLang');if(s&&T[s])L=s;}catch(e){}
 let token='',email='',data=null,demo=!API;
 try{token=sessionStorage.getItem('fhTok')||'';email=sessionStorage.getItem('fhEm')||'';}catch(e){}
 function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=(L==='es'?'Portal del cliente':'Client portal')+' · FH International Supply';
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  $('demoNote').hidden=!demo;if(data)draw();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(e){}render();}));
 async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json();}
 function msg(id,txt,err){$(id).textContent=txt||'';$(id).classList.toggle('err',!!err);}
 $('fEmail').addEventListener('submit',async e=>{e.preventDefault();const t=T[L]||T.en;const v=$('em').value.trim();

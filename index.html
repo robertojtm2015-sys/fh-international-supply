@@ -857,7 +857,7 @@ const CATS=["rotating-equipment", "piping-valves-fittings", "power-electrical", 
 const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 Object.assign(T,window.FH_T_EXTRA||{});
-let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let L='en';try{const s=sessionStorage.getItem('fhLang');if(s&&T[s])L=s;}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* título palabra por palabra */
@@ -883,7 +883,7 @@ function render(){const t=T[L];document.documentElement.lang=L;
 }
 /* idioma, menú, cabecera */
 document.addEventListener('click',e=>{const lt=e.target.closest('.lang-t'),lg=$('langs');if(lt){const o=lg.classList.toggle('open');lt.setAttribute('aria-expanded',o);}else if(lg.classList.contains('open')){lg.classList.remove('open');document.querySelector('.lang-t').setAttribute('aria-expanded','false');}
- const b=e.target.closest('[data-lang]');if(b){L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(x){}render();}
+ const b=e.target.closest('[data-lang]');if(b){L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(x){}render();}
  const m=e.target.closest('.burger');if(m){const o=$('nav').classList.toggle('open');m.setAttribute('aria-expanded',o);}
  if(e.target.closest('nav.main a,nav.main [data-book]')){$('nav').classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false');}});
 const navLinks=[...document.querySelectorAll('nav.main a')];

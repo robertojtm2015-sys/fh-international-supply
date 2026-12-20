@@ -48,7 +48,7 @@ en:{skip:'Skip to content',kT:'Management dashboard',kS:"Enter the private key t
  k:['Open requests','Win rate','Value won, last 12 months','Days to quote (avg.)','Unpaid invoices','Overdue','New tenders'],upd:'Updated',bad:'That key is not valid.',err:'We could not load the data. Try again in a moment.',none:'No data yet.'},
 es:{skip:'Saltar al contenido',kT:'Panel de gerencia',kS:'Escriba la clave privada para ver las cifras de FH en vivo.',kL:'Clave privada',kB:'Abrir panel',dT:'Panel de gerencia',demo:'Demo · datos de muestra',rf:'Actualizar',c1:'Solicitudes y pedidos ganados, últimos 12 meses',c2:'Monto ganado por mes (USD)',c3:'Mejores clientes por monto ganado',c4:'Proveedores mejor calificados',lg1:'Solicitudes',lg2:'Ganados',
  k:['Solicitudes abiertas','Tasa de éxito','Ganado, últimos 12 meses','Días para cotizar (prom.)','Facturas por cobrar','Vencido','Licitaciones nuevas'],upd:'Actualizado',bad:'La clave no es válida.',err:'No pudimos cargar los datos. Intente de nuevo en un momento.',none:'Todavía no hay datos.'}},(window.FH_PAGES_T||{}).dashboard||{});
-let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let L='en';try{const s=sessionStorage.getItem('fhLang');if(s&&T[s])L=s;}catch(e){}
 let key='',data=null;try{key=sessionStorage.getItem('fhKey')||'';}catch(e){}
 function demoData(){const now=new Date(),months=[];const r=[28,31,26,35,33,38,41,36,44,39,42,46],w=[9,11,8,13,12,14,15,13,17,15,16,18],v=[212,248,180,301,276,322,356,310,398,344,371,412];
  for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);const i=11-k;months.push({m:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),rfqs:r[i],won:w[i],valueWon:v[i]*1000});}
@@ -56,7 +56,7 @@ function demoData(){const now=new Date(),months=[];const r=[28,31,26,35,33,38,41
 function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=t.dT+' · FH International Supply';
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));if(data)draw();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(e){}render();}));
 const usd=n=>'$'+(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n));
 const mlab=m=>{const [y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleDateString(L==='es'?'es':L==='pt'?'pt-BR':L==='fr'?'fr':'en-US',{month:'short'});};
 function bars(el,ms){const W=640,H=240,P={l:34,r:8,t:12,b:26},max=Math.max(1,...ms.map(m=>m.rfqs));const bw=(W-P.l-P.r)/ms.length;const y=v=>H-P.b-(v/max)*(H-P.t-P.b);

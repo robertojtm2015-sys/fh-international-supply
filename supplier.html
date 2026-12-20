@@ -55,13 +55,13 @@ es:{skip:'Saltar al contenido',h:'Solicitud de precios',s:'Escriba el precio uni
  fRef:'Solicitud',fFor:'Proveedor',fDest:'Entrega en',fBy:'Fecha requerida',lt:'ej. 4 semanas',none:'Escriba al menos un precio.',err:'No pudimos enviar sus precios. Intente de nuevo en un momento.',sending:'Enviando…',demoSent:'Demo: en el sistema real estos precios entran directo a la tabla comparativa de FH.',pl:n=>'Precio unitario, línea '+n,cl:n=>'Moneda, línea '+n,ll:n=>'Plazo, línea '+n,nl:n=>'Notas, línea '+n}};
 Object.assign(T,(window.FH_PAGES_T||{}).supplier||{});
 const DEMO={ref:'RFQ-2026-0148',supplier:'Supplier A',dest:'—',needed:'—',responded:false,lines:[{line:1,desc:'Ball valve 4" ASME 600 RF, carbon steel, with MTR',qty:10,unit:'EA'},{line:2,desc:'Gate valve 2" ASME 1500 RTJ, A105',qty:4,unit:'EA'},{line:3,desc:'Seamless pipe 6" SCH 80, A106 Gr. B',qty:12,unit:'JT'},{line:4,desc:'Weld neck flange 4" ASME 600 RF, A105',qty:20,unit:'EA'}]};
-let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let L='en';try{const s=sessionStorage.getItem('fhLang');if(s&&T[s])L=s;}catch(e){}
 let data=null;
 function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=t.h+' · FH International Supply';
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
  if(data)draw();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{keep();L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{keep();L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(e){}render();}));
 function keep(){if(!data)return;data.lines.forEach((l,i)=>{const g=n=>{const el=$(n+i);return el?el.value:undefined};if($('p'+i)){l.price=g('p');l.currency=g('c');l.lead=g('l');l.notes=g('n');}});}
 function draw(){const t=T[L]||T.en;$('demoTag').hidden=!demo;$('upd').hidden=!data.responded;
  $('facts').innerHTML=[[t.fRef,data.ref],[t.fFor,data.supplier],[t.fDest,data.dest],[t.fBy,data.needed]].filter(x=>x[1]).map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('');

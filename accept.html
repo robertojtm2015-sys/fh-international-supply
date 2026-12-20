@@ -51,12 +51,12 @@ es:{skip:'Saltar al contenido',h:'Aceptar cotización',s:'Revise las líneas, po
  okT:'Gracias, recibimos su pedido',okS:'La confirmación va en camino a su correo. Puede seguir el pedido en el portal del cliente.',portal:'Abrir el portal del cliente',demoDone:'Demo: no se envió nada. En el sistema real el pedido se crea en la hoja de FH y ventas recibe aviso al instante.',nfT:'Enlace no válido',nfS:'Este enlace no es válido o venció. Responda el correo de la cotización y le ayudamos.',alT:'Esta cotización ya fue aceptada',alS:'Siga su pedido en el portal del cliente.',
  fRef:'Cotización',fCus:'Cliente',fDest:'Entrega en',tot:'Total',miss:'Escriba su nombre, su firma y marque la casilla de aceptación.',err:'No pudimos registrar la aceptación. Intente de nuevo en un momento.',sending:'Enviando…'}},(window.FH_PAGES_T||{}).accept||{});
 const DEMO={ref:'RFQ-2026-0148',customer:'Sample customer',dest:'—',lines:[{line:1,desc:'Ball valve 4" ASME 600 RF, carbon steel, with MTR',qty:10,unit:'EA',price:1095,lead:'6 wk'},{line:2,desc:'Weld neck flange 4" ASME 600 RF, A105',qty:20,unit:'EA',price:92,lead:'5 wk'}]};
-let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let L='en';try{const s=sessionStorage.getItem('fhLang');if(s&&T[s])L=s;}catch(e){}
 let data=null;const money=n=>'USD '+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
 function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=t.h+' · FH International Supply';
  document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));if(data)draw();}
-document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(e){}render();}));
 function draw(){const t=T[L]||T.en;$('demoTag').hidden=!demo;
  $('facts').innerHTML=[[t.fRef,data.ref],[t.fCus,data.customer],[t.fDest,data.dest]].filter(x=>x[1]).map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('');
  $('rows').innerHTML=data.lines.map(l=>`<tr><td>${esc(l.line)}</td><td>${esc(l.desc)}</td><td class="num">${esc(l.qty)} ${esc(l.unit)}</td><td class="num">${money(l.price)}</td><td>${esc(l.lead)}</td><td class="num">${money(l.qty*l.price)}</td></tr>`).join('');
