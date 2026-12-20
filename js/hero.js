@@ -31,8 +31,10 @@
     const w = Math.min(1800, Math.round(Math.max(innerWidth, 700) * Math.min(1.5, devicePixelRatio || 1) / 100) * 100);
     const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = mob ? p[2] : p[1]; scene.appendChild(im); return im; });
     const load = k => new Promise(ok => { const im = els[k]; if (im.dataset.ok) return ok(); im.onload = () => { im.dataset.ok = 1; ok(); }; im.onerror = ok; im.src = 'https://images.unsplash.com/' + PH[k][0] + '?auto=format&fit=max&w=' + w + '&q=60'; });
-    let cur = 0;
-    load(0).then(() => { els[0].classList.add('on'); if (!reduced) { load(1); setInterval(() => { if (document.hidden) return; const nx = (cur + 1) % els.length; load(nx).then(() => { els[cur].classList.remove('on'); void els[nx].offsetWidth; els[nx].classList.add('on'); cur = nx; load((nx + 1) % els.length); }); }, 7000); } });
+    let cur = 0, z = 1;
+    // zoom continuo: la foto entrante arranca pequeña y sigue acercándose; la saliente se disuelve sin volver atrás
+    const start = im => { im.style.transformOrigin = im.style.objectPosition; im.style.transition = 'none'; im.style.transform = 'scale(1.02)'; void im.offsetWidth; im.style.transition = ''; requestAnimationFrame(() => { im.style.transform = 'scale(1.14)'; }); };
+    load(0).then(() => { if (!reduced) start(els[0]); els[0].classList.add('on'); if (!reduced) { load(1); setInterval(() => { if (document.hidden) return; const nx = (cur + 1) % els.length; load(nx).then(() => { const prev = els[cur]; start(els[nx]); els[nx].style.zIndex = ++z; els[nx].classList.add('on'); cur = nx; setTimeout(() => prev.classList.remove('on'), 3000); load((nx + 1) % els.length); }); }, 8000); } });
     window.FH_SCENE = { show(k) { els.forEach(e => e.classList.remove('on')); return load(k).then(() => { els[k].classList.add('on'); cur = k; }); } };
   }
 })();
