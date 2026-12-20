@@ -267,7 +267,9 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 .m.typing i{width:6px;height:6px;border-radius:50%;background:var(--ink3);animation:dot 1s ease-in-out infinite}
 .m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
 @keyframes dot{50%{transform:translateY(-4px);opacity:.4}}
-.qr{display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px 0;background:#fff}
+.qr{display:flex;flex-wrap:nowrap;gap:6px;padding:10px 14px 2px;background:#fff;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent);flex:none}.qr::-webkit-scrollbar{display:none}.qr button{flex:none;white-space:nowrap}
+.chat .top span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.chat .top>div{min-width:0}
+@media (max-width:640px){.chat{left:8px;right:8px;top:8px;bottom:8px;width:auto;height:auto;border-radius:18px}.chat .top{padding:12px 14px}.chat .top img{width:28px}.fab[aria-expanded=true]{display:none}.msgs{padding:14px}}
 .qr button{font-size:13px;font-weight:500;border:1px solid var(--line);border-radius:999px;padding:6px 11px;color:var(--blue);transition:border-color .2s,background .2s}
 .qr button:hover{border-color:var(--blue);background:var(--ice)}
 .chat form{display:flex;gap:8px;padding:12px 14px 14px;background:#fff}
@@ -803,7 +805,7 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
 </footer>
 
 <button class="fab" id="fab" type="button" aria-controls="chat" aria-expanded="false" data-al="fab" aria-label="Let's talk"><i aria-hidden="true"></i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/></svg><span data-i="fab">Let's talk</span></button>
-<div class="chat" id="chat" role="dialog" aria-labelledby="chatT">
+<div class="chat" id="chat" role="dialog" aria-labelledby="chatT" tabindex="-1">
   <div class="top"><img src="img/fh-mark.webp" width="160" height="171" alt=""><div><b id="chatT" data-i="chT">FH assistant</b><span data-i="chS">Replies instantly · EN · ES</span></div><button class="x" type="button" id="chx" data-al="close" aria-label="Close"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
   <div class="msgs" id="msgs" aria-live="polite"></div>
   <div class="qr" id="qr"></div>
@@ -986,7 +988,9 @@ $('chf').addEventListener('submit',async e=>{e.preventDefault();const v=$('chi')
  hist.push({role:'user',content:v});const ty=document.createElement('div');ty.className='m b typing';ty.innerHTML='<i></i><i></i><i></i>';ty.setAttribute('aria-hidden','true');$('msgs').appendChild(ty);$('msgs').scrollTop=$('msgs').scrollHeight;
  let txt='';try{const j=await (await fetch(FH_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'chat',lang:L,messages:hist.slice(-12)})})).json();if(j.ok&&j.reply)txt=j.reply;}catch(x){}
  ty.remove();if(!txt)txt=answer(v);hist.push({role:'assistant',content:txt});add(txt,'b');});
-function openChat(o){$('chat').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(o){setTimeout(()=>$('chi').focus(),200);}else{$('fab').focus();}}
+function fitChat(){const c=$('chat'),v=window.visualViewport;if(!v||innerWidth>640||!c.classList.contains('on')){c.style.top=c.style.height=c.style.bottom='';return;}c.style.top=(v.offsetTop+8)+'px';c.style.height=(v.height-16)+'px';c.style.bottom='auto';$('msgs').scrollTop=$('msgs').scrollHeight;}
+if(window.visualViewport){visualViewport.addEventListener('resize',fitChat);visualViewport.addEventListener('scroll',fitChat);}
+function openChat(o){$('chat').classList.toggle('on',o);$('fab').setAttribute('aria-expanded',o);if(o){if(matchMedia('(pointer:fine)').matches)setTimeout(()=>$('chi').focus(),200);else $('chat').focus({preventScroll:true});fitChat();}else{$('fab').focus();}}
 $('fab').addEventListener('click',()=>openChat(!$('chat').classList.contains('on')));
 $('chx').addEventListener('click',()=>openChat(false));
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&$('chat').classList.contains('on'))openChat(false);});
