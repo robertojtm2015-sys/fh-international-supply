@@ -44,7 +44,7 @@ p{max-width:64ch}
 .draft b{font-weight:600;color:var(--navy)}
 
 header{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.82);backdrop-filter:saturate(1.6) blur(14px);-webkit-backdrop-filter:saturate(1.6) blur(14px);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
-header.sc{border-bottom-color:var(--line);background:rgba(255,255,255,.92)}
+header.scr{border-bottom-color:var(--line);background:rgba(255,255,255,.92)}
 .hd{display:flex;align-items:center;gap:18px;height:80px}
 .logo img{height:56px;width:auto}
 nav.main{display:flex;gap:2px;margin-left:auto}
@@ -516,7 +516,7 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 @media (max-width:1260px){
   .hd .logo{margin-right:auto}
   .lang-t{display:inline-flex;margin-left:auto}
-  .hd .lang{display:none;position:absolute;top:calc(100% - 8px);right:18px;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -18px rgba(11,29,51,.4);z-index:5}
+  .hd .lang{display:none;position:absolute;top:60px;left:0;flex-direction:column;gap:2px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:6px;box-shadow:0 18px 40px -18px rgba(11,29,51,.4);z-index:5}
   .hd .lang.open{display:flex}
   .hd .lang button{padding:10px 18px;text-align:left}
   .hd{position:relative}
@@ -534,11 +534,12 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
   .hd .lang button{display:flex;align-items:center;gap:12px}
   .hd .lang .ln{display:inline;font-weight:500;color:var(--ink2,#334)}
 }
-@media (max-width:360px){.lang-t>svg:last-child{display:none}.lang-t{padding:0 9px}}
-@media (max-width:340px){.hd .logo img{height:26px}}
+@media (max-width:360px){.lang-t{padding:0 7px 0 9px}}
+@media (max-width:420px){.hd .logo img{height:34px}}
+@media (max-width:340px){.hd .logo img{height:24px}.lang-t{padding:0 6px 0 8px;font-size:12px}.hd>.hcta{padding:9px 10px;font-size:13px}.burger{width:40px;height:40px}}
 
 @media (max-width:360px){.wrap{padding:0 14px}.hd{gap:6px}.logo img{height:32px}}
-@media (max-width:400px){.logo img{height:38px}.hd>.hcta{padding:9px 12px}.hd .lang{right:12px}}
+@media (max-width:400px){.logo img{height:38px}.hd>.hcta{padding:9px 12px}}
 /* cinta de países y balancín */
 .mq{max-width:600px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);margin-bottom:6px}
 .mq-t{display:flex;width:max-content;animation:mqm 70s linear infinite}
@@ -609,7 +610,7 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
       <a href="portal.html" class="nav-portal" data-i="nPo">Client portal</a>
       <div class="nav-cta"><a class="btn p" href="#rfq" data-i="cta">Request a quote</a><button type="button" class="btn o" data-book data-i="bkB">Book a call with sales</button></div>
     </nav>
-    <button type="button" class="lang-t" aria-expanded="false" aria-controls="langs" data-al="langL" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9"/></svg><span id="langCur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <button type="button" class="lang-t" aria-expanded="false" aria-controls="langs" data-al="langL" aria-label="Language"><span id="langCur">English</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="lang" id="langs" role="group" aria-label="Language / Idioma"><span class="lh" aria-hidden="true">Language · Idioma</span><button type="button" data-lang="en" aria-pressed="true" lang="en">EN<span class="ln">English</span></button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES<span class="ln">Español</span></button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">PT<span class="ln">Português</span></button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR<span class="ln">Français</span></button></div>
     <a class="btn p hcta" href="#rfq"><span class="cl" data-i="cta">Request a quote</span><span class="cs" data-i="ctaS">Quote</span></a>
     <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
@@ -880,7 +881,7 @@ function render(){const t=T[L];document.documentElement.lang=L;
  splitWords($('h1'));
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t[e.dataset.ph];});
  document.querySelectorAll('[data-al]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.al]);});
- document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));$('langCur').textContent=L.toUpperCase();
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));$('langCur').textContent={en:'English',es:'Español',pt:'Português',fr:'Français'}[L];
  $('prods').innerHTML=t.P.map((p,n)=>`<a class="pi" href="products/${CATS[n]}.html" style="--n:${n}">${cbg(PIMG[n],720,820)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
  $('feats').innerHTML=t.F.map((f,n)=>`<div class="ft" style="--n:${n}">${cbg(FIMG[n],900,560)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
  $('flow').innerHTML=t.W.map((w,n)=>`<div class="fl" style="--n:${n}"><i aria-hidden="true">${n+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
@@ -893,12 +894,12 @@ function render(){const t=T[L];document.documentElement.lang=L;
  if(chatLang!==L)resetChat();
 }
 /* idioma, menú, cabecera */
-document.addEventListener('click',e=>{const lt=e.target.closest('.lang-t'),lg=$('langs');if(lt){const o=lg.classList.toggle('open');lt.setAttribute('aria-expanded',o);}else if(lg.classList.contains('open')){lg.classList.remove('open');document.querySelector('.lang-t').setAttribute('aria-expanded','false');}
+document.addEventListener('click',e=>{const lt=e.target.closest('.lang-t'),lg=$('langs');if(lt){const o=lg.classList.toggle('open');lt.setAttribute('aria-expanded',o);if(o){const hd=lt.parentElement,w=lg.offsetWidth;lg.style.left=Math.max(8,Math.min(lt.offsetLeft,hd.clientWidth-w-8))+'px';lg.style.top=(lt.offsetTop+lt.offsetHeight+6)+'px';}}else if(lg.classList.contains('open')){lg.classList.remove('open');document.querySelector('.lang-t').setAttribute('aria-expanded','false');}
  const b=e.target.closest('[data-lang]');if(b){L=b.dataset.lang;try{sessionStorage.setItem('fhLang',L)}catch(x){}render();}
  const m=e.target.closest('.burger');if(m){const o=$('nav').classList.toggle('open');m.setAttribute('aria-expanded',o);}
  if(e.target.closest('nav.main a,nav.main [data-book]')){$('nav').classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false');}});
 const navLinks=[...document.querySelectorAll('nav.main a')];
-function onScroll(){const y=scrollY;$('hdr').classList.toggle('sc',y>8);const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?y/h:0})`;
+function onScroll(){const y=scrollY;$('hdr').classList.toggle('scr',y>8);const h=document.documentElement.scrollHeight-innerHeight;$('prog').style.transform=`scaleX(${h>0?y/h:0})`;
  let cur='';navLinks.forEach(a=>{const s=document.querySelector(a.getAttribute('href'));if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=a.getAttribute('href');});navLinks.forEach(a=>a.classList.toggle('cur',a.getAttribute('href')===cur));}
 addEventListener('scroll',onScroll,{passive:true});
 /* luz que sigue al puntero en el hero y las tarjetas */
