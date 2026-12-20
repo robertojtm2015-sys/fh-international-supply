@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Client portal · FH International Supply</title>
+<meta name="description" content="FH International Supply client portal: quotes, orders, documents and shipments.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/app.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="draft" data-i="draft">Draft for review. Sample data in demo mode.</div><div class="hd">
+  <a class="logo" href="index.html" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
+  <span class="sp"></span>
+  <a class="back" href="index.html">← <span data-i="back">Back to website</span></a>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+</div></header>
+
+<main id="main">
+  <section id="vLogin">
+    <div class="card narrow">
+      <h1 data-i="lT">Client portal</h1>
+      <p class="lead" data-i="lS">Sign in with your email. We send you a one-time code, with no password to remember.</p>
+      <form id="fEmail" class="row" novalidate>
+        <label for="em" data-i="lE">Work email</label>
+        <input id="em" type="email" autocomplete="email" required>
+        <button class="btn p w row" type="submit" data-i="lB">Send me a code</button>
+      </form>
+      <form id="fCode" class="row" novalidate hidden>
+        <label for="cd" data-i="cL">6-digit code</label>
+        <input id="cd" class="code" type="text" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required>
+        <button class="btn p w row" type="submit" data-i="cB">Sign in</button>
+        <button class="btn o w row" type="button" id="cBack" data-i="cBack">Use another email</button>
+      </form>
+      <p class="msg" id="lMsg" role="status"></p>
+      <p class="note" id="demoNote" hidden><span class="demo" data-i="demoT">Demo</span> <span data-i="demoS">Use any email and the code 123456.</span></p>
+    </div>
+  </section>
+
+  <section id="vApp" hidden>
+    <div class="top">
+      <div><h1 data-i="aT">Your account</h1><p class="who" id="who"></p></div>
+      <div class="acts"><span class="demo" id="demoTag" hidden data-i="demoT">Demo</span><a class="btn o" href="index.html#rfq" data-i="newQ">New request</a><button class="btn o" type="button" id="out" data-i="out">Sign out</button></div>
+    </div>
+    <div class="grid">
+      <div class="card"><h2 data-i="oT">Orders</h2><ul class="list" id="orders"></ul></div>
+      <div class="card"><h2 data-i="qT">Quotes</h2><ul class="list" id="quotes"></ul></div>
+    </div>
+    <p class="msg" id="aMsg" role="status"></p>
+  </section>
+</main>
+<footer>© 2026 FH International Supply, LLC · <a href="policies.html" data-i="pol">Policies</a></footer>
+
+<script src="js/config.js?v=1"></script>
+<script>
+const API=window.FH_API||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T={
+en:{skip:'Skip to content',draft:'Draft for review. Sample data in demo mode.',back:'Back to website',lT:'Client portal',lS:'Sign in with your email. We send you a one-time code, with no password to remember.',lE:'Work email',lB:'Send me a code',cL:'6-digit code',cB:'Sign in',cBack:'Use another email',demoT:'Demo',demoS:'Use any email and the code 123456.',
+ sent:'If this email has orders or quotes with FH, a code is on its way. It expires in 10 minutes.',badEmail:'Enter a valid email.',badCode:'That code is not valid. Check it and try again.',locked:'Too many attempts. Request a new code in a few minutes.',err:'We could not connect. Try again in a moment.',
+ aT:'Your account',newQ:'New request',out:'Sign out',oT:'Orders',qT:'Quotes',none:'Nothing here yet.',pol:'Policies',
+ st:['RFQ received','Quote sent','PO confirmed','QA and documents','Shipped'],eta:'Estimated delivery',docs:'Documents',track:'Track shipment',carrier:'Carrier',
+ qs:{New:'In preparation',Quoted:'Quote sent',Won:'Order placed',Lost:'Closed',Cancelled:'Cancelled'},dl:'Download quote (PDF)',total:'Total',dlDemo:'Documents are not available in the demo.',dlErr:'The document could not be downloaded.',sess:'Your session expired. Sign in again.'},
+es:{skip:'Saltar al contenido',draft:'Borrador para revisión. Datos de muestra en modo demostración.',back:'Volver a la web',lT:'Portal del cliente',lS:'Entre con su correo. Le enviamos un código de un solo uso, sin contraseñas que recordar.',lE:'Correo de trabajo',lB:'Enviarme un código',cL:'Código de 6 dígitos',cB:'Entrar',cBack:'Usar otro correo',demoT:'Demo',demoS:'Use cualquier correo y el código 123456.',
+ sent:'Si este correo tiene pedidos o cotizaciones con FH, el código va en camino. Vence en 10 minutos.',badEmail:'Escriba un correo válido.',badCode:'El código no es válido. Revíselo e intente otra vez.',locked:'Demasiados intentos. Pida un código nuevo en unos minutos.',err:'No pudimos conectar. Intente de nuevo en un momento.',
+ aT:'Su cuenta',newQ:'Nueva solicitud',out:'Salir',oT:'Pedidos',qT:'Cotizaciones',none:'Todavía no hay nada aquí.',pol:'Políticas',
+ st:['Solicitud recibida','Cotización enviada','Orden confirmada','Calidad y documentos','Enviado'],eta:'Entrega estimada',docs:'Documentos',track:'Rastrear envío',carrier:'Transportista',
+ qs:{New:'En preparación',Quoted:'Cotización enviada',Won:'Pedido realizado',Lost:'Cerrada',Cancelled:'Cancelada'},dl:'Descargar cotización (PDF)',total:'Total',dlDemo:'Los documentos no están disponibles en la demo.',dlErr:'No se pudo descargar el documento.',sess:'Su sesión venció. Entre otra vez.'}};
+const DEMO={email:'',rfqs:[{ref:'RFQ-2026-0148',date:'2026-12-02',items:{en:'12 line items from BOM upload',es:'12 líneas desde la lista subida'},status:'Quoted',total:48250,quoteId:'demo'},{ref:'RFQ-2026-0161',date:'2026-12-16',items:{en:'Spiral wound gaskets, 4" ASME 600',es:'Empaques espirometálicos, 4" ASME 600'},status:'New',total:''}],
+ orders:[{ref:'PO-77810',step:3,eta:{en:'Jan 30, 2027',es:'30 ene 2027'},docs:['MTR','CoC'],carrierStatus:'',trackingLink:'',files:[]},{ref:'PO-77792',step:4,eta:{en:'Jan 18, 2027',es:'18 ene 2027'},docs:['MTR','CoC','Packing list','Commercial invoice'],carrierStatus:{en:'In transit · Departed origin port',es:'En tránsito · Salió del puerto de origen'},trackingLink:'',files:[]}]};
+let L='en';try{const s=localStorage.getItem('fhLang');if(s)L=s;else if((navigator.language||'').toLowerCase().startsWith('es'))L='es';}catch(e){}
+let token='',email='',data=null,demo=!API;
+try{token=sessionStorage.getItem('fhTok')||'';email=sessionStorage.getItem('fhEm')||'';}catch(e){}
+function render(){const t=T[L];document.documentElement.lang=L;document.title=(L==='es'?'Portal del cliente':'Client portal')+' · FH International Supply';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ $('demoNote').hidden=!demo;if(data)draw();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+async function call(body){const r=await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(body)});return r.json();}
+function msg(id,txt,err){$(id).textContent=txt||'';$(id).classList.toggle('err',!!err);}
+$('fEmail').addEventListener('submit',async e=>{e.preventDefault();const t=T[L];const v=$('em').value.trim();
+ if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){msg('lMsg',t.badEmail,true);$('em').focus();return;}
+ email=v;const b=e.submitter||$('fEmail').querySelector('button');b.disabled=true;
+ try{if(!demo)await call({action:'login',email:v,lang:L});$('fEmail').hidden=true;$('fCode').hidden=false;msg('lMsg',t.sent);$('cd').focus();}
+ catch(x){msg('lMsg',t.err,true);}finally{b.disabled=false;}});
+$('cBack').addEventListener('click',()=>{$('fCode').hidden=true;$('fEmail').hidden=false;$('cd').value='';msg('lMsg','');$('em').focus();});
+$('fCode').addEventListener('submit',async e=>{e.preventDefault();const t=T[L];const c=$('cd').value.replace(/\D/g,'');const b=$('fCode').querySelector('button[type=submit]');b.disabled=true;
+ try{if(demo){if(c!=='123456'){msg('lMsg',t.badCode,true);return;}token='demo';}
+  else{const j=await call({action:'verify',email,code:c});if(!j.ok){msg('lMsg',j.error==='locked'?t.locked:t.badCode,true);return;}token=j.token;}
+  try{sessionStorage.setItem('fhTok',token);sessionStorage.setItem('fhEm',email);}catch(x){}
+  await load();}catch(x){msg('lMsg',t.err,true);}finally{b.disabled=false;}});
+async function load(){const t=T[L];
+ if(demo||token==='demo'){data=Object.assign({},DEMO,{email:email||'buyer@example.com'});}
+ else{const j=await call({action:'portal',token});if(!j.ok){signOut(t.sess);return;}data=j;}
+ $('vLogin').hidden=true;$('vApp').hidden=false;draw();$('aT').focus&&$('aT').setAttribute('tabindex','-1');$('aT').focus();}
+function money(n){return n===''||n==null?'':'USD '+Number(n).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});}
+function day(d){const x=new Date(d);return isNaN(x)?String(d||''):x.toLocaleDateString(L==='es'?'es':'en-US',{year:'numeric',month:'short',day:'numeric'});}
+const tx=v=>v&&typeof v==='object'?v[L]:v;
+function draw(){const t=T[L];$('who').textContent=data.email;$('demoTag').hidden=!(demo||token==='demo');
+ $('orders').innerHTML=data.orders.length?data.orders.map((o,k)=>`<li class="item" style="--k:${k}"><div class="ih"><b>${esc(o.ref)}</b><span class="badge ${o.step>=4?'ok':''}">${esc(t.st[Math.min(4,o.step)])}</span></div>
+  <div class="steps" aria-hidden="true">${t.st.map((s,i)=>`<span class="${i<o.step?'on':i===o.step?'now':''}"></span>`).join('')}</div>
+  <div class="meta">${o.eta?esc(t.eta)+': '+esc(tx(o.eta)):''}${o.carrierStatus?'<br>'+esc(t.carrier)+': '+esc(tx(o.carrierStatus)):''}</div>
+  ${o.docs.length?`<div class="acts"><span class="meta">${esc(t.docs)}:</span>${o.docs.map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</div>`:''}
+  <div class="acts">${o.files.map(f=>`<button class="btn o" type="button" data-file="${esc(f.id)}">${esc(f.name)}</button>`).join('')}${/^https:\/\//.test(o.trackingLink||'')?`<a class="btn o" href="${esc(o.trackingLink)}" target="_blank" rel="noopener">${esc(t.track)}</a>`:''}</div></li>`).join(''):`<li class="empty">${esc(t.none)}</li>`;
+ $('quotes').innerHTML=data.rfqs.length?data.rfqs.map((q,k)=>`<li class="item" style="--k:${k}"><div class="ih"><b>${esc(q.ref)}</b><span class="badge ${q.status==='Won'?'ok':''}">${esc(t.qs[q.status]||q.status)}</span></div>
+  <div class="meta">${esc(day(q.date))}${q.items?' · '+esc(tx(q.items)):''}${q.total!==''&&q.total!=null?'<br><b>'+esc(t.total)+': '+esc(money(q.total))+'</b>':''}</div>
+  ${q.quoteId?`<div class="acts"><button class="btn o" type="button" data-file="${esc(q.quoteId)}">${esc(t.dl)}</button></div>`:''}</li>`).join(''):`<li class="empty">${esc(t.none)}</li>`;}
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-file]');if(!b)return;const t=T[L];
+ if(demo||token==='demo'){msg('aMsg',t.dlDemo);return;}
+ b.disabled=true;try{const j=await call({action:'file',token,id:b.dataset.file});if(!j.ok)throw 0;
+  const bin=atob(j.data),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  const url=URL.createObjectURL(new Blob([u8],{type:j.type}));const a=document.createElement('a');a.href=url;a.download=j.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),4000);msg('aMsg','');}
+ catch(x){msg('aMsg',T[L].dlErr,true);}finally{b.disabled=false;}});
+function signOut(note){token='';data=null;try{sessionStorage.removeItem('fhTok');}catch(e){}$('vApp').hidden=true;$('vLogin').hidden=false;$('fCode').hidden=true;$('fEmail').hidden=false;$('cd').value='';msg('lMsg',note||'');}
+$('out').addEventListener('click',()=>signOut());
+render();
+if(token)load().catch(()=>signOut());
+</script>
+</body>
+</html>

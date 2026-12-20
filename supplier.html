@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Request for prices · FH International Supply</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/app.css?v=3">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="hd">
+  <a class="logo" href="index.html" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+</div></header>
+
+<main id="main">
+  <div class="card">
+    <div id="vForm">
+      <div class="top"><div><h1 data-i="h">Request for prices</h1><p class="lead" data-i="s">Enter your unit price, currency and lead time for each line. Leave a price empty if you cannot supply that item.</p></div><span class="demo" id="demoTag" hidden data-i="demo">Demo · sample data</span></div>
+      <div class="facts" id="facts"></div>
+      <p class="msg" id="upd" hidden data-i="upd">You already sent prices for this request. You can update them and send again.</p>
+      <form id="f" novalidate>
+        <div class="tw"><table class="bid"><caption class="vh" data-i="cap">Items to quote</caption>
+          <thead><tr><th scope="col">#</th><th scope="col" data-i="cD">Item</th><th scope="col" data-i="cQ">Qty</th><th scope="col" data-i="cP">Unit price</th><th scope="col" data-i="cC">Currency</th><th scope="col" data-i="cL">Lead time</th><th scope="col" data-i="cN">Notes</th></tr></thead>
+          <tbody id="rows"></tbody></table></div>
+        <div class="row"><button class="btn p" type="submit" data-i="send">Send prices</button></div>
+        <p class="msg" id="m" role="status"></p>
+      </form>
+    </div>
+    <div id="vDone" class="done" hidden tabindex="-1"><div class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h1 data-i="okT">Thank you, prices received</h1><p class="lead" style="margin:10px auto 0" data-i="okS">FH's procurement team will review them and contact you if they need anything else.</p></div>
+    <div id="vErr" class="done" hidden><h1 data-i="nfT">Link not valid</h1><p class="lead" style="margin:10px auto 0" data-i="nfS">This request link is not valid or has expired. Reply to FH's email and we will send a new one.</p></div>
+  </div>
+</main>
+<footer>© 2026 FH International Supply, LLC</footer>
+
+<script src="js/config.js?v=1"></script>
+<script>
+const API=window.FH_API||'';
+const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qs=new URLSearchParams(location.search);const tok=(qs.get('t')||'').replace(/[^a-f0-9]/gi,'');
+const demo=!API||qs.get('demo')==='1'||!tok;
+const T={
+en:{skip:'Skip to content',h:'Request for prices',s:'Enter your unit price, currency and lead time for each line. Leave a price empty if you cannot supply that item.',demo:'Demo · sample data',upd:'You already sent prices for this request. You can update them and send again.',cap:'Items to quote',cD:'Item',cQ:'Qty',cP:'Unit price',cC:'Currency',cL:'Lead time',cN:'Notes',send:'Send prices',
+ okT:'Thank you, prices received',okS:"FH's procurement team will review them and contact you if they need anything else.",nfT:'Link not valid',nfS:"This request link is not valid or has expired. Reply to FH's email and we will send a new one.",
+ fRef:'Request',fFor:'Supplier',fDest:'Delivery to',fBy:'Needed by',lt:'e.g. 4 weeks',none:'Enter at least one price.',err:'We could not send your prices. Try again in a moment.',sending:'Sending…',demoSent:'Demo: in the live system these prices go straight into FH\'s comparison table.',pl:n=>'Unit price, line '+n,cl:n=>'Currency, line '+n,ll:n=>'Lead time, line '+n,nl:n=>'Notes, line '+n},
+es:{skip:'Saltar al contenido',h:'Solicitud de precios',s:'Escriba el precio unitario, la moneda y el plazo de entrega de cada línea. Deje el precio vacío si no puede suministrar ese artículo.',demo:'Demo · datos de muestra',upd:'Ya envió precios para esta solicitud. Puede actualizarlos y enviarlos de nuevo.',cap:'Artículos a cotizar',cD:'Artículo',cQ:'Cant.',cP:'Precio unitario',cC:'Moneda',cL:'Plazo',cN:'Notas',send:'Enviar precios',
+ okT:'Gracias, recibimos sus precios',okS:'El equipo de compras de FH los revisará y le escribirá si necesita algo más.',nfT:'Enlace no válido',nfS:'Este enlace no es válido o venció. Responda el correo de FH y le enviaremos uno nuevo.',
+ fRef:'Solicitud',fFor:'Proveedor',fDest:'Entrega en',fBy:'Fecha requerida',lt:'ej. 4 semanas',none:'Escriba al menos un precio.',err:'No pudimos enviar sus precios. Intente de nuevo en un momento.',sending:'Enviando…',demoSent:'Demo: en el sistema real estos precios entran directo a la tabla comparativa de FH.',pl:n=>'Precio unitario, línea '+n,cl:n=>'Moneda, línea '+n,ll:n=>'Plazo, línea '+n,nl:n=>'Notas, línea '+n}};
+const DEMO={ref:'RFQ-2026-0148',supplier:'Supplier A',dest:'—',needed:'—',responded:false,lines:[{line:1,desc:'Ball valve 4" ASME 600 RF, carbon steel, with MTR',qty:10,unit:'EA'},{line:2,desc:'Gate valve 2" ASME 1500 RTJ, A105',qty:4,unit:'EA'},{line:3,desc:'Seamless pipe 6" SCH 80, A106 Gr. B',qty:12,unit:'JT'},{line:4,desc:'Weld neck flange 4" ASME 600 RF, A105',qty:20,unit:'EA'}]};
+let L='en';try{const s=localStorage.getItem('fhLang');if(s)L=s;else if((navigator.language||'').toLowerCase().startsWith('es'))L='es';}catch(e){}
+let data=null;
+function render(){const t=T[L];document.documentElement.lang=L;document.title=t.h+' · FH International Supply';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ if(data)draw();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{keep();L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+function keep(){if(!data)return;data.lines.forEach((l,i)=>{const g=n=>{const el=$(n+i);return el?el.value:undefined};if($('p'+i)){l.price=g('p');l.currency=g('c');l.lead=g('l');l.notes=g('n');}});}
+function draw(){const t=T[L];$('demoTag').hidden=!demo;$('upd').hidden=!data.responded;
+ $('facts').innerHTML=[[t.fRef,data.ref],[t.fFor,data.supplier],[t.fDest,data.dest],[t.fBy,data.needed]].filter(x=>x[1]).map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('');
+ $('rows').innerHTML=data.lines.map((l,i)=>`<tr><td>${esc(l.line)}</td><td>${esc(l.desc)}</td><td class="num">${esc(l.qty)} ${esc(l.unit)}</td>
+  <td><label class="vh" for="p${i}">${esc(t.pl(l.line))}</label><input id="p${i}" type="number" min="0" step="0.01" inputmode="decimal" value="${esc(l.price)}"></td>
+  <td><label class="vh" for="c${i}">${esc(t.cl(l.line))}</label><select id="c${i}">${['USD','EUR','GBP','CAD','KRW','AED'].map(c=>`<option${(l.currency||'USD')===c?' selected':''}>${c}</option>`).join('')}</select></td>
+  <td><label class="vh" for="l${i}">${esc(t.ll(l.line))}</label><input id="l${i}" type="text" placeholder="${esc(t.lt)}" value="${esc(l.lead)}"></td>
+  <td><label class="vh" for="n${i}">${esc(t.nl(l.line))}</label><input id="n${i}" type="text" value="${esc(l.notes)}"></td></tr>`).join('');}
+$('f').addEventListener('submit',async e=>{e.preventDefault();keep();const t=T[L];
+ const lines=data.lines.map(l=>({line:l.line,price:l.price,currency:l.currency,lead:l.lead,notes:l.notes}));
+ if(!lines.some(l=>String(l.price||'').trim())){$('m').textContent=t.none;$('p0').focus();return;}
+ const b=$('f').querySelector('button[type=submit]');b.disabled=true;$('m').textContent=t.sending;
+ try{if(!demo){const j=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'bid',t:tok,lines})})).json();if(!j.ok)throw 0;}
+  $('vForm').hidden=true;$('vDone').hidden=false;if(demo)$('vDone').insertAdjacentHTML('beforeend',`<p class="note">${esc(t.demoSent)}</p>`);$('vDone').focus();}
+ catch(x){$('m').textContent=t.err;}finally{b.disabled=false;}});
+render();
+(async()=>{if(demo){data=JSON.parse(JSON.stringify(DEMO));draw();return;}
+ try{const j=await (await fetch(API+'?action=bid&t='+encodeURIComponent(tok))).json();if(!j.ok)throw 0;data=j;draw();}
+ catch(x){$('vForm').hidden=true;$('vErr').hidden=false;}})();
+</script>
+</body>
+</html>
