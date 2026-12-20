@@ -72,9 +72,11 @@ nav.main a.cur{color:var(--navy)}
 .hero{position:relative;overflow:hidden}
 .hero .bg{position:absolute;inset:0;pointer-events:none}
 .hero .bg:before{content:"";position:absolute;inset:-10%;background:radial-gradient(38% 42% at var(--mx) var(--my),rgba(43,108,176,.16),transparent 70%),radial-gradient(40% 40% at 8% 0%,rgba(156,195,234,.28),transparent 70%);transition:background .2s}
-.hero .bg:after{content:"";position:absolute;inset:-64px 0 0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(70% 65% at 70% 20%,#000,transparent 75%);mask-image:radial-gradient(70% 65% at 70% 20%,#000,transparent 75%);animation:drift 24s linear infinite}
+.hero .bg:after{display:none;content:"";position:absolute;inset:-64px 0 0;background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);background-size:64px 64px;opacity:.5;-webkit-mask-image:radial-gradient(70% 65% at 70% 20%,#000,transparent 75%);mask-image:radial-gradient(70% 65% at 70% 20%,#000,transparent 75%);animation:drift 24s linear infinite}
 @keyframes drift{to{transform:translateY(64px)}}
-.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center;padding-top:88px;padding-bottom:100px}
+.hero .wrap{position:relative;z-index:1;display:grid;grid-template-columns:minmax(0,600px);align-items:center;min-height:min(78vh,700px);padding-top:72px;padding-bottom:88px}
+#worldfx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.hero .lead{max-width:560px}
 .pill{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:500;color:var(--blue);background:rgba(255,255,255,.85);border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 8px;margin-bottom:26px}
 .pill i{width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 4px rgba(30,127,92,.14);animation:ping 2.4s ease-in-out infinite}
 @keyframes ping{50%{box-shadow:0 0 0 7px rgba(30,127,92,.05)}}
@@ -287,6 +289,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 .mission small{display:block;font-size:13px;font-weight:500;color:var(--sky);margin-bottom:8px}
 .mission p{font-size:18px;line-height:1.5;letter-spacing:-.01em}
 @media (max-width:1040px){.svc{grid-template-columns:1fr}}
+
 /* barra de progreso de lectura */
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--blue2);transform:scaleX(0);transform-origin:left;z-index:70}
 
@@ -341,6 +344,8 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   .fl:before,.ind:before,.step:after{transform:none!important}
   html{scroll-behavior:auto}
 }
+@media (max-width:1199px){.hero .wrap{min-height:0;padding-top:calc(min(40vh,46vw) + 36px)!important}}
+@media (min-width:1200px){.hero .wrap{grid-template-columns:minmax(0,640px)}}
 </style>
 </head>
 <body>
@@ -367,7 +372,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="bg" aria-hidden="true"></div>
+  <div class="bg" aria-hidden="true"></div><canvas id="worldfx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
       <span class="pill a" style="--d:0s"><i></i><span data-i="pill">Since 2012 · Houston, Texas</span></span>
@@ -382,13 +387,6 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t1">Since 2012</span></span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t2">24/7 assistant, EN · ES</span></span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t3">Clients worldwide</span></span>
-      </div>
-    </div>
-    <div class="stage">
-      <div class="panel" id="panel" role="group" aria-label="Sample order status" data-al="panelL">
-        <div class="ph"><b data-i="pnT">RFQ-2026-0148</b><small data-i="pnS">Sample order</small></div>
-        <ol class="tl"><li class="done" style="--k:0"><span class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b data-i="s1">RFQ received</b><span data-i="s1s">12 line items from BOM upload</span></div><time>09:12</time></li><li class="done" style="--k:1"><span class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b data-i="s2">Quote sent</b><span data-i="s2s">Price, lead time and documents list</span></div><time>11:40</time></li><li class="done" style="--k:2"><span class="d"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></span><div><b data-i="s3">PO confirmed</b><span data-i="s3s">Sourcing from qualified mills</span></div><time data-i="s3t">Day 2</time></li><li class="now" style="--k:3"><span class="d"></span><div><b data-i="s4">QA and documents</b><span data-i="s4s">MTRs checked against heat numbers</span></div><time data-i="s4t">Now</time></li><li style="--k:4"><span class="d"></span><div><b data-i="s5">Shipped</b><span data-i="s5s">Tracking link sent automatically</span></div><time>—</time></li></ol>
-        <div class="docs"><span class="chip">MTR</span><span class="chip">CoC</span><span class="chip" data-i="chip3">Packing list</span><span class="chip" data-i="chip4">Commercial invoice</span></div>
       </div>
     </div>
   </div>
@@ -539,6 +537,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   <form id="chf"><label for="chi" class="vh" data-i="chL">Your question</label><input id="chi" type="text" autocomplete="off" data-ph="chPh" placeholder="Ask about products, quotes or orders"><button type="submit" data-al="sendL" aria-label="Send"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></form>
 </div>
 
+<script src="js/world.js" defer></script>
 <script>
 /* Motor de automatización: pegue aquí la URL de la aplicación web de Apps Script. Vacío = modo demo. */
 const FH_API='';
@@ -637,9 +636,7 @@ function onScroll(){const y=scrollY;$('hdr').classList.toggle('sc',y>8);const h=
 addEventListener('scroll',onScroll,{passive:true});
 /* luz que sigue al puntero en el hero y las tarjetas */
 if(!reduced&&matchMedia('(pointer:fine)').matches){
- const hero=$('top');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');
-  const p=$('panel');const pr=p.getBoundingClientRect();const dx=(e.clientX-(pr.left+pr.width/2))/pr.width,dy=(e.clientY-(pr.top+pr.height/2))/pr.height;p.style.transform=`rotateY(${(dx*5).toFixed(2)}deg) rotateX(${(-dy*5).toFixed(2)}deg)`;});
- hero.addEventListener('pointerleave',()=>{$('panel').style.transform='';});
+ const hero=$('top');hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*100).toFixed(1)+'%');hero.style.setProperty('--my',((e.clientY-r.top)/r.height*100).toFixed(1)+'%');});
  $('feats').addEventListener('pointermove',e=>{const c=e.target.closest('.ft');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--fx',(e.clientX-r.left)+'px');c.style.setProperty('--fy',(e.clientY-r.top)+'px');});
 }
 /* cotización rápida */
