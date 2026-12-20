@@ -21,20 +21,35 @@
     .observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
 
 
-  /* ---------- Fondo con fotos reales (Unsplash, licencia gratuita), borrosas y en fundido ---------- */
+  /* ---------- Fondo: fotos reales de procesos (Unsplash, licencia gratuita), alta resolución, borrosas, zoom continuo ---------- */
   const scene = document.getElementById('scene');
   if (scene) {
-    // [foto, encuadre en computadora, encuadre en celular] para no cortar cabezas
-    const PH = [['photo-1674269695547-6e7419ef7751', '50% 30%', '62% 30%'], ['photo-1562237553-36ad661d6f2c', '50% 55%', '50% 50%'], ['photo-1612438137269-70c848e102e1', '50% 30%', '55% 40%'],
-      ['photo-1656988826404-bbb5ccb779bc', '50% 62%', '40% 55%'], ['photo-1744301062835-b5b8fd23251b', '50% 10%', '45% 25%'], ['photo-1516216628859-9bccecab13ca', '50% 18%', '50% 20%']];
-    const mob = matchMedia('(max-width:1199px)').matches;
-    const w = Math.min(1800, Math.round(Math.max(innerWidth, 700) * Math.min(1.5, devicePixelRatio || 1) / 100) * 100);
-    const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = mob ? p[2] : p[1]; scene.appendChild(im); return im; });
-    const load = k => new Promise(ok => { const im = els[k]; if (im.dataset.ok) return ok(); im.onload = () => { im.dataset.ok = 1; ok(); }; im.onerror = ok; im.src = 'https://images.unsplash.com/' + PH[k][0] + '?auto=format&fit=max&w=' + w + '&q=60'; });
+    // [foto, foco x, foco y]: refinería, perforación, balancín, oleoducto, plataforma marina, buque tanque
+    const PH = [['photo-1726731782158-fcf6822b6ca4', .5, .45], ['photo-1652059515594-834a31e83feb', .64, .38], ['photo-1624771002998-4aadfd43e7c4', .45, .5],
+      ['photo-1714901423336-1884cd3fb50f', .5, .62], ['photo-1722183704200-e96339975ba4', .42, .5], ['photo-1582517378602-f109b395ce40', .52, .55]];
+    const box = scene.getBoundingClientRect();
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const W = Math.min(2400, Math.round(box.width * dpr / 50) * 50 || 1200), H = Math.min(2400, Math.round(box.height * dpr / 50) * 50 || 800);
+    const src = (p, w, h, q) => 'https://images.unsplash.com/' + p[0] + '?auto=format&fit=crop&crop=focalpoint&fp-x=' + p[1] + '&fp-y=' + p[2] + '&w=' + w + '&h=' + h + '&q=' + q;
+    const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.transformOrigin = (p[1] * 100) + '% ' + (p[2] * 100) + '%'; scene.appendChild(im); return im; });
+    // primero una versión mínima (aparece al instante) y luego la de alta resolución recortada al tamaño exacto de la pantalla
+    const load = k => new Promise(ok => {
+      const im = els[k]; if (im.dataset.ok) return ok(); im.dataset.ok = 1;
+      const tiny = new Image(); tiny.onload = () => { if (!im.classList.contains('hd')) im.src = tiny.src; ok(); }; tiny.onerror = ok;
+      tiny.src = src(PH[k], Math.round(W / 24), Math.round(H / 24), 40);
+      const big = new Image(); big.decoding = 'async'; if (k === 0) big.fetchPriority = 'high'; big.onload = () => { im.src = big.src; im.classList.add('hd'); ok(); }; big.src = src(PH[k], W, H, 72);
+    });
     let cur = 0, z = 1;
-    // zoom continuo: la foto entrante arranca pequeña y sigue acercándose; la saliente se disuelve sin volver atrás
-    const start = im => { im.style.transformOrigin = im.style.objectPosition; im.style.transition = 'none'; im.style.transform = 'scale(1.02)'; void im.offsetWidth; im.style.transition = ''; requestAnimationFrame(() => { im.style.transform = 'scale(1.14)'; }); };
-    load(0).then(() => { if (!reduced) start(els[0]); els[0].classList.add('on'); if (!reduced) { load(1); setInterval(() => { if (document.hidden) return; const nx = (cur + 1) % els.length; load(nx).then(() => { const prev = els[cur]; start(els[nx]); els[nx].style.zIndex = ++z; els[nx].classList.add('on'); cur = nx; setTimeout(() => prev.classList.remove('on'), 3000); load((nx + 1) % els.length); }); }, 8000); } });
-    window.FH_SCENE = { show(k) { els.forEach(e => e.classList.remove('on')); return load(k).then(() => { els[k].classList.add('on'); cur = k; }); } };
+    const start = im => { im.style.transition = 'none'; im.style.transform = 'scale(1.02)'; void im.offsetWidth; im.style.transition = ''; requestAnimationFrame(() => { im.style.transform = 'scale(1.14)'; }); };
+    load(0).then(() => {
+      if (!reduced) start(els[0]); els[0].classList.add('on');
+      if (reduced) return;
+      load(1);
+      setInterval(() => {
+        if (document.hidden) return;
+        const nx = (cur + 1) % els.length, prev = els[cur];
+        load(nx).then(() => { start(els[nx]); els[nx].style.zIndex = ++z; els[nx].classList.add('on'); cur = nx; setTimeout(() => prev.classList.remove('on'), 3000); load((nx + 1) % els.length); });
+      }, 8000);
+    });
   }
 })();

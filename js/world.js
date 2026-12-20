@@ -26,8 +26,8 @@ function frame(t){if(!W)size();ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H
  if(t>next){spawn(t);next=t+650+Math.random()*450;}
  const sc=Math.max(.55,Math.min(1.15,proj(0,0)[2]/2.2));FIELDS.forEach(f=>{const [fx,fy]=proj(f.lon,f.lat);jack(fx,fy,sc,reduced?.15:Math.sin(t/650+f.ph)*.28);});
  const [hx,hy]=proj(HOU.lon,HOU.lat);const pl=(t%1800)/1800;
- ctx.strokeStyle=S.ring;ctx.globalAlpha=1-pl;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(hx,hy,6+pl*22,0,7);ctx.stroke();ctx.globalAlpha=1;
- ctx.fillStyle=S.home;ctx.beginPath();ctx.arc(hx,hy,5,0,7);ctx.fill();ctx.font='600 12px Geist, sans-serif';ctx.fillStyle=S.label;ctx.fillText('HOUSTON',hx+10,hy+18);
+ ctx.strokeStyle=S.ring;ctx.globalAlpha=1-pl;ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(hx,hy,3.5+pl*12,0,7);ctx.stroke();ctx.globalAlpha=1;
+ ctx.fillStyle=S.home;ctx.beginPath();ctx.arc(hx,hy,3,0,7);ctx.fill();ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(hx,hy,1.1,0,7);ctx.fill();ctx.font='600 11px Geist, sans-serif';ctx.fillStyle=S.label;ctx.fillText('HOUSTON',hx+8,hy+15);
  flights=flights.filter(f=>t-f.t0<f.dur+1400);
  flights.forEach(f=>{const p=Math.min(1,(t-f.t0)/f.dur),e=1-Math.pow(1-p,3),fade=p<1?1:Math.max(0,1-(t-f.t0-f.dur)/1400),tail=Math.max(0,e-0.55),N=36;
   ctx.lineWidth=S.lw;ctx.lineCap='round';
