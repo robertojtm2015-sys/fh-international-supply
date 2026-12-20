@@ -194,8 +194,10 @@
   let curCat = 0, cur = 'ai';
   const T = () => { const t = window.FH_PLAT_T[lang()]; return t; };
 
+  const CIMG = { sell: 'photo-1737874132953-b39a4812875d', tend: 'photo-1571524522669-99d0c9e7264d', qual: 'photo-1744302570296-d4bcb55b7002', comp: 'photo-1670121180530-cfcba4438038', mgmt: 'photo-1652145595413-0a79398e5888' };
   function shell(t, id, body) {
-    return '<div class="pp-top"><span class="pp-dot" aria-hidden="true"></span>' + esc(t.sample) + '</div>' +
+    const cat = CATS.find(c => c[1].indexOf(id) >= 0)[0];
+    return '<div class="pp-ph"><img src="https://images.unsplash.com/' + CIMG[cat] + '?auto=format&fit=crop&w=1400&h=300&q=66" alt="" loading="lazy" decoding="async"><span>' + esc(t.cats[cat]) + '</span></div><div class="pp-top"><span class="pp-dot" aria-hidden="true"></span>' + esc(t.sample) + '</div>' +
       '<div class="pp-body"><h3>' + esc(t[id].h) + '</h3><p class="pp-lead">' + esc(t[id].p) + '</p>' + body + '</div>';
   }
   const btn = (id, label, cls) => '<button type="button" class="btn ' + (cls || 'p') + '" id="' + id + '"><span>' + esc(label) + '</span></button>';

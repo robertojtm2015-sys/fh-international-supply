@@ -528,6 +528,36 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 .hero .wash{position:absolute;inset:0;z-index:0;background:linear-gradient(90deg,rgba(255,255,255,.86),rgba(255,255,255,.74) 48%,rgba(255,255,255,.6));pointer-events:none}
 @media (max-width:1199px){.hero .wash{background:linear-gradient(180deg,rgba(255,255,255,.72),rgba(255,255,255,.84) 45%,rgba(255,255,255,.86))}}
 @media (prefers-reduced-motion:reduce){.hero .ph{transition:none!important;transform:none!important}}
+
+/* tarjetas con foto de fondo (Unsplash, procesos sin personas) */
+.cbg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transform:scale(1.01);transition:transform 1.4s var(--ease),opacity .5s}
+.plist{grid-template-columns:repeat(4,1fr);gap:16px;column-gap:16px;border-top:0}
+.pi{display:flex;flex-direction:column;justify-content:flex-end;gap:0;min-height:320px;padding:22px 22px 24px;border-radius:20px;overflow:hidden;border-bottom:0;isolation:isolate;background:var(--navy);box-shadow:0 18px 40px -28px rgba(11,29,51,.6)}
+.pi:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,51,.05) 0,rgba(11,29,51,.35) 38%,rgba(11,29,51,.9) 78%,rgba(11,29,51,.96))}
+.pi>*:not(.cbg){position:relative;z-index:2}
+.pi .ic{position:absolute!important;top:18px;left:18px;background:rgba(255,255,255,.16);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.pi .ic svg{stroke:#fff}
+.pi h3{color:#fff;font-size:19px}.pi p{color:rgba(255,255,255,.86);font-size:14.5px}
+.pi:after{z-index:2;left:22px;right:22px;width:auto;bottom:14px;background:var(--sky)}
+.pi:hover .cbg{transform:scale(1.07)}.pi:hover .ic{background:var(--blue2)}
+.sv{position:relative;overflow:hidden;isolation:isolate;min-height:360px;display:flex;flex-direction:column;justify-content:flex-end;border:0;background:var(--navy);box-shadow:0 18px 40px -28px rgba(11,29,51,.6)}
+.sv:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,51,.1),rgba(11,29,51,.5) 40%,rgba(11,29,51,.93) 80%)}
+.sv>*:not(.cbg){position:relative;z-index:2}.sv .sn{position:absolute!important;top:24px;left:28px;color:var(--sky)}
+.sv h3{color:#fff}.sv p{color:rgba(255,255,255,.86)}
+.sv:hover .cbg{transform:scale(1.06)}
+.ft{isolation:isolate;overflow:hidden}
+.ft .cbg{opacity:.26;filter:saturate(.8)}
+.ft>*:not(.cbg){position:relative;z-index:2}.ft:before{z-index:1}
+.ft:hover .cbg{opacity:.42;transform:scale(1.06)}
+@media (max-width:1100px){.plist{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:640px){.plist{grid-template-columns:1fr}.pi{min-height:250px}.sv{min-height:300px}}
+@media (prefers-reduced-motion:reduce){.cbg{transition:none}.pi:hover .cbg,.sv:hover .cbg,.ft:hover .cbg{transform:none}}
+
+.pp-ph{position:relative;height:118px;overflow:hidden;background:var(--navy)}
+.pp-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.8}
+.pp-ph:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(11,29,51,.85),rgba(11,29,51,.35) 60%,rgba(11,29,51,.1))}
+.pp-ph span{position:absolute;left:28px;bottom:18px;z-index:1;color:#fff;font-size:20px;font-weight:600;letter-spacing:-.02em}
+@media (max-width:640px){.pp-ph{height:92px}.pp-ph span{left:20px;font-size:18px}}
 </style>
 </head>
 <body>
@@ -586,9 +616,9 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
   <div class="wrap">
     <div class="sh rv"><div><p class="eyebrow" data-i="svE">Services</p><h2 data-i="svT">Procurement, logistics and technical services in one team</h2></div><p class="muted" data-i="svS">One partner from sourcing to delivery, plus the specialists to run the project.</p></div>
     <div class="svc stg">
-      <div class="sv" style="--n:0"><span class="sn">01</span><h3 data-i="svA">Procurement</h3><p data-i="svAt"></p></div>
-      <div class="sv" style="--n:1"><span class="sn">02</span><h3 data-i="svB">Logistics</h3><p data-i="svBt"></p></div>
-      <div class="sv" style="--n:2"><span class="sn">03</span><h3 data-i="svC">Quality assurance</h3><p data-i="svCt"></p></div>
+      <div class="sv" style="--n:0"><img class="cbg" src="https://images.unsplash.com/photo-1721622045835-51a5447f281c?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=66" alt="" loading="lazy" decoding="async"><span class="sn">01</span><h3 data-i="svA">Procurement</h3><p data-i="svAt"></p></div>
+      <div class="sv" style="--n:1"><img class="cbg" src="https://images.unsplash.com/photo-1769837496184-32831581c55a?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=66" alt="" loading="lazy" decoding="async"><span class="sn">02</span><h3 data-i="svB">Logistics</h3><p data-i="svBt"></p></div>
+      <div class="sv" style="--n:2"><img class="cbg" src="https://images.unsplash.com/photo-1694532438941-06bb0d95dae5?auto=format&amp;fit=crop&amp;w=900&amp;h=760&amp;q=66" alt="" loading="lazy" decoding="async"><span class="sn">03</span><h3 data-i="svC">Quality assurance</h3><p data-i="svCt"></p></div>
     </div>
     <div class="roles rv">
       <h3 data-i="svR">Professional and technical staff</h3>
@@ -734,7 +764,7 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 <script src="js/world.js?v=5" defer></script>
 <script src="js/hero.js?v=10" defer></script>
 <script src="js/book.js?v=2" defer></script>
-<script src="js/platform.js?v=3" defer></script>
+<script src="js/platform.js?v=4" defer></script>
 <script>
 /* Motor de automatización: pegue aquí la URL de la aplicación web de Apps Script. Vacío = modo demo. */
 const FH_API=window.FH_API||'';
@@ -794,6 +824,10 @@ chHi:'¡Hola! Soy el asistente de FH. Puedo ayudarle con productos, cotizaciones
 QR:['¿Cómo cotizo?','¿Qué suministran?','¿Personal técnico?','¿Logística y exportación?','Seguir mi pedido','Hablar con una persona'],
 A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante y la cotización por correo.',prod:'Equipos rotativos, tubería, válvulas y conexiones, energía y electricidad, calderas e intercambiadores, equipos de perforación, paquetes, servicios marinos y de aviación, y seguridad y suministros industriales.',docs:'Sí. FH ofrece personal profesional y técnico: MWD, perforadores direccionales, company man, tool pushers, ingenieros de petróleo, mecánicos, eléctricos y de proyecto, planificadores, expeditors y más.',exp:'Sí. El equipo de logística se encarga de tarifas de flete, documentación de embarque, cartas de crédito y pagos, y seguimiento, a cualquier destino.',track:'Vaya a «Seguir pedido» e ingrese su número de RFQ u orden de compra. En esta demo, pruebe FH-DEMO-001.',human:'Un asesor le responderá por correo o WhatsApp. (Borrador: los datos de contacto de FH están por confirmar.)',lead:'El plazo depende del artículo y del fabricante. Cada cotización lo indica claramente.',price:'El precio depende de la especificación y la cantidad. Envíe una RFQ y recibe una cotización firme.',hi:'¡Hola! ¿En qué le ayudo: equipos, servicios, cotizaciones o estado del pedido?',dunno:'Puedo ayudarle con equipos, personal técnico, logística, cotizaciones y seguimiento de pedidos. Para otros temas, un asesor le responderá.'}}
 };
+const UNS=(id,w,hh)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${hh}&q=66`;
+const PIMG=['photo-1698031610511-c7a35d121b17','photo-1620203853151-496c7228306c','photo-1509390144018-eeaf65052242','photo-1512584927346-c53de69dec17','photo-1562237553-36ad661d6f2c','photo-1611581372056-30cf28a7bd2e','photo-1512290472191-eb043dfa96e2','photo-1552879890-3a06dd3a06c2'];
+const FIMG=['photo-1589186161289-9eb8898086df','photo-1764835746713-34a671e73569','photo-1704130092069-30ae33e2def0','photo-1678182451047-196f22a4143e','photo-1656988826404-bbb5ccb779bc','photo-1786532852011-443cba5dc9fe'];
+const cbg=(id,w,hh)=>`<img class="cbg" src="${UNS(id,w,hh)}" alt="" loading="lazy" decoding="async">`;
 const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>',power:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heat:'<path d="M8 21c-2-2-2-5 0-7s2-5 0-7M13 21c-2-2-2-5 0-7s2-5 0-7M18 21c-2-2-2-5 0-7s2-5 0-7"/>',pkg:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
 form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',track:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'};
 const CATS=["rotating-equipment", "piping-valves-fittings", "power-electrical", "boilers-heat-transfer", "drilling", "package-units", "marine-offshore-aviation", "safety-industrial-supply"];
@@ -813,8 +847,8 @@ function render(){const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t[e.dataset.ph];});
  document.querySelectorAll('[data-al]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.al]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
- $('prods').innerHTML=t.P.map((p,n)=>`<a class="pi" href="products/${CATS[n]}.html" style="--n:${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
- $('feats').innerHTML=t.F.map((f,n)=>`<div class="ft" style="--n:${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
+ $('prods').innerHTML=t.P.map((p,n)=>`<a class="pi" href="products/${CATS[n]}.html" style="--n:${n}">${cbg(PIMG[n],720,820)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
+ $('feats').innerHTML=t.F.map((f,n)=>`<div class="ft" style="--n:${n}">${cbg(FIMG[n],900,560)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
  $('flow').innerHTML=t.W.map((w,n)=>`<div class="fl" style="--n:${n}"><i aria-hidden="true">${n+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
  $('inds').innerHTML=t.I.map((i,n)=>`<div class="ind" style="--n:${n}"><small>${i[0]}</small><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
  $('steps').innerHTML=t.S.map((s,n)=>`<div class="step" style="--n:${n}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
