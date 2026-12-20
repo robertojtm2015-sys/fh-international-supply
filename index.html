@@ -526,6 +526,17 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 }
 @media (max-width:640px){.hcta .cl{display:none}.hcta .cs{display:inline}}
 .lang-t,.hcta,.burger{flex:none}
+.lang .ln,.lang .lh{display:none}
+.lang-t .gl{width:17px;height:17px;stroke:currentColor;stroke-width:1.7;fill:none;margin-right:4px}
+@media (max-width:1260px){
+  .hd .lang{min-width:190px}
+  .hd .lang .lh{display:block;padding:6px 12px 8px;font-size:12px;font-weight:600;color:var(--ink3);border-bottom:1px solid var(--line);margin-bottom:4px}
+  .hd .lang button{display:flex;align-items:center;gap:12px}
+  .hd .lang .ln{display:inline;font-weight:500;color:var(--ink2,#334)}
+}
+@media (max-width:360px){.lang-t>svg:last-child{display:none}.lang-t{padding:0 9px}}
+@media (max-width:340px){.hd .logo img{height:26px}}
+
 @media (max-width:360px){.wrap{padding:0 14px}.hd{gap:6px}.logo img{height:32px}}
 @media (max-width:400px){.logo img{height:38px}.hd>.hcta{padding:9px 12px}.hd .lang{right:12px}}
 /* cinta de países y balancín */
@@ -598,8 +609,8 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
       <a href="portal.html" class="nav-portal" data-i="nPo">Client portal</a>
       <div class="nav-cta"><a class="btn p" href="#rfq" data-i="cta">Request a quote</a><button type="button" class="btn o" data-book data-i="bkB">Book a call with sales</button></div>
     </nav>
-    <button type="button" class="lang-t" aria-expanded="false" aria-controls="langs" data-al="langL" aria-label="Language"><span id="langCur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-    <div class="lang" id="langs" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+    <button type="button" class="lang-t" aria-expanded="false" aria-controls="langs" data-al="langL" aria-label="Language"><svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.8 5.6 3.8 9s-1.2 6.4-3.8 9M12 3C9.4 5.6 8.2 8.6 8.2 12s1.2 6.4 3.8 9"/></svg><span id="langCur">EN</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+    <div class="lang" id="langs" role="group" aria-label="Language / Idioma"><span class="lh" aria-hidden="true">Language · Idioma</span><button type="button" data-lang="en" aria-pressed="true" lang="en">EN<span class="ln">English</span></button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES<span class="ln">Español</span></button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">PT<span class="ln">Português</span></button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR<span class="ln">Français</span></button></div>
     <a class="btn p hcta" href="#rfq"><span class="cl" data-i="cta">Request a quote</span><span class="cs" data-i="ctaS">Quote</span></a>
     <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
