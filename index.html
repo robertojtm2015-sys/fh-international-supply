@@ -131,7 +131,7 @@ section.alt{background:var(--ice)}
 
 /* productos */
 .plist{display:grid;grid-template-columns:1fr 1fr;column-gap:64px;border-top:1px solid var(--line)}
-.pi{position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
+.pi{text-decoration:none;color:inherit;position:relative;display:grid;grid-template-columns:44px 1fr;gap:18px;padding:26px 0;border-bottom:1px solid var(--line)}
 .pi:after{content:"";position:absolute;left:0;bottom:-1px;height:1.5px;width:100%;background:var(--blue2);transform:scaleX(0);transform-origin:left;transition:transform .6s var(--ease)}
 .pi:hover:after{transform:scaleX(1)}
 .pi .ic{width:44px;height:44px;border-radius:12px;background:var(--ice);display:grid;place-items:center;transition:background .3s,transform .5s var(--ease)}
@@ -496,6 +496,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
       </div>
     </div>
     <form class="f rv" id="form" novalidate>
+      <div class="vh" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
       <div><label for="f-name" data-i="lN">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
       <div><label for="f-co" data-i="lC">Company</label><input id="f-co" type="text" name="company" autocomplete="organization" required></div>
       <div><label for="f-mail" data-i="lE">Email</label><input id="f-mail" type="email" name="email" autocomplete="email" required></div>
@@ -526,7 +527,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
       <div><h3 data-i="fNav">Site</h3><ul><li><a href="#products" data-i="nP">Products</a></li><li><a href="#services" data-i="nS">Services</a></li><li><a href="#digital" data-i="nD">Digital procurement</a></li><li><a href="#track" data-i="nT">Track order</a></li><li><a href="#rfq" data-i="nR">Contact</a></li></ul></div>
       <div><h3 data-i="fCo">Contact</h3><ul><li>Houston, TX, USA</li><li data-i="phone">Phone to be confirmed</li><li data-i="mail">Email to be confirmed</li></ul></div>
     </div>
-    <div class="fb"><span>© 2026 FH International Supply</span><span data-i="fDraft">Draft website · sample content</span></div>
+    <div class="fb"><span>© 2026 FH International Supply, LLC</span><span><a href="policies.html" data-i="fPol">Policies</a> · <span data-i="fDraft">Draft website · sample content</span></span></div>
   </div>
 </footer>
 
@@ -539,6 +540,8 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 </div>
 
 <script>
+/* Motor de automatización: pegue aquí la URL de la aplicación web de Apps Script. Vacío = modo demo. */
+const FH_API='';
 const T={
 en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Contact details and registration codes are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Digital procurement',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
 pill:'Since 2012 · Houston, Texas',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
@@ -547,15 +550,15 @@ panelL:'Sample order status',pnT:'RFQ-2026-0148',pnS:'Sample order',s1:'RFQ rece
 pE:'What we procure',pT:'Materials, equipment and package units',pS:'An extensive network of manufacturers, distributors and engineering companies around the world, to get each requirement to specification, at the best market price and on time.',
 svE:'Services',svT:'Procurement, logistics and technical services in one team',svS:'One partner from sourcing to delivery, plus the specialists to run the project.',svA:'Procurement',svAt:'Sourcing to your specification, cost and price negotiation, project and procurement control, and daily status reports in the format you need.',svB:'Logistics',svBt:'Best freight rates, complete shipping documentation, letters of credit and payments, and shipment tracking to site.',svC:'Quality assurance',svCt:'A QA team that checks legal standards and technical evaluations before goods ship, plus inspection services.',svR:'Professional and technical staff',mT:'Mission',mV:'Providing our customers with the best services in procurement, logistics and technical services, building long-term relationships with excellence and teamwork.',
 dE:'Digital procurement',dT:'Procurement that runs itself',dS:'Every request is logged, answered and followed up automatically, so buyers always know where their order is.',dNote:"Automations are set up with FH's own email, WhatsApp Business and spreadsheet or CRM.",
-trE:'Track order',trT:'Where is my order?',trS:'Enter your RFQ or PO number to see its status and download its documents.',trL:'RFQ or PO number',trB:'Track',trHint:'Demo: try FH-DEMO-001.',trEmpty:'Your order status will appear here.',trNo:'No order found with that number. In this demo, try FH-DEMO-001.',trDocs:'Documents',trEta:'Estimated delivery',trEtaV:'Day 9 · Houston yard',
+trE:'Track order',trT:'Where is my order?',trS:'Enter your RFQ or PO number to see its status and download its documents.',trL:'RFQ or PO number',trB:'Track',trHint:'Demo: try FH-DEMO-001.',trEmpty:'Your order status will appear here.',trNo:'No order found with that number. In this demo, try FH-DEMO-001.',trNoLive:'No order found with that number. Check the reference or contact sales.',trDocs:'Documents',trEta:'Estimated delivery',trEtaV:'Day 9 · Houston yard',
 iE:'Industries',iT:'Built for energy and heavy industry',iS:'Oil and gas, chemical and petrochemical, power, marine and automotive projects around the world.',
 prE:'How it works',prT:'From requirement to delivery, fully informed',prS:'A proactive team keeps you updated at every stage and prevents problems before they delay delivery.',
 wE:'Why FH',wT:'A supplier procurement teams can trust',cT:'Company at a glance',cA:'Headquarters',cB:'Founded',cO:'Offices',cOv:'South Korea',cI:'Industries',cIv:'Oil & gas, petrochemical, power, marine',cC:'Certifications',cD:'Languages',cDv:'English, Spanish',pend:'To be confirmed',capB:'Capability statement (PDF)',
 qE:'Request a quote',qT:'Send your RFQ. Get price, lead time and documents.',qS:'Type the items or upload your material list (Excel or CSV). You get a reference number at once.',addr:'Street address to be confirmed',phone:'Phone to be confirmed',mail:'Email to be confirmed',
 lN:'Name',lC:'Company',lE:'Email',lP:'Phone / WhatsApp',lI:'Items, specifications and quantities',phI:'e.g. 10 × ball valve 4" ASME 600 RF, carbon steel, with MTR',upB:'Upload material list (BOM)',upS:'Excel or CSV · drag and drop or browse',lD:'Delivery location',phD:'City, country',lW:'Needed by',send:'Send RFQ',
-fnote:"Draft: in the live site, the RFQ goes to FH's sales inbox and CRM.",fmiss:'Please fill in name, company, email, and the items or a material list.',bomRows:n=>`${n} line items read from the file. Preview:`,bomX:f=>`${f} attached. The sales team will read it.`,
+fnote:"Draft: in the live site, the RFQ goes to FH's sales inbox and CRM.",sending:'Sending your RFQ…',ferr:'It could not be sent. Please try again or email us.',trWait:'Looking up your order…',fmiss:'Please fill in name, company, email, and the items or a material list.',bomRows:n=>`${n} line items read from the file. Preview:`,bomX:f=>`${f} attached. The sales team will read it.`,
 okT:r=>`RFQ received · ${r}`,okL:['A confirmation email with this reference goes to you right away.','The sales team gets an instant alert with your items.','You receive the quote with price, lead time and documents list.','Track the order any time with this reference.'],
-fAbout:'International procurement, logistics and technical services. Houston, Texas.',fNav:'Site',fCo:'Contact',fDraft:'Draft website · sample content',
+fAbout:'International procurement, logistics and technical services. Houston, Texas.',fNav:'Site',fCo:'Contact',fDraft:'Draft website',fPol:'Policies',
 fab:'Ask FH',chT:'FH assistant',chS:'Replies instantly · EN · ES',close:'Close',chL:'Your question',chPh:'Ask about products, quotes or orders',sendL:'Send',
 P:[['pump','Rotating equipment','Compressors, pumps, turbines and engines.'],['valve','Piping, valves & fittings','Pipe, tubes, fittings and valves to project specifications.'],['power','Power & electrical','Power plants, electric transformers, speed controllers and cables.'],['heat','Boilers & heat transfer','Boilers, heat exchangers and refrigeration units.'],['drill','Drilling','Drill rigs, mud pumps, MWD and directional drilling.'],['pkg','Package units','Boiler, gas compression, compressor control, water treatment, filtration and steam generation packages.'],['ship','Marine, offshore & aviation','Boats, barges and tugboats, marine offshore services, helicopter and aviation services.'],['shield','Safety & industrial supply','Safety equipment, cleaning products, medical equipment, light and heavy vehicles.']],
 R:['MWD','Directional drillers','Company man','Tool pushers','Environmental & permits','Chemical engineers','Petrophysics','Petroleum engineers','Data management','Geologists','Mechanical engineers','Electrical engineers','Structural engineers','Project engineers','Planners & schedulers (Primavera)','Cost control','Project managers','Expeditors','Estimators','Turbine specialists (Mark V, Mark VI)'],
@@ -574,15 +577,15 @@ panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemp
 pE:'Qué conseguimos',pT:'Materiales, equipos y paquetes',pS:'Una amplia red de fabricantes, distribuidores y empresas de ingeniería en todo el mundo, para conseguir cada requerimiento según especificación, al mejor precio del mercado y a tiempo.',
 svE:'Servicios',svT:'Procura, logística y servicios técnicos en un solo equipo',svS:'Un solo aliado desde la compra hasta la entrega, con los especialistas para ejecutar el proyecto.',svA:'Procura',svAt:'Compra según su especificación, negociación de costos y precios, control de proyecto y procura, e informes diarios de estado en el formato que necesite.',svB:'Logística',svBt:'Las mejores tarifas de flete, documentación de embarque completa, cartas de crédito y pagos, y seguimiento del envío hasta el sitio.',svC:'Aseguramiento de calidad',svCt:'Un equipo de calidad que revisa normas legales y evaluaciones técnicas antes del despacho, además de servicios de inspección.',svR:'Personal profesional y técnico',mT:'Misión',mV:'Brindar a nuestros clientes los mejores servicios de procura, logística y servicios técnicos, creando relaciones a largo plazo con excelencia y trabajo en equipo.',
 dE:'Compras digitales',dT:'Compras que se gestionan solas',dS:'Cada solicitud se registra, se responde y se sigue automáticamente, para que el comprador siempre sepa dónde está su pedido.',dNote:'Las automatizaciones se configuran con el correo, WhatsApp Business y la hoja de cálculo o CRM de FH.',
-trE:'Seguir pedido',trT:'¿Dónde está mi pedido?',trS:'Ingrese su número de RFQ u orden de compra para ver el estado y descargar los documentos.',trL:'Número de RFQ u orden de compra',trB:'Buscar',trHint:'Demo: pruebe FH-DEMO-001.',trEmpty:'Aquí aparecerá el estado de su pedido.',trNo:'No hay pedidos con ese número. En esta demo, pruebe FH-DEMO-001.',trDocs:'Documentos',trEta:'Entrega estimada',trEtaV:'Día 9 · patio en Houston',
+trE:'Seguir pedido',trT:'¿Dónde está mi pedido?',trS:'Ingrese su número de RFQ u orden de compra para ver el estado y descargar los documentos.',trL:'Número de RFQ u orden de compra',trB:'Buscar',trHint:'Demo: pruebe FH-DEMO-001.',trEmpty:'Aquí aparecerá el estado de su pedido.',trNo:'No hay pedidos con ese número. En esta demo, pruebe FH-DEMO-001.',trNoLive:'No hay pedidos con ese número. Revise la referencia o contacte a ventas.',trDocs:'Documentos',trEta:'Entrega estimada',trEtaV:'Día 9 · patio en Houston',
 iE:'Industrias',iT:'Hecho para la energía y la industria pesada',iS:'Proyectos de petróleo y gas, química y petroquímica, energía, sector marino y automotriz en todo el mundo.',
 prE:'Cómo funciona',prT:'Del requerimiento a la entrega, siempre informado',prS:'Un equipo proactivo le mantiene al día en cada etapa y previene problemas antes de que retrasen la entrega.',
 wE:'Por qué FH',wT:'Un proveedor en el que confían los equipos de compras',cT:'La empresa en breve',cA:'Sede',cB:'Fundación',cO:'Oficinas',cOv:'Corea del Sur',cI:'Industrias',cIv:'Petróleo y gas, petroquímica, energía, marina',cC:'Certificaciones',cD:'Idiomas',cDv:'Inglés, español',pend:'Por confirmar',capB:'Capability statement (PDF)',
 qE:'Solicitar cotización',qT:'Envíe su RFQ. Reciba precio, plazo y documentos.',qS:'Escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante.',addr:'Dirección por confirmar',phone:'Teléfono por confirmar',mail:'Correo por confirmar',
 lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono / WhatsApp',lI:'Artículos, especificaciones y cantidades',phI:'p. ej. 10 × válvula de bola 4" ASME 600 RF, acero al carbono, con MTR',upB:'Subir lista de materiales (BOM)',upS:'Excel o CSV · arrastre el archivo o búsquelo',lD:'Lugar de entrega',phD:'Ciudad, país',lW:'Fecha requerida',send:'Enviar RFQ',
-fnote:'Borrador: en la web final, la RFQ llega al correo de ventas y al CRM de FH.',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
+fnote:'Borrador: en la web final, la RFQ llega al correo de ventas y al CRM de FH.',sending:'Enviando su RFQ…',ferr:'No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.',trWait:'Buscando su pedido…',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
 okT:r=>`RFQ recibida · ${r}`,okL:['Le llega al instante un correo de confirmación con esta referencia.','El equipo de ventas recibe una alerta inmediata con sus artículos.','Recibe la cotización con precio, plazo y lista de documentos.','Puede seguir el pedido en cualquier momento con esta referencia.'],
-fAbout:'Procura internacional, logística y servicios técnicos. Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador · contenido de ejemplo',
+fAbout:'Procura internacional, logística y servicios técnicos. Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador',fPol:'Políticas',
 fab:'Pregúntale a FH',chT:'Asistente de FH',chS:'Responde al instante · EN · ES',close:'Cerrar',chL:'Su pregunta',chPh:'Pregunte por productos, cotizaciones o pedidos',sendL:'Enviar',
 P:[['pump','Equipos rotativos','Compresores, bombas, turbinas y motores.'],['valve','Tubería, válvulas y conexiones','Tubería, tubos, conexiones y válvulas según especificación del proyecto.'],['power','Energía y electricidad','Plantas de energía, transformadores, controladores de velocidad y cables.'],['heat','Calderas e intercambio de calor','Calderas, intercambiadores de calor y unidades de refrigeración.'],['drill','Perforación','Taladros, bombas de lodo, MWD y perforación direccional.'],['pkg','Paquetes','Paquetes de calderas, compresión de gas, control de compresores, tratamiento de agua, filtración y generación de vapor.'],['ship','Marino, costa afuera y aviación','Barcos, barcazas y remolcadores, servicios costa afuera, helicópteros y aviación.'],['shield','Seguridad y suministros industriales','Equipos de seguridad, productos de limpieza, equipos médicos y vehículos livianos y pesados.']],
 R:['MWD','Perforadores direccionales','Company man','Tool pushers','Ambiente y permisos','Ingenieros químicos','Petrofísica','Ingenieros de petróleo','Gestión de datos','Geólogos','Ingenieros mecánicos','Ingenieros eléctricos','Ingenieros estructurales','Ingenieros de proyecto','Planificadores (Primavera)','Control de costos','Gerentes de proyecto','Expeditors','Estimadores','Especialistas en turbinas (Mark V, Mark VI)'],
@@ -597,6 +600,7 @@ A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o 
 };
 const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>',power:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heat:'<path d="M8 21c-2-2-2-5 0-7s2-5 0-7M13 21c-2-2-2-5 0-7s2-5 0-7M18 21c-2-2-2-5 0-7s2-5 0-7"/>',pkg:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
 form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',track:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'};
+const CATS=["rotating-equipment", "piping-valves-fittings", "power-electrical", "boilers-heat-transfer", "drilling", "package-units", "marine-offshore-aviation", "safety-industrial-supply"];
 const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 let L='en';try{const s=localStorage.getItem('fhLang');if(s)L=s;else if((navigator.language||'').toLowerCase().startsWith('es'))L='es';}catch(e){}
@@ -612,7 +616,7 @@ function render(){const t=T[L];document.documentElement.lang=L;
  document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t[e.dataset.ph];});
  document.querySelectorAll('[data-al]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.al]);});
  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
- $('prods').innerHTML=t.P.map((p,n)=>`<div class="pi" style="--n:${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></div>`).join('');
+ $('prods').innerHTML=t.P.map((p,n)=>`<a class="pi" href="products/${CATS[n]}.html" style="--n:${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
  $('feats').innerHTML=t.F.map((f,n)=>`<div class="ft" style="--n:${n}"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
  $('flow').innerHTML=t.W.map((w,n)=>`<div class="fl" style="--n:${n}"><i aria-hidden="true">${n+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
  $('inds').innerHTML=t.I.map((i,n)=>`<div class="ind" style="--n:${n}"><small>${i[0]}</small><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
@@ -641,25 +645,37 @@ if(!reduced&&matchMedia('(pointer:fine)').matches){
 /* cotización rápida */
 $('quick').addEventListener('submit',e=>{e.preventDefault();const v=$('q').value.trim();if(v)$('f-items').value=v;$('rfq').scrollIntoView({behavior:reduced?'auto':'smooth'});setTimeout(()=>$('f-name').focus({preventScroll:true}),reduced?0:700);});
 /* lista de materiales */
-let bomRows=0;
-function readBom(file){if(!file)return;const ext=file.name.split('.').pop().toLowerCase();
+let bomRows=0,bomFile=null;
+function readBom(file){if(!file)return;bomFile=file;const ext=file.name.split('.').pop().toLowerCase();
  if(ext==='csv'||ext==='txt'){const r=new FileReader();r.onload=()=>{const rows=String(r.result).split(/\r?\n/).map(l=>l.split(/[;,\t]/).map(c=>c.trim())).filter(r=>r.some(c=>c));bomRows=Math.max(0,rows.length-1);const head=rows[0]||[];const body=rows.slice(1,5);
   $('bom').innerHTML=`<p>${esc(T[L].bomRows(bomRows))}</p><table><tr>${head.slice(0,4).map(h=>`<th>${esc(h)}</th>`).join('')}</tr>${body.map(r=>`<tr>${r.slice(0,4).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</table>`;};r.readAsText(file);}
  else{bomRows=1;$('bom').textContent=T[L].bomX(file.name);}}
 $('f-file').addEventListener('change',e=>readBom(e.target.files[0]));
 const drop=$('drop');['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('on')}));['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('on')}));drop.addEventListener('drop',e=>readBom(e.dataTransfer.files[0]));
-/* envío RFQ (demo) */
-$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const ok=['name','company','email'].every(n=>f[n].value.trim())&&(f.items.value.trim()||bomRows);
+/* envío RFQ */
+function b64(file){return new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]);r.onerror=ko;r.readAsDataURL(file);});}
+function showOk(ref){const box=$('ok');box.classList.remove('on');void box.offsetWidth;box.innerHTML=`<b>${esc(T[L].okT(ref))}</b><ol>${T[L].okL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;box.classList.add('on');box.focus();}
+$('form').addEventListener('submit',async e=>{e.preventDefault();const f=e.target;const ok=['name','company','email'].every(n=>f[n].value.trim())&&(f.items.value.trim()||bomRows);
  if(!ok){$('fmsg').textContent=T[L].fmiss;return;}
- const ref=`RFQ-${new Date().getFullYear()}-${String(Math.floor(1000+Math.random()*9000))}`;
- const box=$('ok');box.classList.remove('on');void box.offsetWidth;box.innerHTML=`<b>${esc(T[L].okT(ref))}</b><ol>${T[L].okL.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;box.classList.add('on');box.focus();$('fmsg').textContent=T[L].fnote;f.reset();$('bom').textContent='';bomRows=0;});
+ const btn=f.querySelector('button[type=submit]');
+ if(!FH_API){showOk(`RFQ-${new Date().getFullYear()}-${String(Math.floor(1000+Math.random()*9000))}`);$('fmsg').textContent=T[L].fnote;f.reset();$('bom').textContent='';bomRows=0;bomFile=null;return;}
+ btn.disabled=true;$('fmsg').textContent=T[L].sending;
+ try{const data={lang:L,website:f.website.value,name:f.name.value,company:f.company.value,email:f.email.value,phone:f.phone.value,items:f.items.value,dest:f.dest.value,when:f.when.value};
+  if(bomFile&&bomFile.size<=8*1024*1024)data.bom={name:bomFile.name,type:bomFile.type,data:await b64(bomFile)};
+  const r=await fetch(FH_API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(data)});const j=await r.json();
+  if(j.ok&&j.ref){showOk(j.ref);$('fmsg').textContent='';f.reset();$('bom').textContent='';bomRows=0;bomFile=null;}else{$('fmsg').textContent=T[L].ferr;}
+ }catch(x){$('fmsg').textContent=T[L].ferr;}finally{btn.disabled=false;}});
 /* seguimiento (demo) */
 const ORD={'FH-DEMO-001':{st:3,docs:['MTR','CoC','Packing list']}};
-function showTrack(n){const t=T[L];const o=ORD[n];lastTrack=n;
- if(!o){$('tres').innerHTML=`<div class="empty">${esc(t.trNo)}</div>`;return;}
+function showTrack(n,o){const t=T[L];o=o||ORD[n];lastTrack=n;
+ if(!o){$('tres').innerHTML=`<div class="empty">${esc(FH_API?t.trNoLive:t.trNo)}</div>`;return;}
  const steps=[[t.s1,t.s1s],[t.s2,t.s2s],[t.s3,t.s3s],[t.s4,t.s4s],[t.s5,t.s5s]];
- $('tres').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-weight:600">${esc(n)}</b><small style="color:var(--ink3);font-size:13px">${esc(t.trEta)}: ${esc(t.trEtaV)}</small></div><ol class="tl">${steps.map((s,i)=>`<li class="${i<o.st?'done':i===o.st?'now':''}" style="--k:${i}"><span class="d">${i<o.st?CK:''}</span><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div><time></time></li>`).join('')}</ol><div class="docs"><span style="font-size:13px;color:var(--ink3);margin-right:4px">${esc(t.trDocs)}:</span>${o.docs.map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</div>`;}
-$('tform').addEventListener('submit',e=>{e.preventDefault();const n=$('tn').value.trim().toUpperCase();if(n)showTrack(n);});
+ $('tres').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-weight:600">${esc(n)}</b><small style="color:var(--ink3);font-size:13px">${esc(t.trEta)}: ${esc(o.eta||t.trEtaV)}</small></div><ol class="tl">${steps.map((s,i)=>`<li class="${i<o.st?'done':i===o.st?'now':''}" style="--k:${i}"><span class="d">${i<o.st?CK:''}</span><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div><time></time></li>`).join('')}</ol><div class="docs"><span style="font-size:13px;color:var(--ink3);margin-right:4px">${esc(t.trDocs)}:</span>${o.docs.map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</div>`;}
+$('tform').addEventListener('submit',async e=>{e.preventDefault();const n=$('tn').value.trim().toUpperCase();if(!n)return;
+ if(!FH_API||ORD[n]){showTrack(n);return;}
+ $('tres').innerHTML=`<div class="empty">${esc(T[L].trWait)}</div>`;
+ try{const j=await (await fetch(FH_API+'?action=track&ref='+encodeURIComponent(n))).json();
+  if(j.found){ORD[n]={st:j.step,docs:j.docs,eta:j.eta};}showTrack(n);}catch(x){$('tres').innerHTML=`<div class="empty">${esc(T[L].ferr)}</div>`;}});
 /* asistente */
 function add(txt,who){const d=document.createElement('div');d.className='m '+who;d.textContent=txt;$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;}
 function reply(txt){if(reduced){add(txt,'b');return;}const t=document.createElement('div');t.className='m b typing';t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-hidden','true');$('msgs').appendChild(t);$('msgs').scrollTop=$('msgs').scrollHeight;setTimeout(()=>{t.remove();add(txt,'b');},650);}
