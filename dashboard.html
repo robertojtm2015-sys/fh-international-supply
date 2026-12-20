@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Management dashboard · FH International Supply</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/app.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="hd">
+  <a class="logo" href="index.html" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+</div></header>
+<main id="main">
+  <section id="vKey" hidden>
+    <div class="card narrow">
+      <h1 data-i="kT">Management dashboard</h1>
+      <p class="lead" data-i="kS">Enter the private key to see FH's live numbers.</p>
+      <form id="fk" class="row" novalidate><label for="key" data-i="kL">Private key</label><input id="key" type="password" autocomplete="current-password" required><button class="btn p w row" type="submit" data-i="kB">Open dashboard</button></form>
+      <p class="msg" id="km" role="status"></p>
+    </div>
+  </section>
+  <section id="vDash" hidden>
+    <div class="top"><div><h1 data-i="dT">Management dashboard</h1><p class="who" id="upd"></p></div><div class="acts"><span class="demo" id="demoTag" hidden data-i="demo">Demo · sample data</span><button class="btn o" type="button" id="rf" data-i="rf">Refresh</button></div></div>
+    <div class="kpis" id="kpis"></div>
+    <div class="grid2">
+      <div class="card"><h2 data-i="c1">Requests and orders won, last 12 months</h2><div id="ch1" class="chart"></div><p class="legend"><span class="k1"></span><span data-i="lg1">Requests</span><span class="k2"></span><span data-i="lg2">Won</span></p></div>
+      <div class="card"><h2 data-i="c2">Value won per month (USD)</h2><div id="ch2" class="chart"></div></div>
+      <div class="card"><h2 data-i="c3">Top customers by value won</h2><ol class="rank" id="cus"></ol></div>
+      <div class="card"><h2 data-i="c4">Best-rated suppliers</h2><ol class="rank" id="sup"></ol></div>
+    </div>
+  </section>
+</main>
+<footer>© 2026 FH International Supply, LLC</footer>
+<script src="js/config.js?v=1"></script>
+<script src="js/i18n-pages.js?v=1"></script>
+<script>
+const API=window.FH_API||'';const $=id=>document.getElementById(id);const demo=!API;
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const T=Object.assign({
+en:{skip:'Skip to content',kT:'Management dashboard',kS:"Enter the private key to see FH's live numbers.",kL:'Private key',kB:'Open dashboard',dT:'Management dashboard',demo:'Demo · sample data',rf:'Refresh',c1:'Requests and orders won, last 12 months',c2:'Value won per month (USD)',c3:'Top customers by value won',c4:'Best-rated suppliers',lg1:'Requests',lg2:'Won',
+ k:['Open requests','Win rate','Value won, last 12 months','Days to quote (avg.)','Unpaid invoices','Overdue','New tenders'],upd:'Updated',bad:'That key is not valid.',err:'We could not load the data. Try again in a moment.',none:'No data yet.'},
+es:{skip:'Saltar al contenido',kT:'Panel de gerencia',kS:'Escriba la clave privada para ver las cifras de FH en vivo.',kL:'Clave privada',kB:'Abrir panel',dT:'Panel de gerencia',demo:'Demo · datos de muestra',rf:'Actualizar',c1:'Solicitudes y pedidos ganados, últimos 12 meses',c2:'Monto ganado por mes (USD)',c3:'Mejores clientes por monto ganado',c4:'Proveedores mejor calificados',lg1:'Solicitudes',lg2:'Ganados',
+ k:['Solicitudes abiertas','Tasa de éxito','Ganado, últimos 12 meses','Días para cotizar (prom.)','Facturas por cobrar','Vencido','Licitaciones nuevas'],upd:'Actualizado',bad:'La clave no es válida.',err:'No pudimos cargar los datos. Intente de nuevo en un momento.',none:'Todavía no hay datos.'}},(window.FH_PAGES_T||{}).dashboard||{});
+let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let key='',data=null;try{key=sessionStorage.getItem('fhKey')||'';}catch(e){}
+function demoData(){const now=new Date(),months=[];const r=[28,31,26,35,33,38,41,36,44,39,42,46],w=[9,11,8,13,12,14,15,13,17,15,16,18],v=[212,248,180,301,276,322,356,310,398,344,371,412];
+ for(let k=11;k>=0;k--){const d=new Date(now.getFullYear(),now.getMonth()-k,1);const i=11-k;months.push({m:d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),rfqs:r[i],won:w[i],valueWon:v[i]*1000});}
+ return {ok:true,updated:now,months,open:12,winRate:.38,avgDaysToQuote:1.6,unpaid:61400,overdue:6420,tenders:9,topCustomers:[{name:'Customer A',value:612000},{name:'Customer B',value:488000},{name:'Customer C',value:301000},{name:'Customer D',value:214000},{name:'Customer E',value:156000}],suppliers:[{name:'Supplier B',score:91},{name:'Supplier A',score:78},{name:'Supplier D',score:74},{name:'Supplier C',score:62}]};}
+function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=t.dT+' · FH International Supply';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));if(data)draw();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+const usd=n=>'$'+(n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e3?Math.round(n/1e3)+'k':Math.round(n));
+const mlab=m=>{const [y,mm]=m.split('-');return new Date(+y,+mm-1,1).toLocaleDateString(L==='es'?'es':L==='pt'?'pt-BR':L==='fr'?'fr':'en-US',{month:'short'});};
+function bars(el,ms){const W=640,H=240,P={l:34,r:8,t:12,b:26},max=Math.max(1,...ms.map(m=>m.rfqs));const bw=(W-P.l-P.r)/ms.length;const y=v=>H-P.b-(v/max)*(H-P.t-P.b);
+ const ticks=[0,.5,1].map(f=>Math.round(max*f));
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((T[L]||T.en).c1)}">${ticks.map(v=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(v)}" y2="${y(v)}" class="gl"/><text x="${P.l-6}" y="${y(v)+4}" class="ax" text-anchor="end">${v}</text>`).join('')}
+ ${ms.map((m,i)=>{const x=P.l+i*bw;return `<rect x="${x+bw*.12}" y="${y(m.rfqs)}" width="${bw*.36}" height="${H-P.b-y(m.rfqs)}" rx="3" class="b1"><title>${m.m}: ${m.rfqs}</title></rect><rect x="${x+bw*.52}" y="${y(m.won)}" width="${bw*.36}" height="${H-P.b-y(m.won)}" rx="3" class="b2"><title>${m.m}: ${m.won}</title></rect><text x="${x+bw/2}" y="${H-8}" class="ax" text-anchor="middle">${esc(mlab(m.m))}</text>`}).join('')}</svg>`;}
+function line(el,ms){const W=640,H=240,P={l:46,r:12,t:28,b:26},max=Math.max(1,...ms.map(m=>m.valueWon));const sx=(W-P.l-P.r)/(ms.length-1||1);const y=v=>H-P.b-(v/max)*(H-P.t-P.b);
+ const pts=ms.map((m,i)=>[P.l+i*sx,y(m.valueWon)]);const d=pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).join(' ');
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc((T[L]||T.en).c2)}">${[0,.5,1].map(f=>`<line x1="${P.l}" x2="${W-P.r}" y1="${y(max*f)}" y2="${y(max*f)}" class="gl"/><text x="${P.l-6}" y="${y(max*f)+4}" class="ax" text-anchor="end">${usd(max*f)}</text>`).join('')}
+ <path d="${d} L${pts[pts.length-1][0]} ${H-P.b} L${P.l} ${H-P.b}Z" class="ar"/><path d="${d}" class="ln"/>${pts.map((p,i)=>`<circle cx="${p[0]}" cy="${p[1]}" r="3.5" class="pt"><title>${ms[i].m}: ${usd(ms[i].valueWon)}</title></circle><text x="${p[0]}" y="${H-8}" class="ax" text-anchor="middle">${esc(mlab(ms[i].m))}</text>`).join('')}
+ <text x="${pts[pts.length-1][0]-4}" y="${pts[pts.length-1][1]-10}" class="vl" text-anchor="end">${usd(ms[ms.length-1].valueWon)}</text></svg>`;}
+function draw(){const t=T[L]||T.en,d=data;$('demoTag').hidden=!demo;
+ $('upd').textContent=t.upd+': '+new Date(d.updated).toLocaleString(L==='es'?'es':L==='pt'?'pt-BR':L==='fr'?'fr':'en-US');
+ const won=d.months.reduce((a,m)=>a+m.valueWon,0);
+ const k=[d.open,d.winRate==null?'—':Math.round(d.winRate*100)+'%',usd(won),d.avgDaysToQuote==null?'—':d.avgDaysToQuote.toFixed(1),usd(d.unpaid),usd(d.overdue),d.tenders];
+ $('kpis').innerHTML=k.map((v,i)=>`<div class="kpi${i===5&&d.overdue>0?' warn':''}" style="--k:${i}"><small>${esc(t.k[i])}</small><b>${esc(v)}</b></div>`).join('');
+ bars($('ch1'),d.months);line($('ch2'),d.months);
+ const maxc=Math.max(1,...d.topCustomers.map(c=>c.value));
+ $('cus').innerHTML=d.topCustomers.length?d.topCustomers.map(c=>`<li><span>${esc(c.name)}</span><i style="--v:${c.value/maxc*100}"></i><b>${usd(c.value)}</b></li>`).join(''):`<li class="empty">${esc(t.none)}</li>`;
+ $('sup').innerHTML=d.suppliers.length?d.suppliers.map(s=>`<li><span>${esc(s.name)}</span><i style="--v:${Number(s.score)||0}"></i><b>${esc(s.score)}</b></li>`).join(''):`<li class="empty">${esc(t.none)}</li>`;}
+async function load(){const t=T[L]||T.en;
+ if(demo){data=demoData();$('vDash').hidden=false;draw();return;}
+ if(!key){$('vKey').hidden=false;return;}
+ try{const j=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'kpi',key})})).json();
+  if(!j.ok){key='';try{sessionStorage.removeItem('fhKey')}catch(e){}$('vDash').hidden=true;$('vKey').hidden=false;$('km').textContent=t.bad;return;}
+  data=j;$('vKey').hidden=true;$('vDash').hidden=false;draw();}catch(x){$('vKey').hidden=false;$('km').textContent=t.err;}}
+$('fk').addEventListener('submit',e=>{e.preventDefault();key=$('key').value.trim();try{sessionStorage.setItem('fhKey',key)}catch(x){}load();});
+$('rf').addEventListener('click',load);
+render();load();
+</script>
+</body>
+</html>

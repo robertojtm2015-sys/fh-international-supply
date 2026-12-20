@@ -293,7 +293,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 /* barra de progreso de lectura */
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--blue2);transform:scaleX(0);transform-origin:left;z-index:70}
 
-@media (max-width:1160px){
+@media (max-width:1260px){
   nav.main{display:none}
   nav.main.open{display:flex;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 16px}
   .burger{display:inline-flex}
@@ -348,8 +348,8 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 @media (min-width:1200px){.hero .wrap{grid-template-columns:minmax(0,640px)}}
 
 /* plataforma FH */
-.plat{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
-.plat>*,.ai-grid>*{min-width:0}
+.plat-g{display:grid;grid-template-columns:330px 1fr;gap:28px;align-items:start}
+.plat-g>*,.ai-grid>*,.lc>*{min-width:0}
 .pt{display:flex;flex-direction:column;gap:4px}
 .pt [role=tab]{display:flex;gap:14px;align-items:center;text-align:left;background:none;border:1px solid transparent;border-radius:14px;padding:12px 14px;font:inherit;color:var(--ink);cursor:pointer;transition:background .3s,border-color .3s}
 .pt [role=tab]:hover{background:var(--ice)}
@@ -370,7 +370,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 .tw{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
 .tw table{width:100%;border-collapse:collapse;font-size:13.5px}
 .tw th,.tw td{padding:9px 12px;text-align:left;border-bottom:1px solid var(--line);white-space:nowrap}
-.tw thead th{font-weight:500;color:var(--ink3);background:var(--ice)}
+.tw thead th{font-weight:500;color:var(--ink2);background:var(--ice)}
 .tw tbody tr:last-child>*{border-bottom:0}
 .ai-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:16px}
 .ai-grid small{display:block;font-size:12.5px;color:var(--ink3);margin-bottom:6px}
@@ -408,9 +408,104 @@ table.sup td.best{font-weight:600}
 .aib{margin-top:12px}.aib[disabled]{opacity:.6;cursor:progress}
 .aires{font-size:13.5px;color:var(--ink2);margin-top:10px}.aires ul{margin:6px 0 0 18px}.aires a{color:var(--blue2)}
 .nav-portal{font-weight:500}
-@media (max-width:1060px){.plat{grid-template-columns:1fr}.pt{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px}.pt::-webkit-scrollbar{display:none}.pt [role=tab]{flex:none;padding:10px 12px}.pt small{display:none}.pt b{font-size:14px;white-space:nowrap}}
+@media (max-width:1060px){.plat-g{grid-template-columns:1fr}.pt{flex-direction:row;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin:0 -20px;padding-left:20px;padding-right:20px}.pt::-webkit-scrollbar{display:none}.pt [role=tab]{flex:none;padding:10px 12px}.pt small{display:none}.pt b{font-size:14px;white-space:nowrap}}
 @media (max-width:700px){.ai-grid{grid-template-columns:1fr}.pp-body{padding:20px}.po-list li{grid-template-columns:1fr auto}.po-list .st{grid-column:1/-1;grid-row:2}.sup-tot{margin-left:0;width:100%}}
 @media (prefers-reduced-motion:reduce){.pp.in .pp-body,.tw tr.new,table.sup.go td,.tn-list li,.wa-m{animation:none}}
+
+.pcat{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:22px}
+.pcat button{font:inherit;font-size:14px;font-weight:500;color:var(--ink2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:9px 16px;cursor:pointer;transition:background .3s,color .3s,border-color .3s}
+.pcat button:hover{border-color:var(--blue2)}
+.pcat button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.rs{display:inline-block;font-size:12.5px;font-weight:500;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.rs.ok{background:#E4F4EC;color:#16694B}.rs.bad{background:#FDE7E7;color:#A3261C}.rs.warn{background:#FFF1D6;color:#7A4E00}
+.acc{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.acc-q{border:1px solid var(--line);border-radius:16px;padding:16px 18px}.acc-q>small{font-size:12.5px;color:var(--ink2)}
+.acc-q ul{list-style:none;margin:10px 0}.acc-q li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--line);font-size:14px}
+.acc-q li small{display:block;color:var(--ink2);font-size:12.5px}.acc-t{display:flex;justify-content:space-between;font-weight:600}
+.acc-s{list-style:none;display:grid;gap:10px;align-content:start}
+.acc-s li{display:flex;gap:12px;align-items:center;font-size:14.5px;animation:pIn .5s var(--ease) both;animation-delay:calc(var(--k)*160ms)}
+.acc-s span{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--ice);color:var(--blue);font-size:13px;font-weight:600}
+.lc{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+.lc-in{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px}
+.lc-in label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}
+.lc-in input,.lc-in select{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}
+.lc-in input:focus,.lc-in select:focus{outline:none;border-color:var(--blue2);box-shadow:0 0 0 3px rgba(43,108,176,.18)}
+.lc-ru{grid-column:1/-1;font-size:12.5px;color:var(--ink2);margin-top:-4px}
+.lc-out{background:var(--ice);border-radius:16px;padding:18px}
+.lc-out>small{font-size:13px;color:var(--ink2)}.lc-tot{display:block;font-size:32px;font-weight:600;letter-spacing:-.03em;margin:2px 0 10px;font-variant-numeric:tabular-nums}
+.lc-out ul{list-style:none}.lc-out li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.lc-out li b{font-variant-numeric:tabular-nums;font-weight:500}.lc-out li em{grid-column:1/-1;font-style:normal;font-size:12px}
+.lc-out li small{color:var(--ink2);font-size:12px}
+.lc-out em.fh{color:#16694B}.lc-out em.by{color:#7A4E00}
+.tn-one{border:1px solid var(--line);border-radius:14px;padding:14px 16px;display:grid;gap:4px}.tn-one .src{font-size:12px;font-weight:600;color:var(--blue2)}.tn-one b{font-weight:500}
+.doc{margin-top:16px;border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;box-shadow:0 18px 40px -30px rgba(11,29,51,.4)}
+.doc>small{font-size:12.5px;color:var(--ink2)}.dsec{padding:10px 0;border-bottom:1px solid var(--line);animation:pIn .5s var(--ease) both}.dsec:last-child{border-bottom:0}
+.dsec b{font-weight:600;font-size:15px}.dsec p{font-size:14px;color:var(--ink2);margin-top:3px}
+.dsec mark{background:#FFF1D6;color:#7A4E00;border-radius:4px;padding:0 3px}
+.file{display:flex;gap:12px;align-items:center;border:1px dashed var(--sky);border-radius:14px;padding:12px 16px;background:var(--ice)}
+.file svg{width:26px;height:26px;stroke:var(--blue2);fill:none;stroke-width:1.7}.file small{display:block;color:var(--ink2);font-size:12.5px}
+.rq{margin-top:14px;animation:pIn .5s var(--ease) both}.rq>b{font-size:13px;color:var(--ink2);font-weight:500}
+.rq ul{list-style:none;margin-top:6px;border:1px solid var(--line);border-radius:14px}
+.rq li{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14px}.rq li:last-child{border-bottom:0}
+.rq input{margin-top:4px;width:16px;height:16px;accent-color:var(--navy)}.rq small{color:var(--ink2)}.rq li.q:before{content:"?";font-weight:600;color:var(--blue2)}
+.calw{display:grid;grid-template-columns:auto 1fr;gap:24px;align-items:start}
+.calm b{font-weight:600}.calg{display:grid;grid-template-columns:repeat(7,38px);gap:4px;margin-top:10px;text-align:center;font-size:13px}
+.calg i{font-style:normal;color:var(--ink2);font-size:12px}.calg span{height:34px;display:grid;place-items:center;border-radius:9px;font-variant-numeric:tabular-nums}
+.calg span.ev{background:var(--navy);color:#fff;font-weight:600}
+.cale{list-style:none;display:grid;gap:10px}.cale li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:14px;padding:12px 14px;animation:pIn .5s var(--ease) both;animation-delay:calc(var(--k)*140ms)}
+.cale b{flex:none;width:36px;height:36px;border-radius:10px;background:var(--ice);display:grid;place-items:center;font-weight:600}
+table.mt.go tbody tr{animation:pIn .45s var(--ease) both;animation-delay:calc(var(--k)*200ms)}
+.db{list-style:none;display:grid;gap:8px}
+.db li{display:flex;gap:12px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:14.5px}
+.db span{font-variant-numeric:tabular-nums;font-size:12.5px;font-weight:600;color:var(--blue2)}
+.db.go li{animation:dbIn .5s var(--ease) both}.db.go li:nth-child(2){animation-delay:.25s}.db.go li:nth-child(3){animation-delay:.5s}.db.go li:nth-child(4){animation-delay:.75s}.db.go li:nth-child(5){animation-delay:1s}.db.go li:nth-child(6){animation-delay:1.25s}
+@keyframes dbIn{from{opacity:.2;transform:translateX(10px)}to{opacity:1;transform:none;border-color:#BFE3CF}}
+.db-done{margin-top:12px;font-weight:500;color:#16694B}
+.sc{display:grid;grid-template-columns:1.2fr 1fr auto;gap:10px;align-items:end}
+.sc label{display:block;font-size:12.5px;color:var(--ink2);margin-bottom:4px}.sc input{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.scr-r{margin-top:14px;border-radius:12px;padding:12px 14px;font-weight:500;font-size:14.5px}.scr-r.ok{background:#E4F4EC;color:#16694B}.scr-r.rv{background:#FFF1D6;color:#7A4E00}
+table.scr .bar{display:inline-block;width:80px;height:8px;border-radius:9px;background:var(--line);margin-right:8px;vertical-align:middle;overflow:hidden}
+table.scr .bar i{display:block;height:100%;width:calc(var(--v)*1%);background:var(--navy);border-radius:9px;animation:barIn 1s var(--ease) both;animation-delay:calc(var(--k)*150ms);transform-origin:left}
+@keyframes barIn{from{transform:scaleX(0)}to{transform:none}}
+.tw td.num{font-variant-numeric:tabular-nums}
+.kp{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.kp div{border:1px solid var(--line);border-radius:14px;padding:14px;animation:pIn .5s var(--ease) both;animation-delay:calc(var(--k)*120ms)}
+.kp small{display:block;font-size:12.5px;color:var(--ink2)}.kp b{font-size:24px;font-weight:600;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+@media (max-width:820px){.acc,.lc,.calw{grid-template-columns:1fr}.kp{grid-template-columns:1fr 1fr}.sc{grid-template-columns:1fr}}
+@media (max-width:420px){.lc-in{grid-template-columns:1fr}.calg{grid-template-columns:repeat(7,1fr)}}
+@media (prefers-reduced-motion:reduce){.acc-s li,.dsec,.rq,.cale li,table.mt.go tbody tr,.db.go li,table.scr .bar i,.kp div{animation:none}}
+
+.bkb{margin-top:22px}
+dialog.bk{border:0;border-radius:22px;padding:26px 28px;width:min(620px,calc(100vw - 24px));max-height:calc(100vh - 24px);color:var(--ink);box-shadow:0 40px 80px -30px rgba(11,29,51,.5)}
+dialog.bk::backdrop{background:rgba(11,29,51,.45);backdrop-filter:blur(3px)}
+dialog.bk[open]{animation:pIn .4s var(--ease)}
+.bk-x{position:absolute;top:14px;right:14px}.bk-x .x{width:36px;height:36px;border-radius:50%;border:0;background:var(--ice);cursor:pointer;display:grid;place-items:center}
+.bk-x svg{width:18px;height:18px;stroke:var(--ink);fill:none;stroke-width:2;stroke-linecap:round}
+dialog.bk h2{font-size:22px;font-weight:600;letter-spacing:-.02em;padding-right:40px}
+.bk-sub{font-size:14px;color:var(--ink2);margin-top:4px}
+.bk-demo{font-size:13px;color:#7A4E00;background:#FFF6E0;border-radius:10px;padding:8px 12px;margin-top:12px}
+.bk-msg{font-size:14px;color:var(--ink2);margin-top:14px;min-height:1.2em}
+dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;color:var(--ink2);margin-bottom:6px}
+.bk-days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.bk-days button{flex:none;font:inherit;font-size:13.5px;border:1px solid var(--line);background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer}
+.bk-days button[aria-pressed=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+.bk-times{display:flex;flex-wrap:wrap;gap:6px}
+.bk-times label{position:relative}.bk-times input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.bk-times span{display:block;font-size:14px;font-variant-numeric:tabular-nums;border:1px solid var(--line);border-radius:10px;padding:8px 12px}
+.bk-times input:checked+span{background:var(--ice);border-color:var(--blue2);color:var(--blue);font-weight:600}
+.bk-times input:focus-visible+span{outline:3px solid var(--sky);outline-offset:2px}
+.bk-f{display:grid;grid-template-columns:1fr 1fr;gap:10px 12px;margin:16px 0}.bk-f .full{grid-column:1/-1}
+.bk-f label{display:block;font-size:13px;color:var(--ink2);margin-bottom:4px}
+.bk-f input,.bk-f textarea{width:100%;font:inherit;font-size:15px;border:1px solid var(--line);border-radius:10px;padding:10px 12px}
+.bk-ok{text-align:center;padding:20px 0;outline:none}.bk-ok .ck{width:56px;height:56px;border-radius:50%;background:#E4F4EC;color:#16694B;display:grid;place-items:center;margin:0 auto 14px}
+.bk-ok .ck svg{width:28px;height:28px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:560px){dialog.bk{padding:22px 18px}.bk-f{grid-template-columns:1fr}}
+
+.co>*{min-width:0}.glance .btn{white-space:normal;text-align:left}h2,h3{overflow-wrap:break-word}
+
+.hd .logo,.hd .lang,.hd>.btn{flex:none}.hd>.btn{white-space:nowrap}
+
+@media (min-width:1261px){nav.main a{padding:8px 8px;font-size:14.5px}nav.main a:after{left:8px;right:8px}.hd .lang button{padding:6px 7px}.hd{gap:14px}}
 </style>
 </head>
 <body>
@@ -427,10 +522,9 @@ table.sup td.best{font-weight:600}
       <a href="#platform" data-i="nD">Digital procurement</a>
       <a href="#track" data-i="nT">Track order</a>
       <a href="#company" data-i="nC">Company</a>
-      <a href="#rfq" data-i="nR">Contact</a>
       <a href="portal.html" class="nav-portal" data-i="nPo">Client portal</a>
     </nav>
-    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
     <a class="btn p" href="#rfq" data-i="cta">Request a quote</a>
     <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </div>
@@ -493,7 +587,7 @@ table.sup td.best{font-weight:600}
 
 <section class="s" id="platform">
   <div class="wrap">
-    <div class="sh rv"><div><p class="eyebrow" data-i="plE">The FH platform</p><h2 data-i="plT">Technology that saves buyers days</h2></div><p class="muted" data-i="plS">Seven tools working behind every request. Try each one below with sample data.</p></div>
+    <div class="sh rv"><div><p class="eyebrow" data-i="plE">The FH platform</p><h2 data-i="plT">Technology that saves buyers days</h2></div><p class="muted" data-i="plS">19 tools in five areas, working behind every request. Try each one below with sample data.</p></div>
     <div class="plat rv" id="plat"></div>
   </div>
 </section>
@@ -565,6 +659,7 @@ table.sup td.best{font-weight:600}
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span data-i="phone">Phone to be confirmed</span></div>
         <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i="mail">Email to be confirmed</span></div>
       </div>
+      <button type="button" class="btn o bkb" data-book><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span data-i="bkB">Book a call with sales</span></button>
     </div>
     <form class="f rv" id="form" novalidate>
       <div class="vh" aria-hidden="true"><label for="f-web">Website</label><input id="f-web" type="text" name="website" tabindex="-1" autocomplete="off"></div>
@@ -613,15 +708,17 @@ table.sup td.best{font-weight:600}
 </div>
 
 <script src="js/config.js?v=1"></script>
+<script src="js/i18n.js?v=1"></script>
 <script src="js/world.js?v=3" defer></script>
-<script src="js/platform.js?v=1" defer></script>
+<script src="js/book.js?v=2" defer></script>
+<script src="js/platform.js?v=3" defer></script>
 <script>
 /* Motor de automatización: pegue aquí la URL de la aplicación web de Apps Script. Vacío = modo demo. */
 const FH_API=window.FH_API||'';
 const T={
-en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Contact details and registration codes are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Platform',nPo:'Client portal',plE:'The FH platform',plT:'Technology that saves buyers days',plS:'Seven tools working behind every request. Try each one below with sample data.',aiB:'Read my list with AI',aiW:'Reading your list…',aiOk:n=>`AI found ${n} line items. They are now in the items box; check them before sending.`,aiQ:'Missing details to confirm:',aiDemo:'AI reading works on the live site with PDF, photo, Excel or CSV. See the demo in “The FH platform” above.',aiErr:'We could not read this file automatically. Send it anyway and our team will process it.',trLink:'Track with the carrier',trCar:'Carrier status',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
+en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Contact details and registration codes are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Platform',nPo:'Client portal',bkB:'Book a call with sales',plE:'The FH platform',plT:'Technology that saves buyers days',plS:'19 tools in five areas, working behind every request. Try each one below with sample data.',aiB:'Read my list with AI',aiW:'Reading your list…',aiOk:n=>`AI found ${n} line items. They are now in the items box; check them before sending.`,aiQ:'Missing details to confirm:',aiDemo:'AI reading works on the live site with PDF, photo, Excel or CSV. See the demo in “The FH platform” above.',aiErr:'We could not read this file automatically. Send it anyway and our team will process it.',trLink:'Track with the carrier',trCar:'Carrier status',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
 pill:'Since 2012 · Houston, Texas',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
-quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'Since 2012',t2:'24/7 assistant, EN · ES',t3:'Clients worldwide',
+quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'Since 2012',t2:'24/7 assistant, EN · ES · PT · FR',t3:'Clients worldwide',
 panelL:'Sample order status',pnT:'RFQ-2026-0148',pnS:'Sample order',s1:'RFQ received',s1s:'12 line items from BOM upload',s2:'Quote sent',s2s:'Price, lead time and documents list',s3:'PO confirmed',s3s:'Sourcing from qualified mills',s3t:'Day 2',s4:'QA and documents',s4s:'MTRs checked against heat numbers',s4t:'Now',s5:'Shipped',s5s:'Tracking link sent automatically',chip3:'Packing list',chip4:'Commercial invoice',
 pE:'What we procure',pT:'Materials, equipment and package units',pS:'An extensive network of manufacturers, distributors and engineering companies around the world, to get each requirement to specification, at the best market price and on time.',
 svE:'Services',svT:'Procurement, logistics and technical services in one team',svS:'One partner from sourcing to delivery, plus the specialists to run the project.',svA:'Procurement',svAt:'Sourcing to your specification, cost and price negotiation, project and procurement control, and daily status reports in the format you need.',svB:'Logistics',svBt:'Best freight rates, complete shipping documentation, letters of credit and payments, and shipment tracking to site.',svC:'Quality assurance',svCt:'A QA team that checks legal standards and technical evaluations before goods ship, plus inspection services.',svR:'Professional and technical staff',mT:'Mission',mV:'Providing our customers with the best services in procurement, logistics and technical services, building long-term relationships with excellence and teamwork.',
@@ -635,7 +732,7 @@ lN:'Name',lC:'Company',lE:'Email',lP:'Phone / WhatsApp',lI:'Items, specification
 fnote:"Draft: in the live site, the RFQ goes to FH's sales inbox and CRM.",sending:'Sending your RFQ…',ferr:'It could not be sent. Please try again or email us.',trWait:'Looking up your order…',fmiss:'Please fill in name, company, email, and the items or a material list.',bomRows:n=>`${n} line items read from the file. Preview:`,bomX:f=>`${f} attached. The sales team will read it.`,
 okT:r=>`RFQ received · ${r}`,okL:['A confirmation email with this reference goes to you right away.','The sales team gets an instant alert with your items.','You receive the quote with price, lead time and documents list.','Track the order any time with this reference.'],
 fAbout:'International procurement, logistics and technical services. Houston, Texas.',fNav:'Site',fCo:'Contact',fDraft:'Draft website',fPol:'Policies',
-fab:'Ask FH',chT:'FH assistant',chS:'Replies instantly · EN · ES',close:'Close',chL:'Your question',chPh:'Ask about products, quotes or orders',sendL:'Send',
+fab:'Ask FH',chT:'FH assistant',chS:'Replies instantly · EN · ES · PT · FR',close:'Close',chL:'Your question',chPh:'Ask about products, quotes or orders',sendL:'Send',
 P:[['pump','Rotating equipment','Compressors, pumps, turbines and engines.'],['valve','Piping, valves & fittings','Pipe, tubes, fittings and valves to project specifications.'],['power','Power & electrical','Power plants, electric transformers, speed controllers and cables.'],['heat','Boilers & heat transfer','Boilers, heat exchangers and refrigeration units.'],['drill','Drilling','Drill rigs, mud pumps, MWD and directional drilling.'],['pkg','Package units','Boiler, gas compression, compressor control, water treatment, filtration and steam generation packages.'],['ship','Marine, offshore & aviation','Boats, barges and tugboats, marine offshore services, helicopter and aviation services.'],['shield','Safety & industrial supply','Safety equipment, cleaning products, medical equipment, light and heavy vehicles.']],
 R:['MWD','Directional drillers','Company man','Tool pushers','Environmental & permits','Chemical engineers','Petrophysics','Petroleum engineers','Data management','Geologists','Mechanical engineers','Electrical engineers','Structural engineers','Project engineers','Planners & schedulers (Primavera)','Cost control','Project managers','Expeditors','Estimators','Turbine specialists (Mark V, Mark VI)'],
 F:[['form','Online RFQ portal','Send requests any time and get a reference number at once.'],['sheet','BOM upload','Upload an Excel or CSV material list instead of typing every line.'],['chat','24/7 assistant','Instant answers in English and Spanish on the site and WhatsApp.'],['track','Order tracking','Buyers check status and lead time with their reference.'],['bell','Automatic notifications','Confirmations, quote reminders and shipping updates by email or WhatsApp.'],['doc','Document hub','MTRs, certificates and invoices ready to download per order.']],
@@ -646,9 +743,9 @@ Y:[['Since 2012','Serving clients around the world.'],['25+ years of experience'
 chHi:'Hi! I’m the FH assistant. I can help with products, quotes, documents and order status. What do you need?',
 QR:['How do I get a quote?','What do you supply?','Technical staff?','Logistics and export?','Track my order','Talk to a person'],
 A:{quote:'Use the “Request a quote” form: type the items or upload your material list (Excel or CSV). You get a reference number at once and the quote by email.',prod:'Rotating equipment, piping, valves and fittings, power and electrical, boilers and heat exchangers, drilling equipment, package units, marine and aviation services, and safety and industrial supply.',docs:'Yes. FH provides professional and technical staff: MWD, directional drillers, company man, tool pushers, petroleum, mechanical, electrical and project engineers, planners, expeditors and more.',exp:'Yes. The logistics team handles freight rates, shipping documentation, letters of credit and payments, and tracking, to any destination.',track:'Go to “Track order” and enter your RFQ or PO number. In this demo, try FH-DEMO-001.',human:'A sales rep will reply by email or WhatsApp. (Draft: FH’s contact details are still to be confirmed.)',lead:'Lead time depends on the item and the manufacturer. Each quote states it clearly.',price:'Prices depend on specification and quantity. Send an RFQ and you get a firm quote.',hi:'Hello! How can I help: equipment, services, quotes or order status?',dunno:'I can help with equipment, technical staff, logistics, quotes and order tracking. For anything else, a sales rep will reply.'}},
-es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Datos de contacto y códigos de registro por confirmar; los pedidos y cotizaciones son de demostración.',nP:'Productos',nS:'Servicios',nD:'Plataforma',nPo:'Portal del cliente',plE:'La plataforma FH',plT:'Tecnología que le ahorra días al comprador',plS:'Siete herramientas trabajando detrás de cada solicitud. Pruebe cada una abajo con datos de muestra.',aiB:'Leer mi lista con IA',aiW:'Leyendo su lista…',aiOk:n=>`La IA encontró ${n} líneas. Ya están en el cuadro de artículos; revíselas antes de enviar.`,aiQ:'Detalles por confirmar:',aiDemo:'La lectura con IA funciona en la web real con PDF, foto, Excel o CSV. Vea la demo en «La plataforma FH» arriba.',aiErr:'No pudimos leer este archivo automáticamente. Envíelo igual y nuestro equipo lo procesará.',trLink:'Rastrear con el transportista',trCar:'Estado del transportista',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
+es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Datos de contacto y códigos de registro por confirmar; los pedidos y cotizaciones son de demostración.',nP:'Productos',nS:'Servicios',nD:'Plataforma',nPo:'Portal del cliente',bkB:'Agendar llamada con ventas',plE:'La plataforma FH',plT:'Tecnología que le ahorra días al comprador',plS:'19 herramientas en cinco áreas, trabajando detrás de cada solicitud. Pruebe cada una abajo con datos de muestra.',aiB:'Leer mi lista con IA',aiW:'Leyendo su lista…',aiOk:n=>`La IA encontró ${n} líneas. Ya están en el cuadro de artículos; revíselas antes de enviar.`,aiQ:'Detalles por confirmar:',aiDemo:'La lectura con IA funciona en la web real con PDF, foto, Excel o CSV. Vea la demo en «La plataforma FH» arriba.',aiErr:'No pudimos leer este archivo automáticamente. Envíelo igual y nuestro equipo lo procesará.',trLink:'Rastrear con el transportista',trCar:'Estado del transportista',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
 pill:'Desde 2012 · Houston, Texas',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su RFQ en línea y siga cada pedido hasta la entrega.',
-quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'Desde 2012',t2:'Asistente 24/7, EN · ES',t3:'Clientes en todo el mundo',
+quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'Desde 2012',t2:'Asistente 24/7, EN · ES · PT · FR',t3:'Clientes en todo el mundo',
 panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemplo',s1:'RFQ recibida',s1s:'12 líneas desde la lista de materiales',s2:'Cotización enviada',s2s:'Precio, plazo y lista de documentos',s3:'Orden de compra confirmada',s3s:'Compra con fabricantes calificados',s3t:'Día 2',s4:'Calidad y documentos',s4s:'MTR revisados contra número de colada',s4t:'Ahora',s5:'Despachado',s5s:'Enlace de seguimiento enviado automáticamente',chip3:'Lista de empaque',chip4:'Factura comercial',
 pE:'Qué conseguimos',pT:'Materiales, equipos y paquetes',pS:'Una amplia red de fabricantes, distribuidores y empresas de ingeniería en todo el mundo, para conseguir cada requerimiento según especificación, al mejor precio del mercado y a tiempo.',
 svE:'Servicios',svT:'Procura, logística y servicios técnicos en un solo equipo',svS:'Un solo aliado desde la compra hasta la entrega, con los especialistas para ejecutar el proyecto.',svA:'Procura',svAt:'Compra según su especificación, negociación de costos y precios, control de proyecto y procura, e informes diarios de estado en el formato que necesite.',svB:'Logística',svBt:'Las mejores tarifas de flete, documentación de embarque completa, cartas de crédito y pagos, y seguimiento del envío hasta el sitio.',svC:'Aseguramiento de calidad',svCt:'Un equipo de calidad que revisa normas legales y evaluaciones técnicas antes del despacho, además de servicios de inspección.',svR:'Personal profesional y técnico',mT:'Misión',mV:'Brindar a nuestros clientes los mejores servicios de procura, logística y servicios técnicos, creando relaciones a largo plazo con excelencia y trabajo en equipo.',
@@ -662,7 +759,7 @@ lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono / WhatsApp',lI:'Artículos, e
 fnote:'Borrador: en la web final, la RFQ llega al correo de ventas y al CRM de FH.',sending:'Enviando su RFQ…',ferr:'No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.',trWait:'Buscando su pedido…',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
 okT:r=>`RFQ recibida · ${r}`,okL:['Le llega al instante un correo de confirmación con esta referencia.','El equipo de ventas recibe una alerta inmediata con sus artículos.','Recibe la cotización con precio, plazo y lista de documentos.','Puede seguir el pedido en cualquier momento con esta referencia.'],
 fAbout:'Procura internacional, logística y servicios técnicos. Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador',fPol:'Políticas',
-fab:'Pregúntale a FH',chT:'Asistente de FH',chS:'Responde al instante · EN · ES',close:'Cerrar',chL:'Su pregunta',chPh:'Pregunte por productos, cotizaciones o pedidos',sendL:'Enviar',
+fab:'Pregúntale a FH',chT:'Asistente de FH',chS:'Responde al instante · EN · ES · PT · FR',close:'Cerrar',chL:'Su pregunta',chPh:'Pregunte por productos, cotizaciones o pedidos',sendL:'Enviar',
 P:[['pump','Equipos rotativos','Compresores, bombas, turbinas y motores.'],['valve','Tubería, válvulas y conexiones','Tubería, tubos, conexiones y válvulas según especificación del proyecto.'],['power','Energía y electricidad','Plantas de energía, transformadores, controladores de velocidad y cables.'],['heat','Calderas e intercambio de calor','Calderas, intercambiadores de calor y unidades de refrigeración.'],['drill','Perforación','Taladros, bombas de lodo, MWD y perforación direccional.'],['pkg','Paquetes','Paquetes de calderas, compresión de gas, control de compresores, tratamiento de agua, filtración y generación de vapor.'],['ship','Marino, costa afuera y aviación','Barcos, barcazas y remolcadores, servicios costa afuera, helicópteros y aviación.'],['shield','Seguridad y suministros industriales','Equipos de seguridad, productos de limpieza, equipos médicos y vehículos livianos y pesados.']],
 R:['MWD','Perforadores direccionales','Company man','Tool pushers','Ambiente y permisos','Ingenieros químicos','Petrofísica','Ingenieros de petróleo','Gestión de datos','Geólogos','Ingenieros mecánicos','Ingenieros eléctricos','Ingenieros estructurales','Ingenieros de proyecto','Planificadores (Primavera)','Control de costos','Gerentes de proyecto','Expeditors','Estimadores','Especialistas en turbinas (Mark V, Mark VI)'],
 F:[['form','Portal de cotizaciones','Envíe solicitudes a cualquier hora y reciba un número de referencia al instante.'],['sheet','Carga de lista de materiales','Suba un Excel o CSV en vez de escribir cada línea.'],['chat','Asistente 24/7','Respuestas al instante en inglés y español, en la web y en WhatsApp.'],['track','Seguimiento de pedidos','El comprador consulta estado y plazo con su referencia.'],['bell','Avisos automáticos','Confirmaciones, recordatorios y avisos de despacho por correo o WhatsApp.'],['doc','Centro de documentos','MTR, certificados y facturas listos para descargar por pedido.']],
@@ -679,7 +776,8 @@ form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 
 const CATS=["rotating-equipment", "piping-valves-fittings", "power-electrical", "boilers-heat-transfer", "drilling", "package-units", "marine-offshore-aviation", "safety-industrial-supply"];
 const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let L='en';try{const s=localStorage.getItem('fhLang');if(s)L=s;else if((navigator.language||'').toLowerCase().startsWith('es'))L='es';}catch(e){}
+Object.assign(T,window.FH_T_EXTRA||{});
+let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 /* título palabra por palabra */
@@ -769,7 +867,7 @@ $('tform').addEventListener('submit',async e=>{e.preventDefault();const n=$('tn'
 function add(txt,who){const d=document.createElement('div');d.className='m '+who;d.textContent=txt;$('msgs').appendChild(d);$('msgs').scrollTop=$('msgs').scrollHeight;}
 function reply(txt){if(reduced){add(txt,'b');return;}const t=document.createElement('div');t.className='m b typing';t.innerHTML='<i></i><i></i><i></i>';t.setAttribute('aria-hidden','true');$('msgs').appendChild(t);$('msgs').scrollTop=$('msgs').scrollHeight;setTimeout(()=>{t.remove();add(txt,'b');},650);}
 function resetChat(){chatLang=L;$('msgs').innerHTML='';add(T[L].chHi,'b');$('qr').innerHTML=T[L].QR.map((q,i)=>`<button type="button" data-q="${i}">${esc(q)}</button>`).join('');}
-const KEYS=[['quote',/quot|cotiz|rfq|presupuest/],['price',/price|cost|precio|cuánto|cuanto/],['lead',/lead time|plazo|cuándo|cuando|how long|deliver|entrega/],['prod',/product|valve|pipe|flange|válvul|valvul|tuber|brida|ppe|epp|pump|bomba|repuest|spare/],['docs',/mtr|cert|document|traceab|trazab|inspec/],['exp',/export|latin|venez|colomb|méxico|mexico|ship|flete|envío|envio/],['track',/track|status|order|pedido|seguir|estado|where|dónde|donde/],['human',/human|person|persona|agent|asesor|whatsapp|call|llam|hablar/],['hi',/^(hi|hello|hola|buenas|hey)\b/]];
+const KEYS=[['quote',/quot|cotiz|cota[çc]|devis|rfq|presupuest|or[çc]amento/],['price',/price|cost|precio|preço|preco|prix|coût|cout|cuánto|cuanto|quanto|combien/],['lead',/lead time|plazo|prazo|délai|delai|cuándo|cuando|quando|quand|how long|deliver|entrega|livraison/],['prod',/product|produit|produto|valve|vanne|pipe|tube|tubo|flange|bride|válvul|valvul|tuber|brida|ppe|epp|pump|pompe|bomba|repuest|spare|pièce|peça/],['docs',/mtr|cert|document|traceab|trazab|rastreab|inspec/],['exp',/export|ship|flete|frete|fret|envío|envio|expédi|expedi/],['track',/track|status|statut|order|commande|pedido|seguir|suivi|rastre|estado|where|dónde|donde|onde|où/],['human',/human|humain|person|pessoa|personne|agent|asesor|vendedor|commercial|whatsapp|call|llam|ligar|appel|hablar|falar|parler/],['hi',/^(hi|hello|hola|olá|ola|oi|bonjour|salut|buenas|hey)\b/]];
 function answer(q){const s=q.toLowerCase();const k=(KEYS.find(([,r])=>r.test(s))||['dunno'])[0];return T[L].A[k];}
 $('qr').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const map=['quote','prod','docs','exp','track','human'];add(b.textContent,'u');reply(T[L].A[map[+b.dataset.q]]);});
 const hist=[];

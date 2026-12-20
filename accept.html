@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Accept quotation · FH International Supply</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="stylesheet" href="css/app.css?v=4">
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<header><div class="hd">
+  <a class="logo" href="index.html" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
+  <span class="sp"></span>
+  <div class="lang" role="group" aria-label="Language"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button><button type="button" data-lang="pt" aria-pressed="false">PT</button><button type="button" data-lang="fr" aria-pressed="false">FR</button></div>
+</div></header>
+<main id="main">
+  <div class="card" id="vForm" hidden>
+    <div class="top"><div><h1 data-i="h">Accept quotation</h1><p class="lead" data-i="s">Check the lines, add your purchase order number and sign. FH receives your order at once.</p></div><span class="demo" id="demoTag" hidden data-i="demo">Demo · sample data</span></div>
+    <div class="facts" id="facts"></div>
+    <div class="tw" tabindex="0"><table><caption class="vh" data-i="cap">Quoted items</caption><thead><tr><th scope="col">#</th><th scope="col" data-i="cD">Item</th><th scope="col" data-i="cQ">Qty</th><th scope="col" data-i="cU">Unit price</th><th scope="col" data-i="cL">Lead time</th><th scope="col" data-i="cT">Total</th></tr></thead><tbody id="rows"></tbody></table></div>
+    <p class="tot" id="tot"></p>
+    <form id="f" class="sign" novalidate>
+      <div><label for="n" data-i="lN">Full name</label><input id="n" type="text" autocomplete="name" required></div>
+      <div><label for="ti" data-i="lT">Job title</label><input id="ti" type="text" autocomplete="organization-title"></div>
+      <div><label for="po" data-i="lP">Your purchase order number (optional)</label><input id="po" type="text"></div>
+      <div><label for="sg" data-i="lS">Signature: type your full name</label><input id="sg" type="text" class="sig" required></div>
+      <div class="full chk"><input id="ag" type="checkbox"><label for="ag"><span data-i="lA">I accept this quotation on behalf of my company, under FH's</span> <a href="policies.html#terms" data-i="lTerms">terms and conditions of sale</a>.</label></div>
+      <div class="full"><button class="btn p" type="submit" data-i="send">Accept and place the order</button><p class="msg" id="m" role="status"></p></div>
+    </form>
+  </div>
+  <div class="card done" id="vDone" hidden tabindex="-1"><div class="ck"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg></div><h1 data-i="okT">Thank you, order received</h1><p class="lead" style="margin:10px auto 0" data-i="okS">A confirmation is on its way to your email. You can follow the order in the client portal.</p><p class="row"><a class="btn o" href="portal.html" data-i="portal">Open the client portal</a></p><p class="note" id="demoDone" hidden data-i="demoDone">Demo: nothing was sent. In the live system the order is created in FH's sheet and sales is alerted at once.</p></div>
+  <div class="card done" id="vErr" hidden><h1 data-i="nfT">Link not valid</h1><p class="lead" style="margin:10px auto 0" data-i="nfS">This link is not valid or has expired. Reply to FH's quotation email and we will help you.</p></div>
+  <div class="card done" id="vAlready" hidden><h1 data-i="alT">This quotation is already accepted</h1><p class="lead" style="margin:10px auto 0" data-i="alS">Follow your order in the client portal.</p><p class="row"><a class="btn o" href="portal.html" data-i="portal">Open the client portal</a></p></div>
+</main>
+<footer>© 2026 FH International Supply, LLC</footer>
+<script src="js/config.js?v=1"></script>
+<script src="js/i18n-pages.js?v=1"></script>
+<script>
+const API=window.FH_API||'';const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const qs=new URLSearchParams(location.search);const tok=(qs.get('t')||'').replace(/[^a-f0-9]/gi,'');const demo=!API||qs.get('demo')==='1'||!tok;
+const T=Object.assign({
+en:{skip:'Skip to content',h:'Accept quotation',s:'Check the lines, add your purchase order number and sign. FH receives your order at once.',demo:'Demo · sample data',cap:'Quoted items',cD:'Item',cQ:'Qty',cU:'Unit price',cL:'Lead time',cT:'Total',lN:'Full name',lT:'Job title',lP:'Your purchase order number (optional)',lS:'Signature: type your full name',lA:"I accept this quotation on behalf of my company, under FH's",lTerms:'terms and conditions of sale',send:'Accept and place the order',
+ okT:'Thank you, order received',okS:'A confirmation is on its way to your email. You can follow the order in the client portal.',portal:'Open the client portal',demoDone:"Demo: nothing was sent. In the live system the order is created in FH's sheet and sales is alerted at once.",nfT:'Link not valid',nfS:"This link is not valid or has expired. Reply to FH's quotation email and we will help you.",alT:'This quotation is already accepted',alS:'Follow your order in the client portal.',
+ fRef:'Quotation',fCus:'Customer',fDest:'Delivery to',tot:'Total',miss:'Fill in your name, type your signature and tick the acceptance box.',err:'We could not record the acceptance. Try again in a moment.',sending:'Sending…'},
+es:{skip:'Saltar al contenido',h:'Aceptar cotización',s:'Revise las líneas, ponga su número de orden de compra y firme. FH recibe su pedido al instante.',demo:'Demo · datos de muestra',cap:'Artículos cotizados',cD:'Artículo',cQ:'Cant.',cU:'Precio unitario',cL:'Plazo',cT:'Total',lN:'Nombre completo',lT:'Cargo',lP:'Su número de orden de compra (opcional)',lS:'Firma: escriba su nombre completo',lA:'Acepto esta cotización en nombre de mi empresa, según los',lTerms:'términos y condiciones de venta de FH',send:'Aceptar y hacer el pedido',
+ okT:'Gracias, recibimos su pedido',okS:'La confirmación va en camino a su correo. Puede seguir el pedido en el portal del cliente.',portal:'Abrir el portal del cliente',demoDone:'Demo: no se envió nada. En el sistema real el pedido se crea en la hoja de FH y ventas recibe aviso al instante.',nfT:'Enlace no válido',nfS:'Este enlace no es válido o venció. Responda el correo de la cotización y le ayudamos.',alT:'Esta cotización ya fue aceptada',alS:'Siga su pedido en el portal del cliente.',
+ fRef:'Cotización',fCus:'Cliente',fDest:'Entrega en',tot:'Total',miss:'Escriba su nombre, su firma y marque la casilla de aceptación.',err:'No pudimos registrar la aceptación. Intente de nuevo en un momento.',sending:'Enviando…'}},(window.FH_PAGES_T||{}).accept||{});
+const DEMO={ref:'RFQ-2026-0148',customer:'Sample customer',dest:'—',lines:[{line:1,desc:'Ball valve 4" ASME 600 RF, carbon steel, with MTR',qty:10,unit:'EA',price:1095,lead:'6 wk'},{line:2,desc:'Weld neck flange 4" ASME 600 RF, A105',qty:20,unit:'EA',price:92,lead:'5 wk'}]};
+let L='en';try{const s=localStorage.getItem('fhLang');const nl=(navigator.language||'').toLowerCase().slice(0,2);if(s&&T[s])L=s;else if(T[nl])L=nl;}catch(e){}
+let data=null;const money=n=>'USD '+Number(n||0).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+function render(){const t=T[L]||T.en;document.documentElement.lang=L;document.title=t.h+' · FH International Supply';
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(typeof v==='string')e.textContent=v;});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));if(data)draw();}
+document.querySelectorAll('[data-lang]').forEach(b=>b.addEventListener('click',()=>{L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(e){}render();}));
+function draw(){const t=T[L]||T.en;$('demoTag').hidden=!demo;
+ $('facts').innerHTML=[[t.fRef,data.ref],[t.fCus,data.customer],[t.fDest,data.dest]].filter(x=>x[1]).map(x=>`<div>${esc(x[0])}<b>${esc(x[1])}</b></div>`).join('');
+ $('rows').innerHTML=data.lines.map(l=>`<tr><td>${esc(l.line)}</td><td>${esc(l.desc)}</td><td class="num">${esc(l.qty)} ${esc(l.unit)}</td><td class="num">${money(l.price)}</td><td>${esc(l.lead)}</td><td class="num">${money(l.qty*l.price)}</td></tr>`).join('');
+ $('tot').textContent=t.tot+': '+money(data.lines.reduce((a,l)=>a+l.qty*l.price,0));}
+$('f').addEventListener('submit',async e=>{e.preventDefault();const t=T[L]||T.en;
+ if(!$('n').value.trim()||!$('sg').value.trim()||!$('ag').checked){$('m').textContent=t.miss;return;}
+ const b=$('f').querySelector('button[type=submit]');b.disabled=true;$('m').textContent=t.sending;
+ try{if(!demo){const j=await (await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'accept',t:tok,name:$('n').value,title:$('ti').value,po:$('po').value,signature:$('sg').value,agree:true,ua:navigator.userAgent.slice(0,180)})})).json();if(!j.ok)throw 0;}
+  $('vForm').hidden=true;$('vDone').hidden=false;$('demoDone').hidden=!demo;$('vDone').focus();}
+ catch(x){$('m').textContent=t.err;}finally{b.disabled=false;}});
+render();
+(async()=>{if(demo){data=DEMO;$('vForm').hidden=false;draw();return;}
+ try{const j=await (await fetch(API+'?action=quote&t='+encodeURIComponent(tok))).json();if(!j.ok)throw 0;if(j.accepted){$('vAlready').hidden=false;return;}data=j;$('vForm').hidden=false;draw();}
+ catch(x){$('vErr').hidden=false;}})();
+</script>
+</body>
+</html>

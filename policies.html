@@ -117,9 +117,9 @@ html[lang=en] [data-l=en],html[lang=es] [data-l=es]{display:revert}
 <footer><div class="wrap"><span>© 2026 FH International Supply, LLC · Houston, Texas</span><span><a href="index.html">Home</a><a href="policies.html">Policies</a></span></div></footer>
 <script>
 (function(){let L='en';try{L=localStorage.getItem('fhLang')||((navigator.language||'').toLowerCase().startsWith('es')?'es':'en')}catch(e){}
-function set(l){L=l;document.documentElement.lang=l;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===l));try{localStorage.setItem('fhLang',l)}catch(e){}
-document.title=document.querySelector('meta[name=t-'+l+']').content;}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)set(b.dataset.lang);});set(L);})();
+function set(l,save){const d=l==='es'?'es':'en';L=l;document.documentElement.lang=d;document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===d));if(save)try{localStorage.setItem('fhLang',l)}catch(e){}
+document.title=document.querySelector('meta[name=t-'+d+']').content;}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b)set(b.dataset.lang,1);});set(L);})();
 </script>
 </body>
 </html>
