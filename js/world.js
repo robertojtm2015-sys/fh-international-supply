@@ -26,8 +26,10 @@ function frame(t){if(!W)size();ctx.clearRect(0,0,W,H);ctx.drawImage(base,0,0,W,H
  flights.forEach(f=>{const p=Math.min(1,(t-f.t0)/f.dur),e=1-Math.pow(1-p,3),fade=p<1?1:Math.max(0,1-(t-f.t0-f.dur)/1400),tail=Math.max(0,e-0.55),N=36;
   ctx.lineWidth=S.lw;ctx.lineCap='round';
   for(let i=0;i<N;i++){const u0=tail+(e-tail)*i/N,u1=tail+(e-tail)*(i+1)/N;const [ax,ay]=bz(f,u0),[bx,by]=bz(f,u1);ctx.strokeStyle=rgba(S.trail[3]*(i+1)/N*fade);ctx.beginPath();ctx.moveTo(ax,ay);ctx.lineTo(bx,by);ctx.stroke();}
-  if(p<1){const [x,y]=bz(f,e),[x2,y2]=bz(f,Math.max(0,e-0.01));ctx.save();ctx.translate(x,y);ctx.rotate(Math.atan2(y-y2,x-x2));ctx.fillStyle=S.head;ctx.beginPath();ctx.moveTo(8,0);ctx.lineTo(-6,-5.5);ctx.lineTo(-3,0);ctx.lineTo(-6,5.5);ctx.closePath();ctx.fill();ctx.restore();}
-  else{const q=Math.min(1,(t-f.t0-f.dur)/900);ctx.strokeStyle=S.ring;ctx.globalAlpha=(1-q)*fade;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(f.x1,f.y1,3+q*16,0,7);ctx.stroke();ctx.globalAlpha=fade;ctx.fillStyle=S.home;ctx.beginPath();ctx.arc(f.x1,f.y1,3,0,7);ctx.fill();ctx.font='500 11px Geist, sans-serif';ctx.fillStyle=S.label;ctx.fillText(f.c.n.toUpperCase(),f.x1+8,f.y1-6);ctx.globalAlpha=1;}});
+  {const u=Math.max(e,0.02),dx=2*(1-u)*(f.mx-f.x0)+2*u*(f.x1-f.mx),dy=2*(1-u)*(f.my-f.y0)+2*u*(f.y1-f.my),ang=Math.atan2(dy,dx);let [x,y]=bz(f,e);
+   if(p>=1){x-=Math.cos(ang)*4.5;y-=Math.sin(ang)*4.5;}
+   ctx.save();ctx.globalAlpha=fade;ctx.translate(x,y);ctx.rotate(ang);ctx.fillStyle=S.head;ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(-13,-5.5);ctx.lineTo(-9.5,0);ctx.lineTo(-13,5.5);ctx.closePath();ctx.fill();ctx.restore();}
+  if(p>=1){const q=Math.min(1,(t-f.t0-f.dur)/900);ctx.strokeStyle=S.ring;ctx.globalAlpha=(1-q)*fade;ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(f.x1,f.y1,3+q*16,0,7);ctx.stroke();ctx.globalAlpha=fade;ctx.fillStyle=S.home;ctx.beginPath();ctx.arc(f.x1,f.y1,3,0,7);ctx.fill();ctx.font='500 11px Geist, sans-serif';ctx.fillStyle=S.label;ctx.fillText(f.c.n.toUpperCase(),f.x1+8,f.y1-6);ctx.globalAlpha=1;}});
  raf=visible&&!reduced?requestAnimationFrame(frame):0;}
 addEventListener('resize',()=>{W=0;if(reduced)frame(0);});
 if('IntersectionObserver' in window)new IntersectionObserver(es=>{visible=es[0].isIntersecting;if(visible&&!raf&&!reduced)raf=requestAnimationFrame(frame);}).observe(cv);
