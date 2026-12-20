@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en" class="no-js">
+<head>
+<meta charset="utf-8">
+<script>document.documentElement.className="js"</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FH International Supply · Oilfield & industrial supply · Houston, TX</title>
+<meta name="description" content="FH International Supply: oilfield and industrial supply from Houston, Texas. Valves, pipe, fittings, spares, safety and export logistics.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0B1D33">
+<link rel="icon" href="img/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="preload" href="fonts/schibsted-grotesk-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Schibsted";font-weight:600;font-display:swap;src:url(fonts/schibsted-grotesk-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted";font-weight:700;font-display:swap;src:url(fonts/schibsted-grotesk-latin-700-normal.woff2) format("woff2")}
+@font-face{font-family:"Schibsted";font-weight:800;font-display:swap;src:url(fonts/schibsted-grotesk-latin-800-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:400;font-display:swap;src:url(fonts/ibm-plex-sans-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:500;font-display:swap;src:url(fonts/ibm-plex-sans-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Plex";font-weight:600;font-display:swap;src:url(fonts/ibm-plex-sans-latin-600-normal.woff2) format("woff2")}
+:root{--navy:#0B1D33;--steel:#1F4E79;--steel2:#163C5E;--ice:#EEF4FA;--ice2:#DCE8F4;--line:#D7E2EE;--ink:#0B1D33;--ink2:#46586E;--white:#FFFFFF;--ease:cubic-bezier(.16,1,.3,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;font-kerning:normal}
+body{font:400 16.5px/1.6 "Plex",system-ui,sans-serif;color:var(--ink);background:var(--white)}
+img{max-width:100%;display:block}
+a{color:inherit}
+button{font:inherit;cursor:pointer;border:0;background:none;color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:"Schibsted",system-ui,sans-serif;letter-spacing:-.02em;line-height:1.08;text-wrap:balance}
+h1{font-weight:800;font-size:clamp(38px,6vw,68px);letter-spacing:-.035em}
+h2{font-weight:800;font-size:clamp(30px,4vw,46px);letter-spacing:-.03em}
+h3{font-weight:700;font-size:19px}
+p{max-width:66ch}
+.lead{font-size:clamp(17px,1.7vw,19.5px);color:var(--ink2);margin-top:18px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:12px;top:-60px;background:var(--navy);color:#fff;padding:10px 14px;border-radius:8px;z-index:100}
+.skip:focus{top:12px}
+:focus-visible{outline:3px solid #6FA8DC;outline-offset:3px;border-radius:6px}
+
+/* aviso de borrador */
+.draft{background:var(--ice);color:var(--steel2);font-size:13.5px;text-align:center;padding:8px 16px;border-bottom:1px solid var(--line)}
+.draft b{font-weight:600}
+
+/* cabecera */
+header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+.hd{display:flex;align-items:center;gap:20px;height:84px}
+.logo img{height:60px;width:auto}
+nav.main{display:flex;gap:4px;margin-left:auto}
+nav.main a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink2);padding:8px 12px;border-radius:8px;transition:color .2s,background .2s}
+nav.main a:hover{color:var(--navy);background:var(--ice)}
+.lang{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px}
+.lang button{font-size:13px;font-weight:600;padding:5px 10px;border-radius:999px;color:var(--ink2)}
+.lang button[aria-pressed=true]{background:var(--navy);color:#fff}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:15.5px;border-radius:10px;padding:13px 20px;transition:background .3s var(--ease),transform .3s var(--ease),box-shadow .3s}
+.btn.p{background:var(--steel);color:#fff;box-shadow:0 8px 20px rgba(31,78,121,.22)}
+.btn.p:hover{background:var(--navy);transform:translateY(-1px)}
+.btn.o{border:1.5px solid var(--line);color:var(--navy);background:#fff}
+.btn.o:hover{border-color:var(--steel)}
+.btn svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
+.hd .btn{padding:10px 16px;font-size:14.5px}
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1px solid var(--line);align-items:center;justify-content:center}
+.burger svg{width:22px;height:22px;stroke:var(--navy);stroke-width:2;fill:none}
+
+/* hero */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#fff 0%,var(--ice) 100%);border-bottom:1px solid var(--line)}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center;padding-top:76px;padding-bottom:84px}
+.tagline{display:inline-flex;align-items:center;gap:8px;font-size:14px;font-weight:500;color:var(--steel);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;margin-bottom:22px}
+.tagline i{width:8px;height:8px;border-radius:50%;background:var(--steel);box-shadow:0 0 0 4px rgba(31,78,121,.15)}
+.hero h1 span{color:var(--steel)}
+.hero .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.facts{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:34px;font-size:14.5px;color:var(--ink2)}
+.facts span{display:flex;align-items:center;gap:8px}
+.facts svg{width:18px;height:18px;stroke:var(--steel);fill:none;stroke-width:2}
+.pid{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:0 30px 60px -30px rgba(11,29,51,.35)}
+.pid .bar{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink2);padding:2px 4px 12px;border-bottom:1px solid var(--line);margin-bottom:10px}
+.pid .bar b{font-family:"Schibsted";font-weight:700;color:var(--navy);font-size:14px}
+.pid .live{display:inline-flex;align-items:center;gap:6px}
+.pid .live i{width:7px;height:7px;border-radius:50%;background:#2E8B57}
+.pid svg.diagram{width:100%;height:auto;display:block}
+.diagram .pipe{stroke:var(--navy);stroke-width:3;fill:none;stroke-linecap:round}
+.diagram .thin{stroke:var(--line);stroke-width:1}
+.diagram .flow{stroke:#5B9BD5;stroke-width:3;fill:none;stroke-dasharray:6 16;animation:flow 1.6s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-44}}
+.diagram .node{fill:#fff;stroke:var(--navy);stroke-width:2.5}
+.diagram .valve{fill:var(--steel);stroke:var(--navy);stroke-width:2}
+.diagram text{font-family:"Plex";font-size:11px;fill:var(--ink2)}
+.diagram text.t{font-family:"Schibsted";font-weight:700;font-size:12px;fill:var(--navy)}
+.pid .rows{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.pid .rows div{background:var(--ice);border-radius:10px;padding:10px 12px}
+.pid .rows small{display:block;font-size:11.5px;color:var(--ink2)}
+.pid .rows b{font-family:"Schibsted";font-size:15px;color:var(--navy)}
+
+/* secciones */
+section.s{padding:96px 0}
+section.alt{background:var(--ice)}
+.sh{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end;margin-bottom:44px}
+.sh p{color:var(--ink2)}
+.eyebrow{font-weight:600;font-size:14px;color:var(--steel);margin-bottom:12px}
+
+/* productos */
+.prods{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.prod{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px 22px;transition:border-color .3s,transform .4s var(--ease),box-shadow .4s}
+.prod:hover{border-color:var(--steel);transform:translateY(-3px);box-shadow:0 18px 36px -22px rgba(11,29,51,.4)}
+.prod .ic{width:46px;height:46px;border-radius:12px;background:var(--ice);display:grid;place-items:center;margin-bottom:18px}
+.prod .ic svg{width:24px;height:24px;stroke:var(--steel);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.prod p{font-size:14.5px;color:var(--ink2);margin-top:8px}
+
+/* industrias */
+.inds{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);border-radius:18px;overflow:hidden;background:#fff}
+.ind{padding:30px 26px;border-right:1px solid var(--line)}
+.ind:last-child{border-right:0}
+.ind b{display:block;font-family:"Schibsted";font-weight:800;font-size:13px;color:var(--steel);margin-bottom:28px;letter-spacing:.02em}
+.ind p{font-size:14.5px;color:var(--ink2);margin-top:8px}
+
+/* proceso */
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;counter-reset:s}
+.step{position:relative;padding:28px 24px;border-radius:16px;background:var(--navy);color:#fff}
+.step:before{counter-increment:s;content:"0" counter(s);display:block;font-family:"Schibsted";font-weight:800;font-size:15px;color:#8DB7E2;margin-bottom:22px}
+.step p{font-size:14.5px;color:#C9D8EA;margin-top:8px}
+
+/* por qué */
+.why{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.checks{display:grid;gap:14px}
+.check{display:grid;grid-template-columns:28px 1fr;gap:14px;padding:18px 0;border-bottom:1px solid var(--line)}
+.check svg{width:24px;height:24px;stroke:var(--steel);fill:none;stroke-width:2.2;margin-top:2px}
+.check p{font-size:15px;color:var(--ink2);margin-top:4px}
+.cap{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px}
+.cap h3{font-size:22px}
+.cap dl{display:grid;grid-template-columns:auto 1fr;gap:12px 22px;margin:22px 0 26px;font-size:15px}
+.cap dt{color:var(--ink2)}
+.cap dd{font-weight:600;color:var(--navy)}
+.pend{display:inline-block;font-size:12px;font-weight:600;color:var(--steel);background:var(--ice);border:1px dashed #9DBBD9;border-radius:6px;padding:1px 8px}
+
+/* RFQ */
+.rfq{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:start}
+.contact{display:grid;gap:16px;margin-top:28px}
+.contact div{display:grid;grid-template-columns:24px 1fr;gap:12px;font-size:15.5px}
+.contact svg{width:22px;height:22px;stroke:var(--steel);fill:none;stroke-width:2}
+.contact small{display:block;color:var(--ink2);font-size:13px}
+form{background:#fff;border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;grid-template-columns:1fr 1fr;gap:16px}
+form .full{grid-column:1/-1}
+label{display:block;font-size:14px;font-weight:500;color:var(--navy);margin-bottom:6px}
+input,textarea,select{width:100%;font:inherit;font-size:15.5px;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;padding:11px 13px;background:#fff;transition:border-color .2s}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--steel);box-shadow:0 0 0 4px rgba(31,78,121,.12)}
+textarea{min-height:120px;resize:vertical}
+.fnote{font-size:13px;color:var(--ink2)}
+
+/* pie */
+footer{background:var(--navy);color:#C9D8EA;padding:56px 0 34px}
+.ft{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:40px}
+footer img{height:60px;width:auto;margin-bottom:16px}
+footer h3{color:#fff;font-size:15px;margin-bottom:12px}
+footer a{text-decoration:none}
+footer a:hover{text-decoration:underline}
+footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
+.fb{border-top:1px solid rgba(255,255,255,.12);margin-top:40px;padding-top:22px;font-size:13.5px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+
+/* aparición */
+.js .rv{opacity:0;transform:translateY(18px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+.js .rv.in{opacity:1;transform:none}
+
+@media (max-width:1020px){
+  nav.main{display:none}
+  nav.main.open{display:flex;position:absolute;left:0;right:0;top:84px;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 16px 16px}
+  .burger{display:inline-flex}
+  .hd .btn{display:none}
+  .lang{margin-left:auto}
+  .hero .wrap,.why,.rfq,.sh{grid-template-columns:1fr}
+  .prods,.steps{grid-template-columns:1fr 1fr}
+  .inds{grid-template-columns:1fr 1fr}
+  .ind:nth-child(2){border-right:0}
+  .ind:nth-child(-n+2){border-bottom:1px solid var(--line)}
+  .ft{grid-template-columns:1fr 1fr}
+}
+@media (max-width:600px){
+  .wrap{padding:0 18px}
+  .hd{height:68px;gap:10px}
+  nav.main.open{top:68px}
+  .logo img{height:46px}
+  section.s{padding:68px 0}
+  .hero .wrap{padding-top:48px;padding-bottom:56px;gap:36px}
+  .prods,.steps,.inds{grid-template-columns:1fr}
+  .ind{border-right:0;border-bottom:1px solid var(--line)}
+  .ind:last-child{border-bottom:0}
+  form{grid-template-columns:1fr;padding:22px}
+  .pid .rows{grid-template-columns:1fr 1fr 1fr}
+  .ft{grid-template-columns:1fr}
+  .btn{width:100%;justify-content:center}
+  .prods{gap:10px}
+  .prod{display:grid;grid-template-columns:46px 1fr;column-gap:14px;padding:18px}
+  .prod .ic{margin:0;grid-row:span 2}
+  .prod p{margin-top:2px}
+  .pid .rows b{font-size:13px}
+  .pid .rows div{padding:8px 9px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i="skip">Skip to content</a>
+<aside class="draft" aria-label="Draft notice"><b data-i="draftB">Draft for review.</b> <span data-i="draftT">Products, contact details and codes are sample content until FH confirms them.</span></aside>
+
+<header>
+  <div class="wrap hd">
+    <a class="logo" href="#top" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
+    <nav class="main" id="nav" aria-label="Main">
+      <a href="#products" data-i="nP">Products</a>
+      <a href="#industries" data-i="nI">Industries</a>
+      <a href="#process" data-i="nPr">How we work</a>
+      <a href="#company" data-i="nC">Company</a>
+      <a href="#rfq" data-i="nR">Contact</a>
+    </nav>
+    <div class="lang" role="group" aria-label="Language / Idioma"><button type="button" data-lang="en" aria-pressed="true">EN</button><button type="button" data-lang="es" aria-pressed="false">ES</button></div>
+    <a class="btn p" href="#rfq" data-i="cta">Request a quote</a>
+    <button class="burger" type="button" aria-controls="nav" aria-expanded="false" aria-label="Menu"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+  </div>
+</header>
+
+<main id="main">
+<section class="hero" id="top">
+  <div class="wrap">
+    <div>
+      <span class="tagline"><i></i><span data-i="tag">Oilfield &amp; industrial supply · Houston, Texas</span></span>
+      <h1 data-ih="h1">The right part, with the right papers, <span>on time.</span></h1>
+      <p class="lead" data-i="lead">FH International Supply sources valves, pipe, fittings, spares and safety equipment for operators and contractors, with full documentation and export logistics from Houston.</p>
+      <div class="btns">
+        <a class="btn p" href="#rfq"><span data-i="cta">Request a quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn o" href="capability-statement.pdf" data-i="capB">Capability statement (PDF)</a>
+      </div>
+      <div class="facts">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span data-i="f1">Based in Houston, TX</span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h10M4 18h7"/></svg><span data-i="f2">MTRs and certificates with every order</span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg><span data-i="f3">English · Español</span></span>
+      </div>
+    </div>
+    <figure class="pid" aria-label="Diagram: an RFQ moving from request to delivery" data-al="pidL">
+      <div class="bar"><b data-i="pidT">RFQ-0000 · Sample order</b><span class="live"><i></i><span data-i="pidS">In transit</span></span></div>
+      <svg class="diagram" viewBox="0 0 460 230" aria-hidden="true">
+        <g class="thin"><path d="M0 40H460M0 80H460M0 120H460M0 160H460M0 200H460M60 0V230M140 0V230M220 0V230M300 0V230M380 0V230"/></g>
+        <path class="pipe" d="M30 160H130V70H250V160H330V100H430"/>
+        <path class="flow" d="M30 160H130V70H250V160H330V100H430"/>
+        <rect class="valve" x="120" y="108" width="20" height="20" transform="rotate(45 130 118)"/>
+        <rect class="valve" x="240" y="108" width="20" height="20" transform="rotate(45 250 118)"/>
+        <circle class="node" cx="30" cy="160" r="9"/><circle class="node" cx="190" cy="70" r="9"/><circle class="node" cx="330" cy="130" r="9"/><circle class="node" cx="430" cy="100" r="9"/>
+        <text class="t" x="16" y="190" data-i="d1">RFQ</text><text x="16" y="205" data-i="d1s">received</text>
+        <text class="t" x="168" y="50" data-i="d2">Sourcing</text><text x="168" y="35" data-i="d2s">qualified mills</text>
+        <text class="t" x="300" y="190" data-i="d3">QA / MTR</text><text x="300" y="205" data-i="d3s">documents</text>
+        <text class="t" x="392" y="80" data-i="d4">Delivery</text><text x="392" y="65" data-i="d4s">site / export</text>
+      </svg>
+      <div class="rows">
+        <div><small data-i="r1">Item</small><b data-i="r1v">Ball valve 4"</b></div>
+        <div><small data-i="r2">Class</small><b>ASME 600</b></div>
+        <div><small data-i="r3">Docs</small><b>MTR · CoC</b></div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="s" id="products">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="eyebrow" data-i="pE">Products</p><h2 data-i="pT">One supplier for the parts that keep operations running</h2></div><p data-i="pS">From a single spare part to a full project package. Tell us the specification and quantity, and we source it from qualified manufacturers.</p></div>
+    <div class="prods" id="prods"></div>
+  </div>
+</section>
+
+<section class="s alt" id="industries">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="eyebrow" data-i="iE">Industries</p><h2 data-i="iT">Built for the energy value chain</h2></div><p data-i="iS">We work with operators, drilling and service contractors, EPC firms and maintenance teams.</p></div>
+    <div class="inds rv" id="inds"></div>
+  </div>
+</section>
+
+<section class="s" id="process">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="eyebrow" data-i="prE">How we work</p><h2 data-i="prT">From RFQ to delivery, with nothing left to chase</h2></div><p data-i="prS">One point of contact follows your order from the first quote to the last document.</p></div>
+    <div class="steps rv" id="steps"></div>
+  </div>
+</section>
+
+<section class="s alt" id="company">
+  <div class="wrap why">
+    <div class="rv">
+      <p class="eyebrow" data-i="wE">Why FH</p>
+      <h2 data-i="wT">A supplier your procurement team can trust</h2>
+      <div class="checks" id="checks" style="margin-top:26px"></div>
+    </div>
+    <div class="cap rv">
+      <h3 data-i="cT">Company at a glance</h3>
+      <dl>
+        <dt data-i="cA">Headquarters</dt><dd>Houston, Texas, USA</dd>
+        <dt data-i="cB">Founded</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
+        <dt>NAICS</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
+        <dt>CAGE / UEI</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
+        <dt data-i="cC">Certifications</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
+        <dt data-i="cD">Languages</dt><dd data-i="cDv">English, Spanish</dd>
+      </dl>
+      <a class="btn o" href="capability-statement.pdf" data-i="capB2">Download capability statement</a>
+    </div>
+  </div>
+</section>
+
+<section class="s" id="rfq">
+  <div class="wrap rfq">
+    <div class="rv">
+      <p class="eyebrow" data-i="qE">Request a quote</p>
+      <h2 data-i="qT">Send your RFQ. We reply with price, lead time and documents.</h2>
+      <p class="lead" data-i="qS">Attach part numbers, specifications or a material list. Spanish or English.</p>
+      <div class="contact">
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg><span>Houston, TX<small data-i="addr">Street address to be confirmed</small></span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h4l2 5-3 2a11 11 0 005 5l2-3 5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z"/></svg><span data-i="phone">Phone to be confirmed</span></div>
+        <div><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span data-i="mail">Email to be confirmed</span></div>
+      </div>
+    </div>
+    <form id="form" class="rv" novalidate>
+      <div><label for="f-name" data-i="lN">Name</label><input id="f-name" type="text" name="name" autocomplete="name" required></div>
+      <div><label for="f-co" data-i="lC">Company</label><input id="f-co" type="text" name="company" autocomplete="organization" required></div>
+      <div><label for="f-mail" data-i="lE">Email</label><input id="f-mail" name="email" type="email" autocomplete="email" required></div>
+      <div><label for="f-tel" data-i="lP">Phone</label><input id="f-tel" name="phone" type="tel" autocomplete="tel"></div>
+      <div class="full"><label for="f-items" data-i="lI">Items, specifications and quantities</label><textarea id="f-items" name="items" required data-ph="phI" placeholder="e.g. 10 × ball valve 4&quot; ASME 600 RF, carbon steel, with MTR"></textarea></div>
+      <div><label for="f-dest" data-i="lD">Delivery location</label><input id="f-dest" type="text" name="dest" data-ph="phD" placeholder="City, country"></div>
+      <div><label for="f-when" data-i="lW">Needed by</label><input id="f-when" name="when" type="date"></div>
+      <div class="full"><button class="btn p" type="submit"><span data-i="send">Send RFQ</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
+      <p class="fnote full" id="fmsg" role="status" data-i="fnote">Draft: this form will send to FH's email once it is confirmed.</p>
+    </form>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="ft">
+      <div><img src="img/fh-logo-white.webp" width="620" height="201" alt="FH International Supply"><p data-i="fAbout">Oilfield and industrial supply from Houston, Texas.</p></div>
+      <div><h3 data-i="fNav">Site</h3><ul><li><a href="#products" data-i="nP">Products</a></li><li><a href="#industries" data-i="nI">Industries</a></li><li><a href="#process" data-i="nPr">How we work</a></li><li><a href="#rfq" data-i="nR">Contact</a></li></ul></div>
+      <div><h3 data-i="fCo">Contact</h3><ul><li>Houston, TX, USA</li><li data-i="phone">Phone to be confirmed</li><li data-i="mail">Email to be confirmed</li></ul></div>
+    </div>
+    <div class="fb"><span>© 2026 FH International Supply</span><span data-i="fDraft">Draft website · sample content</span></div>
+  </div>
+</footer>
+
+<script>
+const T={
+en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Products, contact details and codes are sample content until FH confirms them.',nP:'Products',nI:'Industries',nPr:'How we work',nC:'Company',nR:'Contact',cta:'Request a quote',
+tag:'Oilfield & industrial supply · Houston, Texas',h1:'The right part, with the right papers, <span>on time.</span>',lead:'FH International Supply sources valves, pipe, fittings, spares and safety equipment for operators and contractors, with full documentation and export logistics from Houston.',
+capB:'Capability statement (PDF)',f1:'Based in Houston, TX',f2:'MTRs and certificates with every order',f3:'English · Español',pidL:'Diagram: an RFQ moving from request to delivery',pidT:'RFQ-0000 · Sample order',pidS:'In transit',
+d1:'RFQ',d1s:'received',d2:'Sourcing',d2s:'qualified mills',d3:'QA / MTR',d3s:'documents',d4:'Delivery',d4s:'site / export',r1:'Item',r1v:'Ball valve 4"',r2:'Class',r3:'Docs',
+pE:'Products',pT:'One supplier for the parts that keep operations running',pS:'From a single spare part to a full project package. Tell us the specification and quantity, and we source it from qualified manufacturers.',
+iE:'Industries',iT:'Built for the energy value chain',iS:'We work with operators, drilling and service contractors, EPC firms and maintenance teams.',
+prE:'How we work',prT:'From RFQ to delivery, with nothing left to chase',prS:'One point of contact follows your order from the first quote to the last document.',
+wE:'Why FH',wT:'A supplier your procurement team can trust',cT:'Company at a glance',cA:'Headquarters',cB:'Founded',cC:'Certifications',cD:'Languages',cDv:'English, Spanish',pend:'To be confirmed',capB2:'Download capability statement',
+qE:'Request a quote',qT:'Send your RFQ. We reply with price, lead time and documents.',qS:'Attach part numbers, specifications or a material list. Spanish or English.',addr:'Street address to be confirmed',phone:'Phone to be confirmed',mail:'Email to be confirmed',
+lN:'Name',lC:'Company',lE:'Email',lP:'Phone',lI:'Items, specifications and quantities',phI:'e.g. 10 × ball valve 4" ASME 600 RF, carbon steel, with MTR',lD:'Delivery location',phD:'City, country',lW:'Needed by',send:'Send RFQ',
+fnote:"Draft: this form will send to FH's email once it is confirmed.",fsent:'Thank you. In the live site this RFQ goes straight to FH’s sales inbox.',fmiss:'Please fill in name, company, email and items.',
+fAbout:'Oilfield and industrial supply from Houston, Texas.',fNav:'Site',fCo:'Contact',fDraft:'Draft website · sample content',
+P:[['valve','Valves & actuators','Gate, ball, check and plug valves, actuators and spare kits.'],['pipe','Pipe, fittings & flanges','Carbon, stainless and alloy pipe, fittings and flanges to ASME and API specs.'],['drill','Drilling & wellhead spares','Spare parts for wellheads, mud pumps and drilling equipment.'],['gauge','Instrumentation & electrical','Gauges, transmitters, cable and explosion-proof fittings.'],['shield','Safety & PPE','FR clothing, gas detectors, H₂S monitors and site safety.'],['bolt','MRO & consumables','Gaskets, studs and bolts, seals, lubricants and tools.'],['pump','Pumps & rotating equipment','Pumps, compressors and replacement parts.'],['ship','Logistics & export','Consolidation in Houston, export paperwork and freight to Latin America.']],
+I:[['UPSTREAM','Drilling & production','Wellhead, drilling and production spares for rigs and field operations.'],['MIDSTREAM','Pipelines & terminals','Pipe, valves and fittings for gathering, transport and storage.'],['DOWNSTREAM','Refining & petrochemical','MRO supply and turnaround packages for plants.'],['INDUSTRIAL','Power & manufacturing','Instrumentation, electrical and safety supply for industrial sites.']],
+S:[['Send your RFQ','Part numbers, specifications, quantities and delivery location.'],['Sourcing','We compare qualified manufacturers and confirm price and lead time.'],['Quality documents','MTRs, certificates of conformity and inspection reports when required.'],['Delivery','Door-to-site in the US, or export with full paperwork.']],
+W:[['One point of contact','The same person handles your quote, order and documents.'],['Documentation first','Traceability and certificates checked before shipping.'],['Houston logistics','Close to manufacturers, distributors and the Port of Houston.'],['Bilingual service','Quotes and support in English and Spanish.']]},
+es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Productos, datos de contacto y códigos son de ejemplo hasta que FH los confirme.',nP:'Productos',nI:'Industrias',nPr:'Cómo trabajamos',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
+tag:'Suministros petroleros e industriales · Houston, Texas',h1:'La pieza correcta, con los papeles correctos, <span>a tiempo.</span>',lead:'FH International Supply consigue válvulas, tubería, conexiones, repuestos y equipos de seguridad para operadoras y contratistas, con toda la documentación y la logística de exportación desde Houston.',
+capB:'Capability statement (PDF)',f1:'Sede en Houston, TX',f2:'MTR y certificados en cada pedido',f3:'English · Español',pidL:'Diagrama: una solicitud de cotización desde que llega hasta la entrega',pidT:'RFQ-0000 · Pedido de ejemplo',pidS:'En tránsito',
+d1:'RFQ',d1s:'recibida',d2:'Compra',d2s:'fabricantes',d3:'Calidad',d3s:'documentos',d4:'Entrega',d4s:'sitio / export.',r1:'Artículo',r1v:'Válvula bola 4"',r2:'Clase',r3:'Docs',
+pE:'Productos',pT:'Un solo proveedor para las piezas que mantienen la operación',pS:'Desde un repuesto hasta el paquete completo de un proyecto. Indíquenos la especificación y la cantidad, y lo conseguimos con fabricantes calificados.',
+iE:'Industrias',iT:'Hecho para toda la cadena de la energía',iS:'Trabajamos con operadoras, contratistas de perforación y servicios, empresas EPC y equipos de mantenimiento.',
+prE:'Cómo trabajamos',prT:'De la cotización a la entrega, sin nada que perseguir',prS:'Una sola persona de contacto sigue su pedido desde la primera cotización hasta el último documento.',
+wE:'Por qué FH',wT:'Un proveedor en el que su equipo de compras puede confiar',cT:'La empresa en breve',cA:'Sede',cB:'Fundación',cC:'Certificaciones',cD:'Idiomas',cDv:'Inglés, español',pend:'Por confirmar',capB2:'Descargar capability statement',
+qE:'Solicitar cotización',qT:'Envíe su RFQ. Respondemos con precio, plazo y documentos.',qS:'Adjunte números de parte, especificaciones o una lista de materiales. En español o inglés.',addr:'Dirección por confirmar',phone:'Teléfono por confirmar',mail:'Correo por confirmar',
+lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono',lI:'Artículos, especificaciones y cantidades',phI:'p. ej. 10 × válvula de bola 4" ASME 600 RF, acero al carbono, con MTR',lD:'Lugar de entrega',phD:'Ciudad, país',lW:'Fecha requerida',send:'Enviar RFQ',
+fnote:'Borrador: este formulario enviará al correo de FH cuando esté confirmado.',fsent:'Gracias. En la web final esta RFQ llega directo al correo de ventas de FH.',fmiss:'Complete nombre, empresa, correo y artículos.',
+fAbout:'Suministros petroleros e industriales desde Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador · contenido de ejemplo',
+P:[['valve','Válvulas y actuadores','Válvulas de compuerta, bola, retención y macho, actuadores y kits de repuesto.'],['pipe','Tubería, conexiones y bridas','Tubería, conexiones y bridas de acero al carbono, inoxidable y aleaciones, según normas ASME y API.'],['drill','Repuestos de perforación y cabezales','Repuestos para cabezales de pozo, bombas de lodo y equipos de perforación.'],['gauge','Instrumentación y electricidad','Manómetros, transmisores, cable y accesorios a prueba de explosión.'],['shield','Seguridad y EPP','Ropa ignífuga, detectores de gas, monitores de H₂S y seguridad en sitio.'],['bolt','MRO y consumibles','Empacaduras, espárragos y pernos, sellos, lubricantes y herramientas.'],['pump','Bombas y equipos rotativos','Bombas, compresores y repuestos.'],['ship','Logística y exportación','Consolidación en Houston, documentos de exportación y flete a Latinoamérica.']],
+I:[['UPSTREAM','Perforación y producción','Repuestos de cabezales, perforación y producción para taladros y campo.'],['MIDSTREAM','Oleoductos y terminales','Tubería, válvulas y conexiones para recolección, transporte y almacenamiento.'],['DOWNSTREAM','Refinación y petroquímica','Suministro MRO y paquetes para paradas de planta.'],['INDUSTRIAL','Energía y manufactura','Instrumentación, electricidad y seguridad para plantas industriales.']],
+S:[['Envíe su RFQ','Números de parte, especificaciones, cantidades y lugar de entrega.'],['Compra','Comparamos fabricantes calificados y confirmamos precio y plazo.'],['Documentos de calidad','MTR, certificados de conformidad e informes de inspección cuando se requieren.'],['Entrega','Hasta el sitio en EE. UU., o exportación con toda la documentación.']],
+W:[['Una sola persona de contacto','La misma persona lleva su cotización, pedido y documentos.'],['Primero la documentación','Trazabilidad y certificados revisados antes de despachar.'],['Logística en Houston','Cerca de fabricantes, distribuidores y del Puerto de Houston.'],['Atención bilingüe','Cotizaciones y soporte en inglés y español.']]}
+};
+const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>'};
+const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+let L='en';try{const s=localStorage.getItem('fhLang');if(s)L=s;else if((navigator.language||'').startsWith('es'))L='es';}catch(e){}
+const $=id=>document.getElementById(id);
+function render(){const t=T[L];document.documentElement.lang=L;
+ document.querySelectorAll('[data-i]').forEach(e=>{const v=t[e.dataset.i];if(v!==undefined)e.textContent=v;});
+ document.querySelectorAll('[data-ih]').forEach(e=>{e.innerHTML=t[e.dataset.ih];});
+ document.querySelectorAll('[data-ph]').forEach(e=>{e.placeholder=t[e.dataset.ph];});
+ document.querySelectorAll('[data-al]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.al]);});
+ document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===L));
+ $('prods').innerHTML=t.P.map(p=>`<article class="prod rv in"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><h3>${p[1]}</h3><p>${p[2]}</p></article>`).join('');
+ $('inds').innerHTML=t.I.map(i=>`<div class="ind"><b>${i[0]}</b><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
+ $('steps').innerHTML=t.S.map(s=>`<div class="step"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ $('checks').innerHTML=t.W.map(w=>`<div class="check">${CK}<div><h3>${w[0]}</h3><p>${w[1]}</p></div></div>`).join('');
+ document.title=L==='es'?'FH International Supply · Suministros petroleros e industriales · Houston, TX':'FH International Supply · Oilfield & industrial supply · Houston, TX';
+}
+render();
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(b){L=b.dataset.lang;try{localStorage.setItem('fhLang',L)}catch(x){}render();}
+ const m=e.target.closest('.burger');if(m){const n=$('nav');const o=n.classList.toggle('open');m.setAttribute('aria-expanded',o);}
+ if(e.target.closest('nav.main a')){$('nav').classList.remove('open');document.querySelector('.burger').setAttribute('aria-expanded','false');}});
+$('form').addEventListener('submit',e=>{e.preventDefault();const f=e.target;const ok=['name','company','email','items'].every(n=>f[n].value.trim());$('fmsg').textContent=ok?T[L].fsent:T[L].fmiss;if(ok)f.reset();});
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.12}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+setTimeout(()=>document.querySelectorAll('.rv').forEach(el=>el.classList.add('in')),2500);
+</script>
+</body>
+</html>
