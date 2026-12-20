@@ -506,6 +506,22 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 .hd .logo,.hd .lang,.hd>.btn{flex:none}.hd>.btn{white-space:nowrap}
 
 @media (min-width:1261px){nav.main a{padding:8px 8px;font-size:14.5px}nav.main a:after{left:8px;right:8px}.hd .lang button{padding:6px 7px}.hd{gap:14px}}
+
+/* cinta de países y balancín */
+.mq{max-width:600px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);margin-bottom:6px}
+.mq-t{display:flex;width:max-content;animation:mqm 70s linear infinite}
+.mq:hover .mq-t{animation-play-state:paused}
+.mq ul{display:flex;list-style:none}
+.mq li{position:relative;white-space:nowrap;font-size:13.5px;font-weight:500;color:var(--blue);padding:6px 16px}
+.mq li:after{content:"";position:absolute;right:-2px;top:50%;width:4px;height:4px;margin-top:-2px;border-radius:50%;background:#E8892B}
+@keyframes mqm{to{transform:translateX(-50%)}}
+.pjw{float:right;width:clamp(64px,15vw,120px);margin:18px 0 6px 14px}
+.pjw svg{display:block;width:100%;height:auto;overflow:visible}
+.hero .wrap>*{min-width:0}
+@media (max-width:640px){.pjw{width:64px;margin:4px 0 0 10px}}
+@media (max-width:1199px){.pjw{margin-top:10px}}
+@media (min-width:1200px){.hero .wrap>div{position:relative}.pjw{float:none;position:absolute;left:calc(100% + 34px);top:70px;width:132px;margin:0}}
+@media (prefers-reduced-motion:reduce){.mq-t{animation:none}}
 </style>
 </head>
 <body>
@@ -535,7 +551,22 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
   <div class="bg" aria-hidden="true"></div><canvas id="worldfx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <span class="pill a" style="--d:0s"><i></i><span data-i="pill">Since 2012 · Houston, Texas</span></span>
+      <div class="mq a" id="mq" style="--d:0s" role="group" data-al="mqL" aria-label="Oil and gas producing countries"><div class="mq-t"></div></div>
+      <div class="pjw a" style="--d:.35s" aria-hidden="true"><svg id="dk" viewBox="0 0 140 240" focusable="false">
+        <ellipse cx="70" cy="230" rx="62" ry="6" fill="#E6EEF7"/>
+        <ellipse id="dkPool" cx="70" cy="229" rx="30" ry="3.5" fill="#1B1F27"/>
+        <path d="M0 214H34M106 214H140" stroke="#1F4E79" stroke-width="7"/>
+        <rect x="118" y="207" width="5" height="14" rx="1" fill="#0B1D33"/><rect x="12" y="207" width="5" height="14" rx="1" fill="#0B1D33"/>
+        <path d="M126 214V200" stroke="#0B1D33" stroke-width="2.5"/><circle cx="126" cy="198" r="5" fill="none" stroke="#E8892B" stroke-width="2.5"/>
+        <rect x="30" y="220" width="80" height="8" rx="2" fill="#9CB7D3"/>
+        <path d="M38 226L61 42M102 226L79 42" stroke="#0B1D33" stroke-width="4.5" stroke-linecap="round"/>
+        <path d="M38.0 226L97.5 190M102.0 226L42.5 190M42.5 190H97.5M42.5 190L93.5 158M97.5 190L46.5 158M46.5 158H93.5M46.5 158L89.9 129M93.5 158L50.1 129M50.1 129H89.9M50.1 129L86.6 103M89.9 129L53.4 103M53.4 103H86.6M53.4 103L83.8 80M86.6 103L56.2 80M56.2 80H83.8M56.2 80L81.2 60M83.8 80L58.8 60M58.8 60H81.2M58.8 60L79.0 42M81.2 60L61.0 42M61.0 42H79.0" fill="none" stroke="#1F4E79" stroke-width="1.6"/>
+        <rect x="55" y="30" width="30" height="12" rx="2" fill="#0B1D33"/>
+        <rect x="64" y="22" width="12" height="9" rx="1.5" fill="#1F4E79"/>
+        <path id="dkJet" d="" fill="#1B1F27"/><path id="dkShine" d="" fill="none" stroke="#5B6B80" stroke-width="1.2" stroke-linecap="round" opacity=".7"/><g id="dkPlume" fill="#1B1F27"></g>
+        <g id="dkOil" fill="#1B1F27"></g>
+      </svg></div>
+      
       <h1 id="h1" data-ih="h1">Equipment, logistics and specialists, <em>right on time.</em></h1>
       <p class="lead a" style="--d:.55s" data-i="lead">Valves, pipe, fittings, spares and safety equipment for operators and contractors. Send an RFQ online, upload your material list and follow every order to delivery, with the documents attached.</p>
       <form class="quick a" style="--d:.7s" id="quick" role="search" aria-label="Quick quote" data-al="quickL">
@@ -708,8 +739,9 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 </div>
 
 <script src="js/config.js?v=1"></script>
-<script src="js/i18n.js?v=1"></script>
-<script src="js/world.js?v=3" defer></script>
+<script src="js/i18n.js?v=2"></script>
+<script src="js/world.js?v=4" defer></script>
+<script src="js/hero.js?v=3" defer></script>
 <script src="js/book.js?v=2" defer></script>
 <script src="js/platform.js?v=3" defer></script>
 <script>
@@ -717,7 +749,7 @@ dialog.bk fieldset{border:0;margin-top:16px}dialog.bk legend{font-size:13px;colo
 const FH_API=window.FH_API||'';
 const T={
 en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Contact details and registration codes are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Platform',nPo:'Client portal',bkB:'Book a call with sales',plE:'The FH platform',plT:'Technology that saves buyers days',plS:'19 tools in five areas, working behind every request. Try each one below with sample data.',aiB:'Read my list with AI',aiW:'Reading your list…',aiOk:n=>`AI found ${n} line items. They are now in the items box; check them before sending.`,aiQ:'Missing details to confirm:',aiDemo:'AI reading works on the live site with PDF, photo, Excel or CSV. See the demo in “The FH platform” above.',aiErr:'We could not read this file automatically. Send it anyway and our team will process it.',trLink:'Track with the carrier',trCar:'Carrier status',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
-pill:'Since 2012 · Houston, Texas',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
+pill:'Since 2012 · Houston, Texas',mqL:'Oil and gas producing countries',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
 quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'Since 2012',t2:'24/7 assistant, EN · ES · PT · FR',t3:'Clients worldwide',
 panelL:'Sample order status',pnT:'RFQ-2026-0148',pnS:'Sample order',s1:'RFQ received',s1s:'12 line items from BOM upload',s2:'Quote sent',s2s:'Price, lead time and documents list',s3:'PO confirmed',s3s:'Sourcing from qualified mills',s3t:'Day 2',s4:'QA and documents',s4s:'MTRs checked against heat numbers',s4t:'Now',s5:'Shipped',s5s:'Tracking link sent automatically',chip3:'Packing list',chip4:'Commercial invoice',
 pE:'What we procure',pT:'Materials, equipment and package units',pS:'An extensive network of manufacturers, distributors and engineering companies around the world, to get each requirement to specification, at the best market price and on time.',
@@ -744,7 +776,7 @@ chHi:'Hi! I’m the FH assistant. I can help with products, quotes, documents an
 QR:['How do I get a quote?','What do you supply?','Technical staff?','Logistics and export?','Track my order','Talk to a person'],
 A:{quote:'Use the “Request a quote” form: type the items or upload your material list (Excel or CSV). You get a reference number at once and the quote by email.',prod:'Rotating equipment, piping, valves and fittings, power and electrical, boilers and heat exchangers, drilling equipment, package units, marine and aviation services, and safety and industrial supply.',docs:'Yes. FH provides professional and technical staff: MWD, directional drillers, company man, tool pushers, petroleum, mechanical, electrical and project engineers, planners, expeditors and more.',exp:'Yes. The logistics team handles freight rates, shipping documentation, letters of credit and payments, and tracking, to any destination.',track:'Go to “Track order” and enter your RFQ or PO number. In this demo, try FH-DEMO-001.',human:'A sales rep will reply by email or WhatsApp. (Draft: FH’s contact details are still to be confirmed.)',lead:'Lead time depends on the item and the manufacturer. Each quote states it clearly.',price:'Prices depend on specification and quantity. Send an RFQ and you get a firm quote.',hi:'Hello! How can I help: equipment, services, quotes or order status?',dunno:'I can help with equipment, technical staff, logistics, quotes and order tracking. For anything else, a sales rep will reply.'}},
 es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Datos de contacto y códigos de registro por confirmar; los pedidos y cotizaciones son de demostración.',nP:'Productos',nS:'Servicios',nD:'Plataforma',nPo:'Portal del cliente',bkB:'Agendar llamada con ventas',plE:'La plataforma FH',plT:'Tecnología que le ahorra días al comprador',plS:'19 herramientas en cinco áreas, trabajando detrás de cada solicitud. Pruebe cada una abajo con datos de muestra.',aiB:'Leer mi lista con IA',aiW:'Leyendo su lista…',aiOk:n=>`La IA encontró ${n} líneas. Ya están en el cuadro de artículos; revíselas antes de enviar.`,aiQ:'Detalles por confirmar:',aiDemo:'La lectura con IA funciona en la web real con PDF, foto, Excel o CSV. Vea la demo en «La plataforma FH» arriba.',aiErr:'No pudimos leer este archivo automáticamente. Envíelo igual y nuestro equipo lo procesará.',trLink:'Rastrear con el transportista',trCar:'Estado del transportista',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
-pill:'Desde 2012 · Houston, Texas',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su RFQ en línea y siga cada pedido hasta la entrega.',
+pill:'Desde 2012 · Houston, Texas',mqL:'Países productores de petróleo y gas',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su RFQ en línea y siga cada pedido hasta la entrega.',
 quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'Desde 2012',t2:'Asistente 24/7, EN · ES · PT · FR',t3:'Clientes en todo el mundo',
 panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemplo',s1:'RFQ recibida',s1s:'12 líneas desde la lista de materiales',s2:'Cotización enviada',s2s:'Precio, plazo y lista de documentos',s3:'Orden de compra confirmada',s3s:'Compra con fabricantes calificados',s3t:'Día 2',s4:'Calidad y documentos',s4s:'MTR revisados contra número de colada',s4t:'Ahora',s5:'Despachado',s5s:'Enlace de seguimiento enviado automáticamente',chip3:'Lista de empaque',chip4:'Factura comercial',
 pE:'Qué conseguimos',pT:'Materiales, equipos y paquetes',pS:'Una amplia red de fabricantes, distribuidores y empresas de ingeniería en todo el mundo, para conseguir cada requerimiento según especificación, al mejor precio del mercado y a tiempo.',
