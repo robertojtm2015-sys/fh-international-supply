@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>FH International Supply · Oilfield & industrial supply · Houston, TX</title>
-<meta name="description" content="FH International Supply: oilfield and industrial supply from Houston, Texas, with online RFQs, BOM upload, order tracking and quality documents.">
+<title>FH International Supply · Procurement, logistics & technical services · Houston, TX</title>
+<meta name="description" content="FH International Supply: international procurement, logistics and technical services for oil and gas, petrochemical, power and marine projects. Houston, Texas, since 2012.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#0B1D33">
 <link rel="icon" href="img/favicon.png" type="image/png">
@@ -270,9 +270,33 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 .chat form button{width:44px;height:44px;flex:none;border-radius:50%;background:var(--navy);display:grid;place-items:center}
 .chat form button svg{width:18px;height:18px;stroke:#fff;fill:none;stroke-width:2}
 
+
+/* servicios */
+.svc{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.sv{background:#fff;border:1px solid var(--line);border-radius:20px;padding:30px 28px;transition:transform .5s var(--ease),box-shadow .5s,border-color .3s}
+.sv:hover{transform:translateY(-4px);box-shadow:0 30px 50px -36px rgba(11,29,51,.45);border-color:#CFDBE8}
+.sv .sn{display:block;font-size:13px;font-weight:600;color:var(--blue2);margin-bottom:26px}
+.sv h3{font-size:21px}
+.sv p{font-size:15px;color:var(--ink2);margin-top:8px}
+.roles{margin-top:44px}
+.roles h3{font-size:17px;margin-bottom:16px}
+.roles ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.roles li{font-size:14px;font-weight:500;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;transition:border-color .25s,color .25s}
+.roles li:hover{border-color:var(--blue2);color:var(--blue)}
+.mission{margin-top:34px;padding:26px 28px;border-radius:18px;background:var(--navy);color:#fff}
+.mission small{display:block;font-size:13px;font-weight:500;color:var(--sky);margin-bottom:8px}
+.mission p{font-size:18px;line-height:1.5;letter-spacing:-.01em}
+@media (max-width:1040px){.svc{grid-template-columns:1fr}}
 /* barra de progreso de lectura */
 .prog{position:fixed;left:0;top:0;height:2px;width:100%;background:var(--blue2);transform:scaleX(0);transform-origin:left;z-index:70}
 
+@media (max-width:1160px){
+  nav.main{display:none}
+  nav.main.open{display:flex;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 16px}
+  .burger{display:inline-flex}
+  .hd .btn{display:none}
+  .lang{margin-left:auto}
+}
 @media (max-width:1040px){
   nav.main{display:none}
   nav.main.open{display:flex;position:absolute;left:0;right:0;top:80px;flex-direction:column;background:#fff;border-bottom:1px solid var(--line);padding:10px 18px 16px}
@@ -322,13 +346,14 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
-<aside class="draft" aria-label="Draft notice"><b data-i="draftB">Draft for review.</b> <span data-i="draftT">Products, contact details, codes and demo data are samples until FH confirms them.</span></aside>
+<aside class="draft" aria-label="Draft notice"><b data-i="draftB">Draft for review.</b> <span data-i="draftT">Contact details and registration codes are pending; order and quote data are demos.</span></aside>
 
 <header id="hdr">
   <div class="wrap hd">
     <a class="logo" href="#top" aria-label="FH International Supply, home"><img src="img/fh-logo.webp" width="620" height="201" alt="FH International Supply"></a>
     <nav class="main" id="nav" aria-label="Main">
       <a href="#products" data-i="nP">Products</a>
+      <a href="#services" data-i="nS">Services</a>
       <a href="#digital" data-i="nD">Digital procurement</a>
       <a href="#track" data-i="nT">Track order</a>
       <a href="#company" data-i="nC">Company</a>
@@ -345,8 +370,8 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   <div class="bg" aria-hidden="true"></div>
   <div class="wrap">
     <div>
-      <span class="pill a" style="--d:0s"><i></i><span data-i="pill">Online RFQs · Houston, Texas</span></span>
-      <h1 id="h1" data-ih="h1">Oilfield supply, <em>without the chasing.</em></h1>
+      <span class="pill a" style="--d:0s"><i></i><span data-i="pill">Since 2012 · Houston, Texas · South Korea</span></span>
+      <h1 id="h1" data-ih="h1">Equipment, logistics and specialists, <em>right on time.</em></h1>
       <p class="lead a" style="--d:.55s" data-i="lead">Valves, pipe, fittings, spares and safety equipment for operators and contractors. Send an RFQ online, upload your material list and follow every order to delivery, with the documents attached.</p>
       <form class="quick a" style="--d:.7s" id="quick" role="search" aria-label="Quick quote" data-al="quickL">
         <label for="q" class="vh" data-i="qL">Part number or description</label>
@@ -354,9 +379,9 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
         <button class="btn p" type="submit"><span data-i="qB">Get a quote</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
       </form>
       <div class="trust a" style="--d:.85s">
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t1">MTRs and certificates</span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t1">Since 2012</span></span>
         <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t2">24/7 assistant, EN · ES</span></span>
-        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t3">Export to Latin America</span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg><span data-i="t3">USA and Latin America</span></span>
       </div>
     </div>
     <div class="stage">
@@ -373,6 +398,22 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   <div class="wrap">
     <div class="sh rv"><div><p class="eyebrow" data-i="pE">Products</p><h2 data-i="pT">The parts that keep operations running</h2></div><p class="muted" data-i="pS">From a single spare to a full project package. Send the specification and quantity; FH sources it from qualified manufacturers.</p></div>
     <div class="plist stg" id="prods"></div>
+  </div>
+</section>
+
+
+<section class="s alt" id="services">
+  <div class="wrap">
+    <div class="sh rv"><div><p class="eyebrow" data-i="svE">Services</p><h2 data-i="svT">Procurement, logistics and technical services in one team</h2></div><p class="muted" data-i="svS">One partner from sourcing to delivery, plus the specialists to run the project.</p></div>
+    <div class="svc stg">
+      <div class="sv" style="--n:0"><span class="sn">01</span><h3 data-i="svA">Procurement</h3><p data-i="svAt"></p></div>
+      <div class="sv" style="--n:1"><span class="sn">02</span><h3 data-i="svB">Logistics</h3><p data-i="svBt"></p></div>
+      <div class="sv" style="--n:2"><span class="sn">03</span><h3 data-i="svC">Quality assurance</h3><p data-i="svCt"></p></div>
+    </div>
+    <div class="roles rv">
+      <h3 data-i="svR">Professional and technical staff</h3>
+      <ul id="roles"></ul>
+    </div>
   </div>
 </section>
 
@@ -403,32 +444,35 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   </div>
 </section>
 
-<section class="s alt" id="industries">
+<section class="s" id="industries">
   <div class="wrap">
     <div class="sh rv"><div><p class="eyebrow" data-i="iE">Industries</p><h2 data-i="iT">Across the energy value chain</h2></div><p class="muted" data-i="iS">Operators, drilling and service contractors, EPC firms and maintenance teams.</p></div>
     <div class="inds stg" id="inds"></div>
   </div>
 </section>
 
-<section class="s" id="process">
+<section class="s alt" id="process">
   <div class="wrap">
     <div class="sh rv"><div><p class="eyebrow" data-i="prE">How it works</p><h2 data-i="prT">From RFQ to delivery in four steps</h2></div><p class="muted" data-i="prS">One point of contact follows your order from the first quote to the last document.</p></div>
     <div class="steps stg" id="steps"></div>
   </div>
 </section>
 
-<section class="s alt" id="company">
+<section class="s" id="company">
   <div class="wrap co">
     <div class="rv">
       <p class="eyebrow" data-i="wE">Why FH</p>
       <h2 data-i="wT">A supplier procurement teams can trust</h2>
       <div class="why" id="why"></div>
+      <blockquote class="mission"><small data-i="mT">Mission</small><p data-i="mV"></p></blockquote>
     </div>
     <div class="glance rv">
       <h3 style="font-size:20px" data-i="cT">Company at a glance</h3>
       <dl>
         <dt data-i="cA">Headquarters</dt><dd>Houston, Texas, USA</dd>
-        <dt data-i="cB">Founded</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
+        <dt data-i="cB">Founded</dt><dd>2012</dd>
+        <dt data-i="cO">Offices</dt><dd data-i="cOv">South Korea</dd>
+        <dt data-i="cI">Industries</dt><dd data-i="cIv">Oil &amp; gas, petrochemical, power, marine</dd>
         <dt>NAICS</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
         <dt>CAGE / UEI</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
         <dt data-i="cC">Certifications</dt><dd><span class="pend" data-i="pend">To be confirmed</span></dd>
@@ -479,7 +523,7 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
   <div class="wrap">
     <div class="fg">
       <div><img src="img/fh-logo-white.webp" width="620" height="201" alt="FH International Supply"><p data-i="fAbout">Oilfield and industrial supply from Houston, Texas.</p></div>
-      <div><h3 data-i="fNav">Site</h3><ul><li><a href="#products" data-i="nP">Products</a></li><li><a href="#digital" data-i="nD">Digital procurement</a></li><li><a href="#track" data-i="nT">Track order</a></li><li><a href="#rfq" data-i="nR">Contact</a></li></ul></div>
+      <div><h3 data-i="fNav">Site</h3><ul><li><a href="#products" data-i="nP">Products</a></li><li><a href="#services" data-i="nS">Services</a></li><li><a href="#digital" data-i="nD">Digital procurement</a></li><li><a href="#track" data-i="nT">Track order</a></li><li><a href="#rfq" data-i="nR">Contact</a></li></ul></div>
       <div><h3 data-i="fCo">Contact</h3><ul><li>Houston, TX, USA</li><li data-i="phone">Phone to be confirmed</li><li data-i="mail">Email to be confirmed</li></ul></div>
     </div>
     <div class="fb"><span>© 2026 FH International Supply</span><span data-i="fDraft">Draft website · sample content</span></div>
@@ -496,58 +540,62 @@ footer ul{list-style:none;display:grid;gap:8px;font-size:15px}
 
 <script>
 const T={
-en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Products, contact details, codes and demo data are samples until FH confirms them.',nP:'Products',nD:'Digital procurement',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
-pill:'Online RFQs · Houston, Texas',h1:'Oilfield supply, <em>without the chasing.</em>',lead:'Valves, pipe, fittings, spares and safety equipment for operators and contractors. Send an RFQ online, upload your material list and follow every order to delivery, with the documents attached.',
-quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'MTRs and certificates',t2:'24/7 assistant, EN · ES',t3:'Export to Latin America',
+en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Contact details and registration codes are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Digital procurement',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',
+pill:'Since 2012 · Houston, Texas · South Korea',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
+quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'Since 2012',t2:'24/7 assistant, EN · ES',t3:'USA and Latin America',
 panelL:'Sample order status',pnT:'RFQ-2026-0148',pnS:'Sample order',s1:'RFQ received',s1s:'12 line items from BOM upload',s2:'Quote sent',s2s:'Price, lead time and documents list',s3:'PO confirmed',s3s:'Sourcing from qualified mills',s3t:'Day 2',s4:'QA and documents',s4s:'MTRs checked against heat numbers',s4t:'Now',s5:'Shipped',s5s:'Tracking link sent automatically',chip3:'Packing list',chip4:'Commercial invoice',
-pE:'Products',pT:'The parts that keep operations running',pS:'From a single spare to a full project package. Send the specification and quantity; FH sources it from qualified manufacturers.',
+pE:'What we procure',pT:'Materials, equipment and package units',pS:'An extensive network of manufacturers, distributors and engineering companies around the world, to get each requirement to specification, at the best market price and on time.',
+svE:'Services',svT:'Procurement, logistics and technical services in one team',svS:'One partner from sourcing to delivery, plus the specialists to run the project.',svA:'Procurement',svAt:'Sourcing to your specification, cost and price negotiation, project and procurement control, and daily status reports in the format you need.',svB:'Logistics',svBt:'Best freight rates, complete shipping documentation, letters of credit and payments, and shipment tracking to site.',svC:'Quality assurance',svCt:'A QA team that checks legal standards and technical evaluations before goods ship, plus inspection services.',svR:'Professional and technical staff',mT:'Mission',mV:'Providing our customers with the best services in procurement, logistics and technical services, building long-term relationships with excellence and teamwork.',
 dE:'Digital procurement',dT:'Procurement that runs itself',dS:'Every request is logged, answered and followed up automatically, so buyers always know where their order is.',dNote:"Automations are set up with FH's own email, WhatsApp Business and spreadsheet or CRM.",
 trE:'Track order',trT:'Where is my order?',trS:'Enter your RFQ or PO number to see its status and download its documents.',trL:'RFQ or PO number',trB:'Track',trHint:'Demo: try FH-DEMO-001.',trEmpty:'Your order status will appear here.',trNo:'No order found with that number. In this demo, try FH-DEMO-001.',trDocs:'Documents',trEta:'Estimated delivery',trEtaV:'Day 9 · Houston yard',
-iE:'Industries',iT:'Across the energy value chain',iS:'Operators, drilling and service contractors, EPC firms and maintenance teams.',
-prE:'How it works',prT:'From RFQ to delivery in four steps',prS:'One point of contact follows your order from the first quote to the last document.',
-wE:'Why FH',wT:'A supplier procurement teams can trust',cT:'Company at a glance',cA:'Headquarters',cB:'Founded',cC:'Certifications',cD:'Languages',cDv:'English, Spanish',pend:'To be confirmed',capB:'Capability statement (PDF)',
+iE:'Industries',iT:'Built for energy and heavy industry',iS:'Oil and gas, chemical and petrochemical, power, marine and automotive projects in the USA and Latin America.',
+prE:'How it works',prT:'From requirement to delivery, fully informed',prS:'A proactive team keeps you updated at every stage and prevents problems before they delay delivery.',
+wE:'Why FH',wT:'A supplier procurement teams can trust',cT:'Company at a glance',cA:'Headquarters',cB:'Founded',cO:'Offices',cOv:'South Korea',cI:'Industries',cIv:'Oil & gas, petrochemical, power, marine',cC:'Certifications',cD:'Languages',cDv:'English, Spanish',pend:'To be confirmed',capB:'Capability statement (PDF)',
 qE:'Request a quote',qT:'Send your RFQ. Get price, lead time and documents.',qS:'Type the items or upload your material list (Excel or CSV). You get a reference number at once.',addr:'Street address to be confirmed',phone:'Phone to be confirmed',mail:'Email to be confirmed',
 lN:'Name',lC:'Company',lE:'Email',lP:'Phone / WhatsApp',lI:'Items, specifications and quantities',phI:'e.g. 10 × ball valve 4" ASME 600 RF, carbon steel, with MTR',upB:'Upload material list (BOM)',upS:'Excel or CSV · drag and drop or browse',lD:'Delivery location',phD:'City, country',lW:'Needed by',send:'Send RFQ',
 fnote:"Draft: in the live site, the RFQ goes to FH's sales inbox and CRM.",fmiss:'Please fill in name, company, email, and the items or a material list.',bomRows:n=>`${n} line items read from the file. Preview:`,bomX:f=>`${f} attached. The sales team will read it.`,
 okT:r=>`RFQ received · ${r}`,okL:['A confirmation email with this reference goes to you right away.','The sales team gets an instant alert with your items.','You receive the quote with price, lead time and documents list.','Track the order any time with this reference.'],
-fAbout:'Oilfield and industrial supply from Houston, Texas.',fNav:'Site',fCo:'Contact',fDraft:'Draft website · sample content',
+fAbout:'International procurement, logistics and technical services. Houston, Texas · South Korea.',fNav:'Site',fCo:'Contact',fDraft:'Draft website · sample content',
 fab:'Ask FH',chT:'FH assistant',chS:'Replies instantly · EN · ES',close:'Close',chL:'Your question',chPh:'Ask about products, quotes or orders',sendL:'Send',
-P:[['valve','Valves & actuators','Gate, ball, check and plug valves, actuators and spare kits.'],['pipe','Pipe, fittings & flanges','Carbon, stainless and alloy, to ASME and API specs.'],['drill','Drilling & wellhead spares','Spares for wellheads, mud pumps and drilling equipment.'],['gauge','Instrumentation & electrical','Gauges, transmitters, cable and explosion-proof fittings.'],['shield','Safety & PPE','FR clothing, gas detectors and H₂S monitors.'],['bolt','MRO & consumables','Gaskets, studs and bolts, seals, lubricants and tools.'],['pump','Pumps & rotating equipment','Pumps, compressors and replacement parts.'],['ship','Logistics & export','Consolidation in Houston, export paperwork and freight.']],
+P:[['pump','Rotating equipment','Compressors, pumps, turbines and engines.'],['valve','Piping, valves & fittings','Pipe, tubes, fittings and valves to project specifications.'],['power','Power & electrical','Power plants, electric transformers, speed controllers and cables.'],['heat','Boilers & heat transfer','Boilers, heat exchangers and refrigeration units.'],['drill','Drilling','Drill rigs, mud pumps, MWD and directional drilling.'],['pkg','Package units','Boiler, gas compression, compressor control, water treatment, filtration and steam generation packages.'],['ship','Marine, offshore & aviation','Boats, barges and tugboats, marine offshore services, helicopter and aviation services.'],['shield','Safety & industrial supply','Safety equipment, cleaning products, medical equipment, light and heavy vehicles.']],
+R:['MWD','Directional drillers','Company man','Tool pushers','Environmental & permits','Chemical engineers','Petrophysics','Petroleum engineers','Data management','Geologists','Mechanical engineers','Electrical engineers','Structural engineers','Project engineers','Planners & schedulers (Primavera)','Cost control','Project managers','Expeditors','Estimators','Turbine specialists (Mark V, Mark VI)'],
 F:[['form','Online RFQ portal','Send requests any time and get a reference number at once.'],['sheet','BOM upload','Upload an Excel or CSV material list instead of typing every line.'],['chat','24/7 assistant','Instant answers in English and Spanish on the site and WhatsApp.'],['track','Order tracking','Buyers check status and lead time with their reference.'],['bell','Automatic notifications','Confirmations, quote reminders and shipping updates by email or WhatsApp.'],['doc','Document hub','MTRs, certificates and invoices ready to download per order.']],
 W:[['RFQ in','Web, email or WhatsApp'],['Logged','In the CRM with a reference'],['Alert','Sales team notified at once'],['Quote','Sent and followed up'],['Delivery','Status and documents online']],
-I:[['UPSTREAM','Drilling & production','Wellhead, drilling and production spares.'],['MIDSTREAM','Pipelines & terminals','Pipe, valves and fittings for transport and storage.'],['DOWNSTREAM','Refining & petrochemical','MRO supply and turnaround packages.'],['INDUSTRIAL','Power & manufacturing','Instrumentation, electrical and safety supply.']],
-S:[['Send your RFQ','Online, with part numbers, specs, quantities or a BOM.'],['Sourcing','Qualified manufacturers compared; price and lead time confirmed.'],['Quality documents','MTRs, certificates of conformity and inspection reports.'],['Delivery','To site in the US, or exported with full paperwork.']],
-Y:[['One point of contact','The same person handles quote, order and documents.'],['Documentation first','Traceability and certificates checked before shipping.'],['Houston logistics','Close to manufacturers, distributors and the Port of Houston.'],['Bilingual service','Quotes and support in English and Spanish.']],
+I:[['OIL & GAS','Upstream to downstream','Drilling, production, pipelines and refining.'],['CHEMICAL','Chemical & petrochemical','Equipment, package units and plant supply.'],['POWER','Power generation','Turbines, boilers, transformers and controls.'],['MARINE','Marine & offshore','Vessels, offshore services and aviation support.']],
+S:[['Send your requirement','Online RFQ with specifications, quantities or a material list.'],['Sourcing & negotiation','The right manufacturer, effective costing and price negotiation.'],['Control & quality','Daily status, production and QA reports in your format.'],['Logistics & delivery','Freight, documentation, LC and payments, and tracking to site.']],
+Y:[['Since 2012','Serving clients in the USA and Latin America.'],['25+ years of experience','A team with decades in project, procurement, logistics and technical management.'],['Global network','Agreements with manufacturers, distributors and engineering companies; Houston and South Korea.'],['Reports your way','Production status, shipping information and custom reports in your requested format.']],
 chHi:'Hi! I’m the FH assistant. I can help with products, quotes, documents and order status. What do you need?',
-QR:['How do I get a quote?','Which products?','Documents (MTR)?','Do you export?','Track my order','Talk to a person'],
-A:{quote:'Use the “Request a quote” form: type the items or upload your material list (Excel or CSV). You get a reference number at once and the quote by email.',prod:'Valves and actuators, pipe, fittings and flanges, drilling and wellhead spares, instrumentation and electrical, safety and PPE, MRO, pumps, and export logistics.',docs:'Yes. Orders ship with material test reports (MTRs) and certificates of conformity; inspection reports on request.',exp:'Yes. FH consolidates in Houston and handles export paperwork and freight to Latin America.',track:'Go to “Track order” and enter your RFQ or PO number. In this demo, try FH-DEMO-001.',human:'A sales rep will reply by email or WhatsApp. (Draft: FH’s WhatsApp number is still to be confirmed.)',lead:'Lead time depends on the item and stock. Each quote states it clearly.',price:'Prices depend on specification and quantity. Send an RFQ and you get a firm quote.',hi:'Hello! How can I help: products, quotes, documents or order status?',dunno:'I can help with products, quotes, documents, export and order tracking. For anything else, a sales rep will reply.'}},
-es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Productos, datos de contacto, códigos y datos de la demo son de ejemplo hasta que FH los confirme.',nP:'Productos',nD:'Compras digitales',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
-pill:'Cotizaciones en línea · Houston, Texas',h1:'Suministros petroleros, <em>sin perseguir a nadie.</em>',lead:'Válvulas, tubería, conexiones, repuestos y equipos de seguridad para operadoras y contratistas. Envíe su RFQ en línea, suba su lista de materiales y siga cada pedido hasta la entrega, con los documentos incluidos.',
-quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'MTR y certificados',t2:'Asistente 24/7, EN · ES',t3:'Exportación a Latinoamérica',
+QR:['How do I get a quote?','What do you supply?','Technical staff?','Logistics and export?','Track my order','Talk to a person'],
+A:{quote:'Use the “Request a quote” form: type the items or upload your material list (Excel or CSV). You get a reference number at once and the quote by email.',prod:'Rotating equipment, piping, valves and fittings, power and electrical, boilers and heat exchangers, drilling equipment, package units, marine and aviation services, and safety and industrial supply.',docs:'Yes. FH provides professional and technical staff: MWD, directional drillers, company man, tool pushers, petroleum, mechanical, electrical and project engineers, planners, expeditors and more.',exp:'Yes. The logistics team handles freight rates, shipping documentation, letters of credit and payments, and tracking, for the USA and Latin America.',track:'Go to “Track order” and enter your RFQ or PO number. In this demo, try FH-DEMO-001.',human:'A sales rep will reply by email or WhatsApp. (Draft: FH’s contact details are still to be confirmed.)',lead:'Lead time depends on the item and the manufacturer. Each quote states it clearly.',price:'Prices depend on specification and quantity. Send an RFQ and you get a firm quote.',hi:'Hello! How can I help: equipment, services, quotes or order status?',dunno:'I can help with equipment, technical staff, logistics, quotes and order tracking. For anything else, a sales rep will reply.'}},
+es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Datos de contacto y códigos de registro por confirmar; los pedidos y cotizaciones son de demostración.',nP:'Productos',nS:'Servicios',nD:'Compras digitales',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',
+pill:'Desde 2012 · Houston, Texas · Corea del Sur',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su RFQ en línea y siga cada pedido hasta la entrega.',
+quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'Desde 2012',t2:'Asistente 24/7, EN · ES',t3:'EE. UU. y Latinoamérica',
 panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemplo',s1:'RFQ recibida',s1s:'12 líneas desde la lista de materiales',s2:'Cotización enviada',s2s:'Precio, plazo y lista de documentos',s3:'Orden de compra confirmada',s3s:'Compra con fabricantes calificados',s3t:'Día 2',s4:'Calidad y documentos',s4s:'MTR revisados contra número de colada',s4t:'Ahora',s5:'Despachado',s5s:'Enlace de seguimiento enviado automáticamente',chip3:'Lista de empaque',chip4:'Factura comercial',
-pE:'Productos',pT:'Las piezas que mantienen la operación',pS:'Desde un repuesto hasta el paquete completo de un proyecto. Envíe la especificación y la cantidad; FH lo consigue con fabricantes calificados.',
+pE:'Qué conseguimos',pT:'Materiales, equipos y paquetes',pS:'Una amplia red de fabricantes, distribuidores y empresas de ingeniería en todo el mundo, para conseguir cada requerimiento según especificación, al mejor precio del mercado y a tiempo.',
+svE:'Servicios',svT:'Procura, logística y servicios técnicos en un solo equipo',svS:'Un solo aliado desde la compra hasta la entrega, con los especialistas para ejecutar el proyecto.',svA:'Procura',svAt:'Compra según su especificación, negociación de costos y precios, control de proyecto y procura, e informes diarios de estado en el formato que necesite.',svB:'Logística',svBt:'Las mejores tarifas de flete, documentación de embarque completa, cartas de crédito y pagos, y seguimiento del envío hasta el sitio.',svC:'Aseguramiento de calidad',svCt:'Un equipo de calidad que revisa normas legales y evaluaciones técnicas antes del despacho, además de servicios de inspección.',svR:'Personal profesional y técnico',mT:'Misión',mV:'Brindar a nuestros clientes los mejores servicios de procura, logística y servicios técnicos, creando relaciones a largo plazo con excelencia y trabajo en equipo.',
 dE:'Compras digitales',dT:'Compras que se gestionan solas',dS:'Cada solicitud se registra, se responde y se sigue automáticamente, para que el comprador siempre sepa dónde está su pedido.',dNote:'Las automatizaciones se configuran con el correo, WhatsApp Business y la hoja de cálculo o CRM de FH.',
 trE:'Seguir pedido',trT:'¿Dónde está mi pedido?',trS:'Ingrese su número de RFQ u orden de compra para ver el estado y descargar los documentos.',trL:'Número de RFQ u orden de compra',trB:'Buscar',trHint:'Demo: pruebe FH-DEMO-001.',trEmpty:'Aquí aparecerá el estado de su pedido.',trNo:'No hay pedidos con ese número. En esta demo, pruebe FH-DEMO-001.',trDocs:'Documentos',trEta:'Entrega estimada',trEtaV:'Día 9 · patio en Houston',
-iE:'Industrias',iT:'En toda la cadena de la energía',iS:'Operadoras, contratistas de perforación y servicios, empresas EPC y equipos de mantenimiento.',
-prE:'Cómo funciona',prT:'De la cotización a la entrega en cuatro pasos',prS:'Una sola persona de contacto sigue su pedido desde la primera cotización hasta el último documento.',
-wE:'Por qué FH',wT:'Un proveedor en el que confían los equipos de compras',cT:'La empresa en breve',cA:'Sede',cB:'Fundación',cC:'Certificaciones',cD:'Idiomas',cDv:'Inglés, español',pend:'Por confirmar',capB:'Capability statement (PDF)',
+iE:'Industrias',iT:'Hecho para la energía y la industria pesada',iS:'Proyectos de petróleo y gas, química y petroquímica, energía, sector marino y automotriz en EE. UU. y Latinoamérica.',
+prE:'Cómo funciona',prT:'Del requerimiento a la entrega, siempre informado',prS:'Un equipo proactivo le mantiene al día en cada etapa y previene problemas antes de que retrasen la entrega.',
+wE:'Por qué FH',wT:'Un proveedor en el que confían los equipos de compras',cT:'La empresa en breve',cA:'Sede',cB:'Fundación',cO:'Oficinas',cOv:'Corea del Sur',cI:'Industrias',cIv:'Petróleo y gas, petroquímica, energía, marina',cC:'Certificaciones',cD:'Idiomas',cDv:'Inglés, español',pend:'Por confirmar',capB:'Capability statement (PDF)',
 qE:'Solicitar cotización',qT:'Envíe su RFQ. Reciba precio, plazo y documentos.',qS:'Escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante.',addr:'Dirección por confirmar',phone:'Teléfono por confirmar',mail:'Correo por confirmar',
 lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono / WhatsApp',lI:'Artículos, especificaciones y cantidades',phI:'p. ej. 10 × válvula de bola 4" ASME 600 RF, acero al carbono, con MTR',upB:'Subir lista de materiales (BOM)',upS:'Excel o CSV · arrastre el archivo o búsquelo',lD:'Lugar de entrega',phD:'Ciudad, país',lW:'Fecha requerida',send:'Enviar RFQ',
 fnote:'Borrador: en la web final, la RFQ llega al correo de ventas y al CRM de FH.',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
 okT:r=>`RFQ recibida · ${r}`,okL:['Le llega al instante un correo de confirmación con esta referencia.','El equipo de ventas recibe una alerta inmediata con sus artículos.','Recibe la cotización con precio, plazo y lista de documentos.','Puede seguir el pedido en cualquier momento con esta referencia.'],
-fAbout:'Suministros petroleros e industriales desde Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador · contenido de ejemplo',
+fAbout:'Procura internacional, logística y servicios técnicos. Houston, Texas · Corea del Sur.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador · contenido de ejemplo',
 fab:'Pregúntale a FH',chT:'Asistente de FH',chS:'Responde al instante · EN · ES',close:'Cerrar',chL:'Su pregunta',chPh:'Pregunte por productos, cotizaciones o pedidos',sendL:'Enviar',
-P:[['valve','Válvulas y actuadores','Válvulas de compuerta, bola, retención y macho, actuadores y kits.'],['pipe','Tubería, conexiones y bridas','Acero al carbono, inoxidable y aleaciones, según ASME y API.'],['drill','Repuestos de perforación y cabezales','Repuestos para cabezales, bombas de lodo y perforación.'],['gauge','Instrumentación y electricidad','Manómetros, transmisores, cable y accesorios a prueba de explosión.'],['shield','Seguridad y EPP','Ropa ignífuga, detectores de gas y monitores de H₂S.'],['bolt','MRO y consumibles','Empacaduras, espárragos, sellos, lubricantes y herramientas.'],['pump','Bombas y equipos rotativos','Bombas, compresores y repuestos.'],['ship','Logística y exportación','Consolidación en Houston, documentos de exportación y flete.']],
+P:[['pump','Equipos rotativos','Compresores, bombas, turbinas y motores.'],['valve','Tubería, válvulas y conexiones','Tubería, tubos, conexiones y válvulas según especificación del proyecto.'],['power','Energía y electricidad','Plantas de energía, transformadores, controladores de velocidad y cables.'],['heat','Calderas e intercambio de calor','Calderas, intercambiadores de calor y unidades de refrigeración.'],['drill','Perforación','Taladros, bombas de lodo, MWD y perforación direccional.'],['pkg','Paquetes','Paquetes de calderas, compresión de gas, control de compresores, tratamiento de agua, filtración y generación de vapor.'],['ship','Marino, costa afuera y aviación','Barcos, barcazas y remolcadores, servicios costa afuera, helicópteros y aviación.'],['shield','Seguridad y suministros industriales','Equipos de seguridad, productos de limpieza, equipos médicos y vehículos livianos y pesados.']],
+R:['MWD','Perforadores direccionales','Company man','Tool pushers','Ambiente y permisos','Ingenieros químicos','Petrofísica','Ingenieros de petróleo','Gestión de datos','Geólogos','Ingenieros mecánicos','Ingenieros eléctricos','Ingenieros estructurales','Ingenieros de proyecto','Planificadores (Primavera)','Control de costos','Gerentes de proyecto','Expeditors','Estimadores','Especialistas en turbinas (Mark V, Mark VI)'],
 F:[['form','Portal de cotizaciones','Envíe solicitudes a cualquier hora y reciba un número de referencia al instante.'],['sheet','Carga de lista de materiales','Suba un Excel o CSV en vez de escribir cada línea.'],['chat','Asistente 24/7','Respuestas al instante en inglés y español, en la web y en WhatsApp.'],['track','Seguimiento de pedidos','El comprador consulta estado y plazo con su referencia.'],['bell','Avisos automáticos','Confirmaciones, recordatorios y avisos de despacho por correo o WhatsApp.'],['doc','Centro de documentos','MTR, certificados y facturas listos para descargar por pedido.']],
 W:[['Entra la RFQ','Web, correo o WhatsApp'],['Se registra','En el CRM con referencia'],['Alerta','Ventas recibe el aviso al instante'],['Cotización','Enviada y con seguimiento'],['Entrega','Estado y documentos en línea']],
-I:[['UPSTREAM','Perforación y producción','Repuestos de cabezales, perforación y producción.'],['MIDSTREAM','Oleoductos y terminales','Tubería, válvulas y conexiones para transporte y almacenamiento.'],['DOWNSTREAM','Refinación y petroquímica','Suministro MRO y paquetes para paradas de planta.'],['INDUSTRIAL','Energía y manufactura','Instrumentación, electricidad y seguridad.']],
-S:[['Envíe su RFQ','En línea, con números de parte, especificaciones, cantidades o un BOM.'],['Compra','Comparamos fabricantes calificados y confirmamos precio y plazo.'],['Documentos de calidad','MTR, certificados de conformidad e informes de inspección.'],['Entrega','Hasta el sitio en EE. UU., o exportado con toda la documentación.']],
-Y:[['Una sola persona de contacto','La misma persona lleva cotización, pedido y documentos.'],['Primero la documentación','Trazabilidad y certificados revisados antes del despacho.'],['Logística en Houston','Cerca de fabricantes, distribuidores y del Puerto de Houston.'],['Atención bilingüe','Cotizaciones y soporte en inglés y español.']],
+I:[['PETRÓLEO Y GAS','De upstream a downstream','Perforación, producción, oleoductos y refinación.'],['QUÍMICA','Química y petroquímica','Equipos, paquetes y suministro para plantas.'],['ENERGÍA','Generación eléctrica','Turbinas, calderas, transformadores y controles.'],['MARINO','Marino y costa afuera','Embarcaciones, servicios costa afuera y apoyo aéreo.']],
+S:[['Envíe su requerimiento','RFQ en línea con especificaciones, cantidades o lista de materiales.'],['Compra y negociación','El fabricante adecuado, costos eficientes y negociación de precios.'],['Control y calidad','Informes diarios de estado, producción y calidad en su formato.'],['Logística y entrega','Flete, documentación, cartas de crédito y pagos, y seguimiento hasta el sitio.']],
+Y:[['Desde 2012','Atendiendo clientes en EE. UU. y Latinoamérica.'],['Más de 25 años de experiencia','Un equipo con décadas en gestión de proyectos, procura, logística y servicios técnicos.'],['Red global','Acuerdos con fabricantes, distribuidores y empresas de ingeniería; Houston y Corea del Sur.'],['Informes a su medida','Estado de producción, información de embarque e informes en el formato que pida.']],
 chHi:'¡Hola! Soy el asistente de FH. Puedo ayudarle con productos, cotizaciones, documentos y el estado de su pedido. ¿Qué necesita?',
-QR:['¿Cómo cotizo?','¿Qué productos?','¿Documentos (MTR)?','¿Exportan?','Seguir mi pedido','Hablar con una persona'],
-A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante y la cotización por correo.',prod:'Válvulas y actuadores, tubería, conexiones y bridas, repuestos de perforación y cabezales, instrumentación y electricidad, seguridad y EPP, MRO, bombas y logística de exportación.',docs:'Sí. Los pedidos se despachan con MTR y certificados de conformidad; informes de inspección a pedido.',exp:'Sí. FH consolida en Houston y se encarga de los documentos de exportación y el flete a Latinoamérica.',track:'Vaya a «Seguir pedido» e ingrese su número de RFQ u orden de compra. En esta demo, pruebe FH-DEMO-001.',human:'Un asesor de ventas le responderá por correo o WhatsApp. (Borrador: el número de WhatsApp de FH está por confirmar.)',lead:'El plazo depende del artículo y del inventario. Cada cotización lo indica claramente.',price:'El precio depende de la especificación y la cantidad. Envíe una RFQ y recibe una cotización firme.',hi:'¡Hola! ¿En qué le ayudo: productos, cotizaciones, documentos o estado del pedido?',dunno:'Puedo ayudarle con productos, cotizaciones, documentos, exportación y seguimiento de pedidos. Para otros temas, un asesor le responderá.'}}
+QR:['¿Cómo cotizo?','¿Qué suministran?','¿Personal técnico?','¿Logística y exportación?','Seguir mi pedido','Hablar con una persona'],
+A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante y la cotización por correo.',prod:'Equipos rotativos, tubería, válvulas y conexiones, energía y electricidad, calderas e intercambiadores, equipos de perforación, paquetes, servicios marinos y de aviación, y seguridad y suministros industriales.',docs:'Sí. FH ofrece personal profesional y técnico: MWD, perforadores direccionales, company man, tool pushers, ingenieros de petróleo, mecánicos, eléctricos y de proyecto, planificadores, expeditors y más.',exp:'Sí. El equipo de logística se encarga de tarifas de flete, documentación de embarque, cartas de crédito y pagos, y seguimiento, para EE. UU. y Latinoamérica.',track:'Vaya a «Seguir pedido» e ingrese su número de RFQ u orden de compra. En esta demo, pruebe FH-DEMO-001.',human:'Un asesor le responderá por correo o WhatsApp. (Borrador: los datos de contacto de FH están por confirmar.)',lead:'El plazo depende del artículo y del fabricante. Cada cotización lo indica claramente.',price:'El precio depende de la especificación y la cantidad. Envíe una RFQ y recibe una cotización firme.',hi:'¡Hola! ¿En qué le ayudo: equipos, servicios, cotizaciones o estado del pedido?',dunno:'Puedo ayudarle con equipos, personal técnico, logística, cotizaciones y seguimiento de pedidos. Para otros temas, un asesor le responderá.'}}
 };
-const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>',
+const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>',power:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heat:'<path d="M8 21c-2-2-2-5 0-7s2-5 0-7M13 21c-2-2-2-5 0-7s2-5 0-7M18 21c-2-2-2-5 0-7s2-5 0-7"/>',pkg:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
 form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',track:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'};
 const CK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -569,8 +617,9 @@ function render(){const t=T[L];document.documentElement.lang=L;
  $('flow').innerHTML=t.W.map((w,n)=>`<div class="fl" style="--n:${n}"><i aria-hidden="true">${n+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
  $('inds').innerHTML=t.I.map((i,n)=>`<div class="ind" style="--n:${n}"><small>${i[0]}</small><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
  $('steps').innerHTML=t.S.map((s,n)=>`<div class="step" style="--n:${n}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+ $('roles').innerHTML=t.R.map(r=>`<li>${r}</li>`).join('');
  $('why').innerHTML=t.Y.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
- document.title=L==='es'?'FH International Supply · Suministros petroleros e industriales · Houston, TX':'FH International Supply · Oilfield & industrial supply · Houston, TX';
+ document.title=L==='es'?'FH International Supply · Procura, logística y servicios técnicos · Houston, TX':'FH International Supply · Procurement, logistics & technical services · Houston, TX';
  if(lastTrack)showTrack(lastTrack);
  if(chatLang!==L)resetChat();
 }
