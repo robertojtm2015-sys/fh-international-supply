@@ -24,12 +24,15 @@
   /* ---------- Fondo con fotos reales (Unsplash, licencia gratuita), borrosas y en fundido ---------- */
   const scene = document.getElementById('scene');
   if (scene) {
-    const IDS = ['photo-1674269695547-6e7419ef7751', 'photo-1562237553-36ad661d6f2c', 'photo-1612438137269-70c848e102e1', 'photo-1656988826404-bbb5ccb779bc', 'photo-1744301062835-b5b8fd23251b', 'photo-1516216628859-9bccecab13ca'];
-    const w = Math.min(1600, Math.round(Math.max(innerWidth, 600) * Math.min(1.5, devicePixelRatio || 1) / 100) * 100);
-    const url = id => 'https://images.unsplash.com/' + id + '?auto=format&fit=crop&w=' + w + '&q=55';
-    const els = IDS.map(() => { const d = document.createElement('div'); d.className = 'ph'; scene.appendChild(d); return d; });
-    const load = k => new Promise(ok => { if (els[k].dataset.ok) return ok(); const im = new Image(); im.onload = () => { els[k].style.backgroundImage = 'url("' + im.src + '")'; els[k].dataset.ok = 1; ok(); }; im.onerror = ok; im.src = url(IDS[k]); });
+    // [foto, encuadre en computadora, encuadre en celular] para no cortar cabezas
+    const PH = [['photo-1674269695547-6e7419ef7751', '50% 30%', '62% 30%'], ['photo-1562237553-36ad661d6f2c', '50% 55%', '50% 50%'], ['photo-1612438137269-70c848e102e1', '50% 30%', '55% 40%'],
+      ['photo-1656988826404-bbb5ccb779bc', '50% 62%', '40% 55%'], ['photo-1744301062835-b5b8fd23251b', '50% 22%', '45% 25%'], ['photo-1516216628859-9bccecab13ca', '50% 18%', '50% 20%']];
+    const mob = matchMedia('(max-width:1199px)').matches;
+    const w = Math.min(1800, Math.round(Math.max(innerWidth, 700) * Math.min(1.5, devicePixelRatio || 1) / 100) * 100);
+    const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.objectPosition = mob ? p[2] : p[1]; scene.appendChild(im); return im; });
+    const load = k => new Promise(ok => { const im = els[k]; if (im.dataset.ok) return ok(); im.onload = () => { im.dataset.ok = 1; ok(); }; im.onerror = ok; im.src = 'https://images.unsplash.com/' + PH[k][0] + '?auto=format&fit=max&w=' + w + '&q=60'; });
     let cur = 0;
     load(0).then(() => { els[0].classList.add('on'); if (!reduced) { load(1); setInterval(() => { if (document.hidden) return; const nx = (cur + 1) % els.length; load(nx).then(() => { els[cur].classList.remove('on'); void els[nx].offsetWidth; els[nx].classList.add('on'); cur = nx; load((nx + 1) % els.length); }); }, 7000); } });
+    window.FH_SCENE = { show(k) { els.forEach(e => e.classList.remove('on')); return load(k).then(() => { els[k].classList.add('on'); cur = k; }); } };
   }
 })();
