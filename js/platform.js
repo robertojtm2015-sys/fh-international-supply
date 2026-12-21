@@ -32,7 +32,7 @@
   };
 
   const CATS = [
-    ['sell', ['ai', 'sup', 'accept', 'landed', 'book', 'chat']],
+    ['sell', ['sup', 'accept', 'landed', 'book', 'chat']],
     ['tend', ['globe', 'prop', 'reqs', 'cal']],
     ['qual', ['mtr', 'dbook']],
     ['comp', ['sanc']],
@@ -78,7 +78,7 @@
         value: 'Goods value (USD)', inco: 'Incoterm', mode: 'Mode', sea: 'Sea freight', air: 'Air freight', kg: 'Gross weight (kg)', m3: 'Volume (m³)', rate: 'Freight rate', rateSea: 'USD per m³ or ton', rateAir: 'USD per chargeable kg', ins: 'Insurance (%)', duty: 'Import duty (%)', tax: 'Import VAT / taxes (%)', dest: 'Destination charges (USD)',
         res: 'Estimated landed cost', lines: ['Goods', 'Freight', 'Insurance', 'Import duty', 'Taxes', 'Destination charges'], paidFH: 'In FH\'s price', paidBuyer: 'Paid by the buyer', note: 'Estimate for planning. Freight rates are samples until FH sets its own; check duty and tax rates with your customs broker.', unit: 'Chargeable' },
       book: { h: 'Talk to sales when it suits you', p: 'Buyers pick a free time from FH\'s calendar. The meeting lands in both calendars with a reminder, with no emails back and forth.', btn: 'Book a call' },
-      chat: { h: 'An assistant that knows FH', p: 'The website assistant uses AI to answer technical questions in any language, helps complete specifications and hands the request to sales with a reference number.',
+      chat: { h: 'An assistant that knows FH', p: 'The website assistant uses AI to answer technical questions in any language, and hands the request to sales exactly as the buyer wrote it, with a reference number.',
         conv: [['u', 'Do you supply API 6D ball valves with fire-safe certification?'], ['b', 'Yes, FH sources API 6D ball valves from qualified manufacturers. Send size, pressure class, end connection, material and quantity, and we\'ll quote price, lead time and documents.']], btn: 'Open the assistant' },
       globe: { h: 'New tenders every morning', p: 'Each day the system checks SAM.gov (US Government), TED (European Union) and World Bank projects for FH\'s product codes and keywords, and sends the new ones to sales.',
         rows: [['SAM.gov', 'Supply of gate and ball valves for a fuel terminal', 'USA', '15 days'], ['TED (EU)', 'Centrifugal pumps and spare parts for a water utility', 'Europe', '30 days'], ['World Bank', 'Supply and installation of diesel generator sets', 'Africa', '45 days'], ['TED (EU)', 'Seamless steel pipe and fittings', 'Europe', '21 days']],
@@ -153,7 +153,7 @@
       value: 'Valor de la mercancía (USD)', inco: 'Incoterm', mode: 'Transporte', sea: 'Marítimo', air: 'Aéreo', kg: 'Peso bruto (kg)', m3: 'Volumen (m³)', rate: 'Tarifa de flete', rateSea: 'USD por m³ o tonelada', rateAir: 'USD por kg facturable', ins: 'Seguro (%)', duty: 'Arancel de importación (%)', tax: 'IVA / impuestos de importación (%)', dest: 'Gastos en destino (USD)',
       res: 'Costo estimado puesto en destino', lines: ['Mercancía', 'Flete', 'Seguro', 'Arancel', 'Impuestos', 'Gastos en destino'], paidFH: 'En el precio de FH', paidBuyer: 'Lo paga el comprador', note: 'Estimación para planificar. Las tarifas de flete son de muestra hasta que FH ponga las suyas; confirme aranceles e impuestos con su agente de aduanas.', unit: 'Facturable' },
     book: { h: 'Hable con ventas cuando le convenga', p: 'El comprador elige una hora libre del calendario de FH. La reunión queda en ambos calendarios con recordatorio, sin correos de ida y vuelta.', btn: 'Agendar llamada' },
-    chat: { h: 'Un asistente que conoce a FH', p: 'El asistente de la web usa IA para responder preguntas técnicas en cualquier idioma, ayuda a completar especificaciones y pasa la solicitud a ventas con número de referencia.',
+    chat: { h: 'Un asistente que conoce a FH', p: 'El asistente de la web usa IA para responder preguntas técnicas en cualquier idioma, y pasa la solicitud a ventas tal como la escribió el comprador, con número de referencia.',
       conv: [['u', '¿Suministran válvulas de bola API 6D con certificación fire-safe?'], ['b', 'Sí, FH consigue válvulas de bola API 6D de fabricantes calificados. Envíe medida, clase de presión, conexión, material y cantidad, y le cotizamos precio, plazo y documentos.']], btn: 'Abrir el asistente' },
     globe: { h: 'Licitaciones nuevas cada mañana', p: 'Cada día el sistema revisa SAM.gov (gobierno de EE. UU.), TED (Unión Europea) y los proyectos del Banco Mundial con los códigos y palabras clave de FH, y manda las nuevas a ventas.',
       rows: [['SAM.gov', 'Suministro de válvulas de compuerta y bola para terminal de combustible', 'EE. UU.', '15 días'], ['TED (UE)', 'Bombas centrífugas y repuestos para empresa de agua', 'Europa', '30 días'], ['Banco Mundial', 'Suministro e instalación de grupos electrógenos diésel', 'África', '45 días'], ['TED (UE)', 'Tubería de acero sin costura y accesorios', 'Europa', '21 días']],
@@ -191,7 +191,7 @@
   };
   window.FH_PLAT_T = Object.assign(window.FH_PLAT_T || {}, BASE);
 
-  let curCat = 0, cur = 'ai';
+  let curCat = 0, cur = 'sup';
   const T = () => { const t = window.FH_PLAT_T[lang()]; return t; };
 
   const CIMG = { sell: 'photo-1737874132953-b39a4812875d', tend: 'photo-1571524522669-99d0c9e7264d', qual: 'photo-1744302570296-d4bcb55b7002', comp: 'photo-1670121180530-cfcba4438038', mgmt: 'photo-1652145595413-0a79398e5888' };
