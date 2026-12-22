@@ -71,6 +71,7 @@ td.num{text-align:right}
 .sign .full{grid-column:1/-1}.sig{font-family:"Brush Script MT","Segoe Script",cursive;font-size:22px}
 .chk{display:flex;gap:10px;align-items:flex-start}.chk input{width:18px;height:18px;margin-top:3px;flex:none;accent-color:var(--navy)}.chk label{font-weight:400;margin:0}
 .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:24px}
+@media (min-width:1200px){.kpis{grid-template-columns:repeat(7,1fr)}}
 .kpi{background:#fff;border:1px solid var(--line);border-radius:16px;padding:16px;animation:in .5s var(--ease) both;animation-delay:calc(var(--k)*60ms)}
 .kpi small{display:block;font-size:13px;color:var(--ink2)}.kpi b{display:block;font-size:26px;font-weight:600;letter-spacing:-.02em;margin-top:4px;font-variant-numeric:tabular-nums}
 .kpi.warn b{color:#A3261C}

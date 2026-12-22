@@ -30,7 +30,7 @@
     const box = scene.getBoundingClientRect();
     const dpr = Math.min(2, window.devicePixelRatio || 1);
     // margen para el zoom (hasta 1,14×) y para que la portada termine de acomodarse: la foto nunca se estira
-    const bw = Math.max(box.width, innerWidth), bh = Math.max(box.height, innerWidth < 1200 ? innerHeight : innerHeight * .9);
+    const bw = Math.max(box.width, innerWidth), bh = Math.max(box.height, innerWidth < 1024 ? innerHeight : innerHeight * .9);
     const W = Math.min(2600, Math.max(900, Math.ceil(bw * dpr * 1.2 / 50) * 50)), H = Math.min(2600, Math.max(700, Math.ceil(bh * dpr * 1.2 / 50) * 50));
     const src = (p, w, h, q) => 'https://images.unsplash.com/' + p[0] + '?auto=format&fit=crop&crop=focalpoint&fp-x=' + p[1] + '&fp-y=' + p[2] + '&w=' + w + '&h=' + h + '&q=' + q;
     const els = PH.map(p => { const im = document.createElement('img'); im.className = 'ph'; im.alt = ''; im.decoding = 'async'; im.style.transformOrigin = (p[1] * 100) + '% ' + (p[2] * 100) + '%'; scene.appendChild(im); return im; });

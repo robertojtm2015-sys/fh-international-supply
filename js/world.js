@@ -5,10 +5,10 @@ const LAND=[[-123.8,74.0],[-121.6,74.0],[-119.4,74.0],[-117.2,74.0],[-95.2,74.0]
 const HOU={lon:-95.37,lat:29.76};
 const FIELDS=[[-102.1,31.9],[-103.4,48.2],[-113.5,56.7],[-92.6,18.4],[-64.5,8.6],[-73.6,7.2],[-38.5,-12.5],[-2.1,57.5],[6.1,31.7],[20.5,28.8],[6.3,5.2],[13.6,-8.2],[49.3,25.4],[47.4,30.6],[53.3,46.2],[73,61.2],[101.4,1.2],[118.5,-22.5]].map((f,i)=>({lon:f[0],lat:f[1],ph:i*1.37}));
 const CITIES=[['Rotterdam',4.48,51.92],['Dubai',55.27,25.2],['Singapore',103.82,1.35],['Rio de Janeiro',-43.2,-22.9],['Lagos',3.38,6.52],['Tokyo',139.69,35.69],['Perth',115.86,-31.95],['Aberdeen',-2.1,57.15],['Luanda',13.23,-8.84],['Calgary',-114.07,51.05],['Mumbai',72.88,19.08],['Bogotá',-74.07,4.71],['Doha',51.53,25.29],['Busan',129.08,35.18],['Stavanger',5.73,58.97],['Mexico City',-99.13,19.43]].map(c=>({n:c[0],lon:c[1],lat:c[2]}));
-const S={dot:'rgba(31,78,121,.22)',home:'#0B1D33',trail:[31,78,121,.85],head:'#0B1D33',ring:'rgba(43,108,176,.5)',label:'rgba(11,29,51,.55)',lw:2};
+const S={dot:'rgba(31,78,121,.32)',home:'#0B1D33',trail:[31,78,121,.85],head:'#0B1D33',ring:'rgba(43,108,176,.5)',label:'rgba(11,29,51,.55)',lw:2};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const ctx=cv.getContext('2d');let W=0,H=0,dpr=1,base=null,flights=[],next=0,visible=true,raf=0;
-function area(){const mob=W<1200;if(mob){return {x:-W*0.02,y:2,w:W*1.04,h:W*1.04/2.75};}return {x:W*0.5,y:H*0.1,w:W*0.56,h:H*0.8};}
+const ctx=cv.getContext('2d');const col=document.querySelector('.hero .wrap>div');let W=0,H=0,dpr=1,base=null,flights=[],next=0,visible=true,raf=0;
+function area(){const mob=innerWidth<1024;if(mob){return {x:-W*0.02,y:2,w:W*1.04,h:W*1.04/2.75};}const x=(col?col.getBoundingClientRect().right:W*.5)+28;return {x,y:H*0.08,w:W-x-28,h:H*0.8};}
 function proj(lon,lat){const x0=-170,x1=190,y0=75,y1=-56,a=area();const s=Math.min(a.w/(x1-x0),a.h/(y0-y1));const ox=a.x+(a.w-(x1-x0)*s)/2,oy=a.y+(a.h-(y0-y1)*s)/2;return [ox+(lon-x0)*s,oy+(y0-lat)*s,s];}
 function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
  base=document.createElement('canvas');base.width=W*dpr;base.height=H*dpr;const b=base.getContext('2d');b.setTransform(dpr,0,0,dpr,0,0);const r=Math.max(.9,proj(0,0)[2]*0.7);b.fillStyle=S.dot;
