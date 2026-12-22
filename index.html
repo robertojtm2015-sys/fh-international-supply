@@ -655,7 +655,9 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
   .hero .wrap{grid-template-columns:minmax(0,clamp(390px,46%,680px));min-height:min(calc(100vh - 118px),860px);padding-top:clamp(20px,4vh,72px);padding-bottom:clamp(24px,5vh,88px)}
   .hero h1{font-size:clamp(38px,min(4.7vw,8.6vh),84px);line-height:1.05}
   .hero .lead{max-width:none;margin-top:clamp(14px,2.4vh,24px);font-size:clamp(16.5px,1.35vw,20px);line-height:1.55}
-  .hero .mq{max-width:none}
+  /* cinta de países de borde a borde de la ventana: los nombres ya no se cortan a media portada */
+  .hero .mq{max-width:none;width:100vw;margin-left:calc(-28px - max(0px,(100vw - clamp(1200px,76vw,1560px))/2));margin-bottom:clamp(8px,1.6vh,18px);-webkit-mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent);mask-image:linear-gradient(90deg,transparent,#000 2%,#000 98%,transparent)}
+  .hero .mq li{font-size:14.5px}
   .quick{max-width:none;margin-top:clamp(18px,3.2vh,34px)}
   .quick input{text-overflow:ellipsis}
   .trust{margin-top:clamp(14px,2.2vh,22px)}
