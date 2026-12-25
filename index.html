@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="no-js">
+<html data-cab="1" lang="en" class="no-js">
 <head>
 <meta charset="utf-8">
 <script>document.documentElement.className="js"</script>
@@ -693,11 +693,114 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
   .pi p,.sv p,.ft p,.ind p,.step p,.why p{font-size:16px}
 }
 </style>
+<style id="mejoras">
+/* rubros: mosaico de fotos grandes */
+.inds{grid-template-columns:repeat(6,1fr);gap:16px}
+.ind{grid-column:span 2;overflow:hidden;isolation:isolate;border-radius:20px;min-height:290px;padding:24px 24px 30px;display:flex;flex-direction:column;justify-content:flex-end;background:var(--navy);box-shadow:0 18px 40px -28px rgba(11,29,51,.6)}
+.ind:nth-child(-n+2){grid-column:span 3;min-height:400px}
+.ind:before{top:auto;left:24px;right:24px;bottom:16px;z-index:2;background:var(--sky)}
+.ind:after{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,51,0) 30%,rgba(11,29,51,.62) 62%,rgba(11,29,51,.92))}
+.ind>*:not(.cbg){position:relative;z-index:2}
+.ind h3{color:#fff;font-size:21px}.ind p{color:rgba(255,255,255,.9)}
+.ind:nth-child(-n+2) h3{font-size:27px;letter-spacing:-.02em}.ind:nth-child(-n+2) p{font-size:16.5px;max-width:44ch}
+.ind:hover .cbg{transform:scale(1.06)}
+/* misión sobre foto */
+.mission{position:relative;overflow:hidden;isolation:isolate;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.mission:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(11,29,51,.12),rgba(11,29,51,.66) 48%,rgba(11,29,51,.94))}
+.mission>*:not(.cbg){position:relative;z-index:2}.mission small{color:#fff}.mission p{font-size:20px}
+@media (min-width:840px){
+  h2{letter-spacing:-.03em}
+  /* la foto de portada se ve más nítida del lado del mapa; el texto conserva su fondo claro */
+  .hero .wash{background:linear-gradient(90deg,rgba(255,255,255,.95),rgba(255,255,255,.88) 42%,rgba(255,255,255,.6) 62%,rgba(255,255,255,.46))}
+}
+@media (max-width:839px){
+  .sh{gap:14px;margin-bottom:30px}
+  .inds{grid-template-columns:1fr 1fr;gap:12px}
+  .ind{grid-column:auto;min-height:250px;padding:16px 16px 26px}.ind:before{left:16px;right:16px;bottom:13px}
+  .ind:nth-child(-n+2){grid-column:1/-1;min-height:270px;padding:22px 20px 30px}
+  .ind h3{font-size:17px}.ind p{font-size:14px;line-height:1.45}.ind:nth-child(-n+2) h3{font-size:23px}.ind:nth-child(-n+2) p{font-size:15.5px}
+  .ind:nth-child(n+3):after{background:linear-gradient(180deg,rgba(11,29,51,.04),rgba(11,29,51,.68) 34%,rgba(11,29,51,.94) 74%)}
+  /* el chat queda como botón redondo y ya no tapa «Cotizar» ni los textos */
+  .fab{width:56px;height:56px;padding:0;justify-content:center;gap:0}
+  .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .fab i{position:absolute;top:13px;right:13px}
+}
+@media (max-width:640px){
+  .plist{grid-template-columns:1fr 1fr;gap:12px}
+  .pi{min-height:264px;padding:16px 14px 20px;border-radius:18px}.pi .ic{top:14px;left:14px}
+  .pi:before{background:linear-gradient(180deg,rgba(11,29,51,.05),rgba(11,29,51,.64) 36%,rgba(11,29,51,.95) 76%)}
+  .pi h3{font-size:16.5px;line-height:1.2}.pi p{font-size:14px;line-height:1.42}
+  .roles li{font-size:13.5px;padding:6px 11px}.roles ul{gap:7px}
+}
+@media (prefers-reduced-motion:reduce){.ind:hover .cbg{transform:none}}
+</style>
+<style id="cabecera">
+.util,.cli,.mq-l{display:none}
+@media (min-width:840px){
+  .hero .mq{-webkit-mask-image:none;mask-image:none;display:flex;align-items:center;gap:20px;overflow:visible}
+  .mq-l{display:block;flex:none;font-size:14px;font-weight:600;color:var(--navy);padding-right:20px;border-right:1px solid #CBD7E3;line-height:1.3}
+  .mq-v{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent);mask-image:linear-gradient(90deg,transparent,#000 56px,#000 calc(100% - 56px),transparent)}
+}
+@media (min-width:1100px){
+  /* menú: cuatro enlaces centrados; lo de los clientes, aparte */
+  nav.main{margin:0 auto;gap:clamp(4px,1vw,20px)}
+  nav.main a{font-size:16px;padding:9px 12px}nav.main a:after{left:12px;right:12px}
+  nav.main a[href="#track"],nav.main a.nav-portal{display:none}
+  .hd{height:84px;gap:16px}
+  .lang-t{border-color:transparent;font-weight:600;font-size:15px}.lang-t:hover{background:var(--ice)}
+}
+/* opción 1: una sola línea y la cinta al pie de la portada */
+@media (min-width:840px){
+  html[data-cab="1"] .hero .wrap>div{display:flex;flex-direction:column;align-self:stretch;justify-content:center}
+  html[data-cab="1"] .hero .wrap{padding-bottom:24px;padding-top:20px}
+  html[data-cab="1"] .hero h1{margin-top:auto}
+  html[data-cab="1"] .hero .trust{margin-bottom:auto}
+  html[data-cab="1"] .hero .mq{order:9;margin:clamp(18px,3vh,34px) 0 0;padding:9px 20px;background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px -32px rgba(11,29,51,.5)}
+}
+@media (min-width:1100px){
+  html[data-cab="1"] .cli{display:block;position:relative}
+  .cli-t{display:flex;align-items:center;gap:3px;height:42px;padding:0 10px;border-radius:10px;font-size:15px;font-weight:600;color:var(--navy)}.cli-t:hover{background:var(--ice)}
+  .cli-t svg{width:15px;height:15px;stroke:currentColor;stroke-width:2.2;fill:none;transition:transform .3s}
+  .cli-t[aria-expanded=true] svg{transform:rotate(180deg)}
+  .cli-m{position:absolute;right:0;top:52px;width:320px;padding:8px;background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 26px 50px -24px rgba(11,29,51,.45);display:none}
+  .cli.open .cli-m{display:block}
+  .cli-m a{display:flex;gap:12px;align-items:center;padding:12px;border-radius:10px;text-decoration:none;color:var(--navy)}.cli-m a:hover{background:var(--ice)}
+  .cli-m svg{flex:none;width:22px;height:22px;stroke:var(--blue);stroke-width:1.7;fill:none}
+  .cli-m b{display:block;font-size:15px;font-weight:600}.cli-m small{display:block;font-size:13px;line-height:1.35;color:var(--ink3)}
+}
+/* el chat no tapa la cinta cuando queda al pie de la pantalla */
+@media (min-width:840px) and (max-width:1279px){html[data-cab="1"] .fab{bottom:92px}}
+@media (min-width:1280px) and (max-width:1699px){
+  html[data-cab="1"] .fab{width:56px;height:56px;padding:0;justify-content:center;gap:0;right:18px}
+  html[data-cab="1"] .fab span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  html[data-cab="1"] .fab i{position:absolute;top:13px;right:13px}
+}
+@media (min-width:1100px){.hero .trust{flex-wrap:nowrap;width:max-content;gap:20px}.hero .trust>span{white-space:nowrap}}
+/* opción 2: línea fina con contacto y clientes; la cinta es la base del menú */
+@media (min-width:840px){
+  html[data-cab="2"] .hero .wrap{padding-top:0;align-items:start}
+  html[data-cab="2"] .hero:before{content:"";position:absolute;left:0;right:0;top:0;height:50px;background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);z-index:1}
+  html[data-cab="2"] .hero .wrap{position:relative;z-index:2}
+  html[data-cab="2"] .hero .mq{height:50px;margin-bottom:clamp(24px,6.5vh,84px)}
+}
+@media (min-width:1100px){
+  html[data-cab="2"] .util{display:block;background:var(--navy);color:#fff}
+  .util .wrap{display:flex;justify-content:space-between;align-items:center;height:40px}
+  .util .wrap>span{display:flex;gap:26px}
+  .util a{display:inline-flex;align-items:center;gap:7px;color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:8px 0}.util a:hover{text-decoration:underline;text-underline-offset:4px}
+  .util svg{width:17px;height:17px;stroke:var(--sky);stroke-width:1.8;fill:none}
+}
+</style>
 </head>
 <body>
 <div class="prog" id="prog" aria-hidden="true"></div>
 <a class="skip" href="#main" data-i="skip">Skip to content</a>
 <aside class="draft" aria-label="Draft notice"><b data-i="draftB">Draft for review.</b> <span data-i="draftT">Contact details and registration codes are pending; order and quote data are demos.</span></aside>
+
+<div class="util"><div class="wrap">
+  <span><a href="tel:+19016501441">+1 (901) 650-1441</a><a href="mailto:info@fhintersupply.com">info@fhintersupply.com</a></span>
+  <span><a href="#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span data-i="nT">Track order</span></a><a href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span data-i="nPo">Client portal</span></a></span>
+</div></div>
 
 <header id="hdr">
   <div class="wrap hd">
@@ -712,6 +815,8 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
       <a href="portal.html" class="nav-portal" style="--i:5"><i class="ni" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><span class="nt"><b data-i="nPo">Client portal</b><small data-i="ndPo">Your quotes, orders and documents</small></span></a>
       <div class="nav-cta"><a class="btn p" href="#rfq" data-i="cta">Request a quote</a><button type="button" class="btn o" data-book data-i="bkB">Book a call with sales</button></div>
     </nav>
+    <div class="cli" id="cli"><button type="button" class="cli-t" aria-expanded="false" aria-controls="cli-m"><span data-i="nCl">Clients</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+      <div class="cli-m" id="cli-m"><a href="#track"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h11v9H3z"/><path d="M14 10h4l3 3v3h-7"/><circle cx="7" cy="18" r="2"/><circle cx="17" cy="18" r="2"/></svg><span><b data-i="nT">Track order</b><small data-i="ndT">Status and documents with your reference</small></span></a><a href="portal.html"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span><b data-i="nPo">Client portal</b><small data-i="ndPo">Your quotes, orders and documents</small></span></a></div></div>
     <button type="button" class="lang-t" aria-expanded="false" aria-controls="langs" data-al="langL" aria-label="Language"><span id="langCur"><span class="lf">English</span><span class="lc">en</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
     <div class="lang" id="langs" role="group" aria-label="Language / Idioma"><span class="lh" aria-hidden="true">Language · Idioma</span><button type="button" data-lang="en" aria-pressed="true" lang="en">EN<span class="ln">English</span></button><button type="button" data-lang="es" aria-pressed="false" lang="es">ES<span class="ln">Español</span></button><button type="button" data-lang="pt" aria-pressed="false" lang="pt">PT<span class="ln">Português</span></button><button type="button" data-lang="fr" aria-pressed="false" lang="fr">FR<span class="ln">Français</span></button></div>
     <a class="btn p hcta" href="#rfq"><span class="cl" data-i="cta">Request a quote</span><span class="cs" data-i="ctaS">Quote</span></a>
@@ -724,7 +829,7 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
   <div class="bg" aria-hidden="true"></div><div class="scene" id="scene" aria-hidden="true"></div><div class="wash" aria-hidden="true"></div><canvas id="worldfx" aria-hidden="true"></canvas>
   <div class="wrap">
     <div>
-      <div class="mq a" id="mq" style="--d:0s" role="group" data-al="mqL" aria-label="Oil and gas producing countries"><div class="mq-t"></div></div>
+      <div class="mq a" id="mq" style="--d:0s" role="group" data-al="mqL" aria-label="Oil and gas producing countries"><span class="mq-l" data-i="mqL">Oil and gas producing countries</span><div class="mq-v"><div class="mq-t"></div></div></div>
       <h1 id="h1" data-ih="h1">Equipment, logistics and specialists, <em>right on time.</em></h1>
       <p class="lead a" style="--d:.55s" data-i="lead">Valves, pipe, fittings, spares and safety equipment for operators and contractors. Send an RFQ online, upload your material list and follow every order to delivery, with the documents attached.</p>
       <form class="quick a" style="--d:.7s" id="quick" role="search" aria-label="Quick quote" data-al="quickL">
@@ -819,7 +924,7 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
       <p class="eyebrow" data-i="wE">Why FH</p>
       <h2 data-i="wT">A supplier procurement teams can trust</h2>
       <div class="why" id="why"></div>
-      <blockquote class="mission"><small data-i="mT">Mission</small><p data-i="mV"></p></blockquote>
+      <blockquote class="mission"><img class="cbg" src="https://images.unsplash.com/photo-1494412574643-ff11b0a5c1c3?auto=format&amp;fit=crop&amp;w=1400&amp;h=900&amp;q=70" alt="" loading="lazy" decoding="async"><small data-i="mT">Mission</small><p data-i="mV"></p></blockquote>
     </div>
     <div class="glance rv">
       <h3 style="font-size:20px" data-i="cT">Company at a glance</h3>
@@ -900,7 +1005,7 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
 </div>
 
 <script src="js/config.js?v=1"></script>
-<script src="js/i18n.js?v=9"></script>
+<script src="js/i18n.js?v=10"></script>
 <script src="js/world.js?v=8" defer></script>
 <script src="js/hero.js?v=12" defer></script>
 <script src="js/book.js?v=2" defer></script>
@@ -909,7 +1014,7 @@ header .logo{position:relative;display:inline-flex}header .logo::after{content:"
 /* Motor de automatización: pegue aquí la URL de la aplicación web de Apps Script. Vacío = modo demo. */
 const FH_API=window.FH_API||'';
 const T={
-en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Registration codes and certifications are pending; order and quote data are demos.',nP:'Products',nS:'Services',nD:'Platform',nPo:'Client portal',bkB:'Book a call with sales',plE:'The FH platform',plT:'Technology that saves buyers days',plS:'18 tools in five areas, working behind every request. Try each one below with sample data.',aiB:'Read my list with AI',aiW:'Reading your list…',aiOk:n=>`AI found ${n} line items. They are now in the items box; check them before sending.`,aiQ:'Missing details to confirm:',aiDemo:'AI reading works on the live site with PDF, photo, Excel or CSV. See the demo in “The FH platform” above.',aiErr:'We could not read this file automatically. Send it anyway and our team will process it.',trLink:'Track with the carrier',trCar:'Carrier status',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',menuL:'Menu',menuT:'What we offer',ndP:'Valves, pipe, equipment and spares',ndS:'Procurement, logistics and quality control',ndD:'Online quotes, AI and tracking tools',ndT:'Status and documents with your reference',ndC:'Who we are and our credentials',ndPo:'Your quotes, orders and documents',ctaS:'Quote',langL:'Language',
+en:{skip:'Skip to content',draftB:'Draft for review.',draftT:'Registration codes and certifications are pending; order and quote data are demos.',nCl:'Clients',nP:'Products',nS:'Services',nD:'Platform',nPo:'Client portal',bkB:'Book a call with sales',plE:'The FH platform',plT:'Technology that saves buyers days',plS:'18 tools in five areas, working behind every request. Try each one below with sample data.',aiB:'Read my list with AI',aiW:'Reading your list…',aiOk:n=>`AI found ${n} line items. They are now in the items box; check them before sending.`,aiQ:'Missing details to confirm:',aiDemo:'AI reading works on the live site with PDF, photo, Excel or CSV. See the demo in “The FH platform” above.',aiErr:'We could not read this file automatically. Send it anyway and our team will process it.',trLink:'Track with the carrier',trCar:'Carrier status',nT:'Track order',nC:'Company',nR:'Contact',cta:'Request a quote',menuL:'Menu',menuT:'What we offer',ndP:'Valves, pipe, equipment and spares',ndS:'Procurement, logistics and quality control',ndD:'Online quotes, AI and tracking tools',ndT:'Status and documents with your reference',ndC:'Who we are and our credentials',ndPo:'Your quotes, orders and documents',ctaS:'Quote',langL:'Language',
 pill:'Since 2012 · Houston, Texas',mqL:'Oil and gas producing countries',h1:'Equipment, logistics and specialists, <em>right on time.</em>',lead:'International procurement, logistics and technical services for oil and gas, chemical and petrochemical, power and marine projects. Send an RFQ online and follow every order to delivery.',
 quickL:'Quick quote',qL:'Part number or description',qPh:'Part number or description, e.g. ball valve 4" ASME 600',qB:'Get a quote',t1:'Since 2012',t2:'24/7 assistant, EN · ES · PT · FR',t3:'Clients worldwide',
 panelL:'Sample order status',pnT:'RFQ-2026-0148',pnS:'Sample order',s1:'RFQ received',s1s:'12 line items from BOM upload',s2:'Quote sent',s2s:'Price, lead time and documents list',s3:'PO confirmed',s3s:'Sourcing from qualified mills',s3t:'Day 2',s4:'QA and documents',s4s:'MTRs checked against heat numbers',s4t:'Now',s5:'Shipped',s5s:'Tracking link sent automatically',chip3:'Packing list',chip4:'Commercial invoice',
@@ -936,37 +1041,38 @@ Y:[['Since 2012','Serving clients around the world.'],['25+ years of experience'
 chHi:'Hi! I’m the FH assistant. I can help with products, quotes, documents and order status. What do you need?',
 QR:['How do I get a quote?','What do you supply?','Technical staff?','Logistics and export?','Track my order','Talk to a person'],
 A:{quote:'Use the “Request a quote” form: type the items or upload your material list (Excel or CSV). You get a reference number at once and the quote by email.',prod:'Rotating equipment, piping, valves and fittings, power and electrical, boilers and heat exchangers, drilling equipment, package units, marine and aviation services, and safety and industrial supply. We also supply machinery and equipment for agriculture, livestock, construction, pharmaceutical and medical projects, new, used or refurbished.',docs:'Yes. FH provides professional and technical staff: MWD, directional drillers, company man, tool pushers, petroleum, mechanical, electrical and project engineers, planners, expeditors and more.',exp:'Yes. The logistics team handles freight rates, shipping documentation, letters of credit and payments, and tracking, to any destination.',track:'Go to “Track order” and enter your RFQ or PO number. In this demo, try FH-DEMO-001.',human:'A sales rep will reply by email or WhatsApp. You can also call +1 (901) 650-1441 or write to info@fhintersupply.com.',lead:'Lead time depends on the item and the manufacturer. Each quote states it clearly.',price:'Prices depend on specification and quantity. Send an RFQ and you get a firm quote.',hi:'Hello! How can I help: equipment, services, quotes or order status?',dunno:'I can help with equipment, technical staff, logistics, quotes and order tracking. For anything else, a sales rep will reply.'}},
-es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Códigos de registro y certificaciones por confirmar; los pedidos y cotizaciones son de demostración.',nP:'Productos',nS:'Servicios',nD:'Plataforma',nPo:'Portal del cliente',bkB:'Agendar llamada con ventas',plE:'La plataforma FH',plT:'Tecnología que le ahorra días al comprador',plS:'18 herramientas en cinco áreas, trabajando detrás de cada solicitud. Pruebe cada una abajo con datos de muestra.',aiB:'Leer mi lista con IA',aiW:'Leyendo su lista…',aiOk:n=>`La IA encontró ${n} líneas. Ya están en el cuadro de artículos; revíselas antes de enviar.`,aiQ:'Detalles por confirmar:',aiDemo:'La lectura con IA funciona en la web real con PDF, foto, Excel o CSV. Vea la demo en «La plataforma FH» arriba.',aiErr:'No pudimos leer este archivo automáticamente. Envíelo igual y nuestro equipo lo procesará.',trLink:'Rastrear con el transportista',trCar:'Estado del transportista',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',menuL:'Menú',menuT:'Lo que ofrecemos',ndP:'Válvulas, tubería, equipos y repuestos',ndS:'Compras, logística y control de calidad',ndD:'Cotizaciones en línea, IA y seguimiento',ndT:'Estado y documentos con su referencia',ndC:'Quiénes somos y nuestras credenciales',ndPo:'Sus cotizaciones, pedidos y documentos',ctaS:'Cotizar',langL:'Idioma',
-pill:'Desde 2012 · Houston, Texas',mqL:'Países productores de petróleo y gas',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su RFQ en línea y siga cada pedido hasta la entrega.',
+es:{skip:'Ir al contenido',draftB:'Borrador para revisión.',draftT:'Códigos de registro y certificaciones por confirmar; los pedidos y cotizaciones son de demostración.',nCl:'Clientes',nP:'Productos',nS:'Servicios',nD:'Plataforma',nPo:'Portal del cliente',bkB:'Agendar llamada con ventas',plE:'La plataforma FH',plT:'Tecnología que le ahorra días al comprador',plS:'18 herramientas en cinco áreas, trabajando detrás de cada solicitud. Pruebe cada una abajo con datos de muestra.',aiB:'Leer mi lista con IA',aiW:'Leyendo su lista…',aiOk:n=>`La IA encontró ${n} líneas. Ya están en el cuadro de artículos; revíselas antes de enviar.`,aiQ:'Detalles por confirmar:',aiDemo:'La lectura con IA funciona en la web real con PDF, foto, Excel o CSV. Vea la demo en «La plataforma FH» arriba.',aiErr:'No pudimos leer este archivo automáticamente. Envíelo igual y nuestro equipo lo procesará.',trLink:'Rastrear con el transportista',trCar:'Estado del transportista',nT:'Seguir pedido',nC:'Empresa',nR:'Contacto',cta:'Solicitar cotización',menuL:'Menú',menuT:'Lo que ofrecemos',ndP:'Válvulas, tubería, equipos y repuestos',ndS:'Compras, logística y control de calidad',ndD:'Cotizaciones en línea, IA y seguimiento',ndT:'Estado y documentos con su referencia',ndC:'Quiénes somos y nuestras credenciales',ndPo:'Sus cotizaciones, pedidos y documentos',ctaS:'Cotizar',langL:'Idioma',
+pill:'Desde 2012 · Houston, Texas',mqL:'Países productores de petróleo y gas',h1:'Equipos, logística y especialistas, <em>justo a tiempo.</em>',lead:'Servicios internacionales de procura, logística y servicios técnicos para proyectos de petróleo y gas, química y petroquímica, energía y sector marino. Envíe su solicitud en línea y siga cada pedido hasta la entrega.',
 quickL:'Cotización rápida',qL:'Número de parte o descripción',qPh:'Número de parte o descripción, p. ej. válvula de bola 4" ASME 600',qB:'Cotizar',t1:'Desde 2012',t2:'Asistente 24/7, EN · ES · PT · FR',t3:'Clientes en todo el mundo',
-panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemplo',s1:'RFQ recibida',s1s:'12 líneas desde la lista de materiales',s2:'Cotización enviada',s2s:'Precio, plazo y lista de documentos',s3:'Orden de compra confirmada',s3s:'Compra con fabricantes calificados',s3t:'Día 2',s4:'Calidad y documentos',s4s:'MTR revisados contra número de colada',s4t:'Ahora',s5:'Despachado',s5s:'Enlace de seguimiento enviado automáticamente',chip3:'Lista de empaque',chip4:'Factura comercial',
+panelL:'Estado de un pedido de ejemplo',pnT:'RFQ-2026-0148',pnS:'Pedido de ejemplo',s1:'Solicitud recibida',s1s:'12 líneas desde la lista de materiales',s2:'Cotización enviada',s2s:'Precio, plazo y lista de documentos',s3:'Orden de compra confirmada',s3s:'Compra con fabricantes calificados',s3t:'Día 2',s4:'Calidad y documentos',s4s:'MTR revisados contra número de colada',s4t:'Ahora',s5:'Despachado',s5s:'Enlace de seguimiento enviado automáticamente',chip3:'Lista de empaque',chip4:'Factura comercial',
 pE:'Qué conseguimos',pT:'Materiales, equipos y paquetes',pS:'Una amplia red de fabricantes, distribuidores y empresas de ingeniería en todo el mundo, para conseguir cada requerimiento según especificación, al mejor precio del mercado y a tiempo.',
 svE:'Servicios',svT:'Procura, logística y servicios técnicos en un solo equipo',svS:'Un solo aliado desde la compra hasta la entrega, con los especialistas para ejecutar el proyecto.',svA:'Procura',svAt:'Compra según su especificación, negociación de costos y precios, control de proyecto y procura, e informes diarios de estado en el formato que necesite.',svB:'Logística',svBt:'Las mejores tarifas de flete, documentación de embarque completa, cartas de crédito y pagos, y seguimiento del envío hasta el sitio.',svC:'Aseguramiento de calidad',svCt:'Un equipo de calidad que revisa normas legales y evaluaciones técnicas antes del despacho, además de servicios de inspección.',svR:'Personal profesional y técnico',mT:'Misión',mV:'Brindar a nuestros clientes los mejores servicios de procura, logística y servicios técnicos, creando relaciones a largo plazo con excelencia y trabajo en equipo.',
 dE:'Compras digitales',dT:'Compras que se gestionan solas',dS:'Cada solicitud se registra, se responde y se sigue automáticamente, para que el comprador siempre sepa dónde está su pedido.',dNote:'Las automatizaciones se configuran con el correo, WhatsApp Business y la hoja de cálculo o CRM de FH.',
-trE:'Seguir pedido',trT:'¿Dónde está mi pedido?',trS:'Ingrese su número de RFQ u orden de compra para ver el estado y descargar los documentos.',trL:'Número de RFQ u orden de compra',trB:'Buscar',trHint:'Demo: pruebe FH-DEMO-001.',trEmpty:'Aquí aparecerá el estado de su pedido.',trNo:'No hay pedidos con ese número. En esta demo, pruebe FH-DEMO-001.',trNoLive:'No hay pedidos con ese número. Revise la referencia o contacte a ventas.',trDocs:'Documentos',trEta:'Entrega estimada',trEtaV:'Día 9 · patio en Houston',
+trE:'Seguir pedido',trT:'¿Dónde está mi pedido?',trS:'Ingrese su número de solicitud u orden de compra para ver el estado y descargar los documentos.',trL:'Número de solicitud u orden de compra',trB:'Buscar',trHint:'Demo: pruebe FH-DEMO-001.',trEmpty:'Aquí aparecerá el estado de su pedido.',trNo:'No hay pedidos con ese número. En esta demo, pruebe FH-DEMO-001.',trNoLive:'No hay pedidos con ese número. Revise la referencia o contacte a ventas.',trDocs:'Documentos',trEta:'Entrega estimada',trEtaV:'Día 9 · patio en Houston',
 iE:'Rubros',iT:'Maquinaria y equipos para cada rubro que atendemos',iS:'Nuevos, usados o reacondicionados, de fabricantes, distribuidores calificados y vendedores verificados.',
 prE:'Cómo funciona',prT:'Del requerimiento a la entrega, siempre informado',prS:'Un equipo proactivo le mantiene al día en cada etapa y previene problemas antes de que retrasen la entrega.',
 wE:'Por qué FH',wT:'Un proveedor en el que confían los equipos de compras',cT:'La empresa en breve',cA:'Sede',cB:'Fundación',cO:'Oficinas',cOv:'Corea del Sur',cI:'Industrias',cIv:'Petróleo y gas, petroquímica, agrícola, pecuario, construcción, farmacéutico, médico, energía, marino',cV:'Proveedor registrado',svU:'Equipos usados y reacondicionados',svUt:'Maquinaria usada y reacondicionada de vendedores verificados y subastas industriales en Estados Unidos, inspeccionada antes de comprarla y enviada con su documentación completa.',qG:'Cotizamos exactamente lo que usted solicita. Si algo no está claro, le preguntamos antes de cotizar. Nunca cambiamos su especificación.',cC:'Certificaciones',cD:'Idiomas',cDv:'Inglés, español',pend:'Por confirmar',capB:'Capability statement (PDF)',
-qE:'Solicitar cotización',qT:'Envíe su RFQ. Reciba precio, plazo y documentos.',qS:'Escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante.',addr:'2839 Chancery Summit Ct, Houston, TX 77047',phone:'+1 (901) 650-1441',mail:'info@fhintersupply.com',
-lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono / WhatsApp',lI:'Artículos, especificaciones y cantidades',phI:'p. ej. 10 × válvula de bola 4" ASME 600 RF, acero al carbono, con MTR',upB:'Subir lista de materiales (BOM)',upS:'Excel, CSV, PDF o foto · arrastre el archivo o búsquelo',lD:'Lugar de entrega',phD:'Ciudad, país',lW:'Fecha requerida',send:'Enviar RFQ',
-fnote:'Borrador: en la web final, la RFQ llega al correo de ventas y al CRM de FH.',sending:'Enviando su RFQ…',ferr:'No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.',trWait:'Buscando su pedido…',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
-okT:r=>`RFQ recibida · ${r}`,okL:['Le llega al instante un correo de confirmación con esta referencia.','El equipo de ventas recibe una alerta inmediata con sus artículos.','Recibe la cotización con precio, plazo y lista de documentos.','Puede seguir el pedido en cualquier momento con esta referencia.'],
+qE:'Solicitar cotización',qT:'Envíe su solicitud. Reciba precio, plazo y documentos.',qS:'Escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante.',addr:'2839 Chancery Summit Ct, Houston, TX 77047',phone:'+1 (901) 650-1441',mail:'info@fhintersupply.com',
+lN:'Nombre',lC:'Empresa',lE:'Correo',lP:'Teléfono / WhatsApp',lI:'Artículos, especificaciones y cantidades',phI:'p. ej. 10 × válvula de bola 4" ASME 600 RF, acero al carbono, con MTR',upB:'Subir lista de materiales',upS:'Excel, CSV, PDF o foto · arrastre el archivo o búsquelo',lD:'Lugar de entrega',phD:'Ciudad, país',lW:'Fecha requerida',send:'Enviar solicitud',
+fnote:'Borrador: en la web final, la solicitud llega al correo de ventas y al CRM de FH.',sending:'Enviando su solicitud…',ferr:'No se pudo enviar. Inténtelo de nuevo o escríbanos por correo.',trWait:'Buscando su pedido…',fmiss:'Complete nombre, empresa, correo y los artículos o una lista de materiales.',bomRows:n=>`${n} líneas leídas del archivo. Vista previa:`,bomX:f=>`${f} adjunto. El equipo de ventas lo revisará.`,
+okT:r=>`Solicitud recibida · ${r}`,okL:['Le llega al instante un correo de confirmación con esta referencia.','El equipo de ventas recibe una alerta inmediata con sus artículos.','Recibe la cotización con precio, plazo y lista de documentos.','Puede seguir el pedido en cualquier momento con esta referencia.'],
 fAbout:'Procura internacional, logística y servicios técnicos. Houston, Texas.',fNav:'Sitio',fCo:'Contacto',fDraft:'Web en borrador',fPol:'Políticas',fPh:'Fotos de muestra: Unsplash',
 fab:'Hablemos',chT:'Asistente de FH',chS:'Responde al instante · EN · ES · PT · FR',close:'Cerrar',chL:'Su pregunta',chPh:'Pregunte por productos, cotizaciones o pedidos',sendL:'Enviar',
 P:[['pump','Equipos rotativos','Compresores, bombas, turbinas y motores.'],['valve','Tubería, válvulas y conexiones','Tubería, tubos, conexiones y válvulas según especificación del proyecto.'],['power','Energía y electricidad','Plantas de energía, transformadores, controladores de velocidad y cables.'],['heat','Calderas e intercambio de calor','Calderas, intercambiadores de calor y unidades de refrigeración.'],['drill','Perforación','Taladros, bombas de lodo, MWD y perforación direccional.'],['pkg','Paquetes','Paquetes de calderas, compresión de gas, control de compresores, tratamiento de agua, filtración y generación de vapor.'],['ship','Marino, costa afuera y aviación','Barcos, barcazas y remolcadores, servicios costa afuera, helicópteros y aviación.'],['shield','Seguridad y suministros industriales','Equipos de seguridad, productos de limpieza, equipos médicos y vehículos livianos y pesados.']],
 R:['MWD','Perforadores direccionales','Company man','Tool pushers','Ambiente y permisos','Ingenieros químicos','Petrofísica','Ingenieros de petróleo','Gestión de datos','Geólogos','Ingenieros mecánicos','Ingenieros eléctricos','Ingenieros estructurales','Ingenieros de proyecto','Planificadores (Primavera)','Control de costos','Gerentes de proyecto','Expeditors','Estimadores','Especialistas en turbinas (Mark V, Mark VI)'],
 F:[['form','Portal de cotizaciones','Envíe solicitudes a cualquier hora y reciba un número de referencia al instante.'],['sheet','Carga de lista de materiales','Suba un Excel o CSV en vez de escribir cada línea.'],['chat','Asistente 24/7','Respuestas al instante en español, inglés, portugués y francés en la web y en WhatsApp.'],['track','Seguimiento de pedidos','El comprador consulta estado y plazo con su referencia.'],['bell','Avisos automáticos','Confirmaciones, recordatorios y avisos de despacho por correo o WhatsApp.'],['doc','Centro de documentos','MTR, certificados y facturas listos para descargar por pedido.']],
-W:[['Entra la RFQ','Web, correo o WhatsApp'],['Se registra','En el CRM con referencia'],['Alerta','Ventas recibe el aviso al instante'],['Cotización','Enviada y con seguimiento'],['Entrega','Estado y documentos en línea']],
+W:[['Entra la solicitud','Web, correo o WhatsApp'],['Se registra','En el CRM con referencia'],['Alerta','Ventas recibe el aviso al instante'],['Cotización','Enviada y con seguimiento'],['Entrega','Estado y documentos en línea']],
 I:[['PETRÓLEO Y GAS','Petróleo y gas','Perforación, producción, oleoductos y refinación: equipos, repuestos y paquetes.'],['PETROQUÍMICA','Química y petroquímica','Equipos de proceso, paquetes y suministro para plantas.'],['AGRÍCOLA','Agrícola','Tractores, implementos, riego y equipos de poscosecha.'],['PECUARIO','Pecuario','Equipos de alimentación, ordeño, enfriamiento y procesamiento para fincas y hatos.'],['CONSTRUCCIÓN','Construcción','Maquinaria pesada, generadores, compresores y equipos de obra.'],['FARMACÉUTICO','Farmacéutico','Equipos de proceso, envasado, tratamiento de agua y laboratorio.'],['MÉDICO','Médico','Imagenología (rayos X, tomografía, resonancia), respiratorio, quirúrgico y suministros hospitalarios.'],['ENERGÍA Y MARINO','Energía y marino','Turbinas, calderas, transformadores, embarcaciones y servicios costa afuera.']],
-S:[['Envíe su requerimiento','RFQ en línea con especificaciones, cantidades o lista de materiales.'],['Compra y negociación','El fabricante adecuado, costos eficientes y negociación de precios.'],['Control y calidad','Informes diarios de estado, producción y calidad en su formato.'],['Logística y entrega','Flete, documentación, cartas de crédito y pagos, y seguimiento hasta el sitio.']],
+S:[['Envíe su requerimiento','Solicitud en línea con especificaciones, cantidades o lista de materiales.'],['Compra y negociación','El fabricante adecuado, costos eficientes y negociación de precios.'],['Control y calidad','Informes diarios de estado, producción y calidad en su formato.'],['Logística y entrega','Flete, documentación, cartas de crédito y pagos, y seguimiento hasta el sitio.']],
 Y:[['Desde 2012','Atendiendo clientes en todo el mundo.'],['Más de 25 años de experiencia','Un equipo con décadas en gestión de proyectos, procura, logística y servicios técnicos.'],['Red global','Acuerdos con fabricantes, distribuidores y empresas de ingeniería; Houston y Corea del Sur.'],['Informes a su medida','Estado de producción, información de embarque e informes en el formato que pida.']],
 chHi:'¡Hola! Soy el asistente de FH. Puedo ayudarle con productos, cotizaciones, documentos y el estado de su pedido. ¿Qué necesita?',
 QR:['¿Cómo cotizo?','¿Qué suministran?','¿Personal técnico?','¿Logística y exportación?','Seguir mi pedido','Hablar con una persona'],
-A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante y la cotización por correo.',prod:'Equipos rotativos, tubería, válvulas y conexiones, energía y electricidad, calderas e intercambiadores, equipos de perforación, paquetes, servicios marinos y de aviación, y seguridad y suministros industriales. También suministramos maquinaria y equipos para los rubros agrícola, pecuario, construcción, farmacéutico y médico, nuevos, usados o reacondicionados.',docs:'Sí. FH ofrece personal profesional y técnico: MWD, perforadores direccionales, company man, tool pushers, ingenieros de petróleo, mecánicos, eléctricos y de proyecto, planificadores, expeditors y más.',exp:'Sí. El equipo de logística se encarga de tarifas de flete, documentación de embarque, cartas de crédito y pagos, y seguimiento, a cualquier destino.',track:'Vaya a «Seguir pedido» e ingrese su número de RFQ u orden de compra. En esta demo, pruebe FH-DEMO-001.',human:'Un asesor le responderá por correo o WhatsApp. También puede llamar al +1 (901) 650-1441 o escribir a info@fhintersupply.com.',lead:'El plazo depende del artículo y del fabricante. Cada cotización lo indica claramente.',price:'El precio depende de la especificación y la cantidad. Envíe una RFQ y recibe una cotización firme.',hi:'¡Hola! ¿En qué le ayudo: equipos, servicios, cotizaciones o estado del pedido?',dunno:'Puedo ayudarle con equipos, personal técnico, logística, cotizaciones y seguimiento de pedidos. Para otros temas, un asesor le responderá.'}}
+A:{quote:'Use el formulario «Solicitar cotización»: escriba los artículos o suba su lista de materiales (Excel o CSV). Recibe un número de referencia al instante y la cotización por correo.',prod:'Equipos rotativos, tubería, válvulas y conexiones, energía y electricidad, calderas e intercambiadores, equipos de perforación, paquetes, servicios marinos y de aviación, y seguridad y suministros industriales. También suministramos maquinaria y equipos para los rubros agrícola, pecuario, construcción, farmacéutico y médico, nuevos, usados o reacondicionados.',docs:'Sí. FH ofrece personal profesional y técnico: MWD, perforadores direccionales, company man, tool pushers, ingenieros de petróleo, mecánicos, eléctricos y de proyecto, planificadores, expeditors y más.',exp:'Sí. El equipo de logística se encarga de tarifas de flete, documentación de embarque, cartas de crédito y pagos, y seguimiento, a cualquier destino.',track:'Vaya a «Seguir pedido» e ingrese su número de solicitud u orden de compra. En esta demo, pruebe FH-DEMO-001.',human:'Un asesor le responderá por correo o WhatsApp. También puede llamar al +1 (901) 650-1441 o escribir a info@fhintersupply.com.',lead:'El plazo depende del artículo y del fabricante. Cada cotización lo indica claramente.',price:'El precio depende de la especificación y la cantidad. Envíe una solicitud y recibe una cotización firme.',hi:'¡Hola! ¿En qué le ayudo: equipos, servicios, cotizaciones o estado del pedido?',dunno:'Puedo ayudarle con equipos, personal técnico, logística, cotizaciones y seguimiento de pedidos. Para otros temas, un asesor le responderá.'}}
 };
 const UNS=(id,w,hh)=>`https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${hh}&q=66`;
 const PIMG=['photo-1698031610511-c7a35d121b17','photo-1620203853151-496c7228306c','photo-1509390144018-eeaf65052242','photo-1512584927346-c53de69dec17','photo-1562237553-36ad661d6f2c','photo-1611581372056-30cf28a7bd2e','photo-1512290472191-eb043dfa96e2','photo-1552879890-3a06dd3a06c2'];
 const FIMG=['photo-1589186161289-9eb8898086df','photo-1764835746713-34a671e73569','photo-1704130092069-30ae33e2def0','photo-1678182451047-196f22a4143e','photo-1656988826404-bbb5ccb779bc','photo-1786532852011-443cba5dc9fe'];
+const SIMG=['photo-1624771002998-4aadfd43e7c4','photo-1513828583688-c52646db42da','photo-1530267981375-f0de937f5f13','photo-1570042225831-d98fa7577f1e','photo-1541888946425-d81bb19240f5','photo-1576671081837-49000212a370','photo-1516549655169-df83a0774514','photo-1722183704200-e96339975ba4'];
 const cbg=(id,w,hh)=>`<img class="cbg" src="${UNS(id,w,hh)}" alt="" loading="lazy" decoding="async">`;
 const IC={valve:'<path d="M3 8v8M21 8v8M3 12h4M17 12h4M7 8l10 8M7 16l10-8M12 12V5M9 5h6"/>',pipe:'<path d="M3 9h10a4 4 0 014 4v8M3 15h8v6M7 9v6"/>',drill:'<path d="M12 2v6M9 8h6l-1 7h-4zM10 15l2 7 2-7"/>',gauge:'<circle cx="12" cy="13" r="8"/><path d="M12 13l4-3M8 17h8"/>',shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',bolt:'<path d="M8 3h8l-1 4H9zM10 7v14M14 7v14M8 11h8M8 15h8"/>',pump:'<circle cx="10" cy="13" r="6"/><path d="M16 13h5M10 7V3h6M10 13l3-3"/>',ship:'<path d="M3 17l2 4h14l2-4H3zM6 17V9h12v8M10 9V5h4v4"/>',power:'<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',heat:'<path d="M8 21c-2-2-2-5 0-7s2-5 0-7M13 21c-2-2-2-5 0-7s2-5 0-7M18 21c-2-2-2-5 0-7s2-5 0-7"/>',pkg:'<path d="M12 3l8 4v10l-8 4-8-4V7z"/><path d="M4 7l8 4 8-4M12 11v10"/>',
 form:'<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',sheet:'<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/>',chat:'<path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/>',track:'<circle cx="12" cy="10" r="3"/><path d="M12 21s-7-6.2-7-11a7 7 0 0114 0c0 4.8-7 11-7 11z"/>',bell:'<path d="M6 16V11a6 6 0 0112 0v5l2 2H4zM10 21h4"/>',doc:'<path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 13h6M9 17h6"/>'};
@@ -990,7 +1096,7 @@ function render(){const t=T[L];document.documentElement.lang=L;
  $('prods').innerHTML=t.P.map((p,n)=>`<a class="pi" href="products/${CATS[n]}.html" style="--n:${n}">${cbg(PIMG[n],720,820)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[p[0]]}</svg></div><div><h3>${p[1]}</h3><p>${p[2]}</p></div></a>`).join('');
  $('feats').innerHTML=t.F.map((f,n)=>`<div class="ft" style="--n:${n}">${cbg(FIMG[n],900,560)}<div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true">${IC[f[0]]}</svg></div><h3>${f[1]}</h3><p>${f[2]}</p></div>`).join('');
  $('flow').innerHTML=t.W.map((w,n)=>`<div class="fl" style="--n:${n}"><i aria-hidden="true">${n+1}</i><b>${w[0]}</b><span>${w[1]}</span></div>`).join('');
- $('inds').innerHTML=t.I.map((i,n)=>`<div class="ind" style="--n:${n}"><small>${i[0]}</small><h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
+ $('inds').innerHTML=t.I.map((i,n)=>`<div class="ind" style="--n:${n}">${cbg(SIMG[n],n<2?1100:760,n<2?700:620)}<h3>${i[1]}</h3><p>${i[2]}</p></div>`).join('');
  $('steps').innerHTML=t.S.map((s,n)=>`<div class="step" style="--n:${n}"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
  $('roles').innerHTML=t.R.map(r=>`<li>${r}</li>`).join('');
  $('why').innerHTML=t.Y.map(w=>`<div><h3>${w[0]}</h3><p>${w[1]}</p></div>`).join('');
@@ -1059,7 +1165,7 @@ const ORD={'FH-DEMO-001':{st:3,docs:['MTR','CoC','Packing list']}};
 function showTrack(n,o){const t=T[L];o=o||ORD[n];lastTrack=n;
  if(!o){$('tres').innerHTML=`<div class="empty">${esc(FH_API?t.trNoLive:t.trNo)}</div>`;return;}
  const steps=[[t.s1,t.s1s],[t.s2,t.s2s],[t.s3,t.s3s],[t.s4,t.s4s],[t.s5,t.s5s]];
- $('tres').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-weight:600">${esc(n)}</b><small style="color:var(--ink3);font-size:13px">${esc(t.trEta)}: ${esc(o.eta||t.trEtaV)}</small></div><ol class="tl">${steps.map((s,i)=>`<li class="${i<o.st?'done':i===o.st?'now':''}" style="--k:${i}"><span class="d">${i<o.st?CK:''}</span><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div><time></time></li>`).join('')}</ol><div class="docs"><span style="font-size:13px;color:var(--ink3);margin-right:4px">${esc(t.trDocs)}:</span>${o.docs.map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</div>${o.cs?`<p class="fnote" style="margin-top:12px">${esc(t.trCar)}: ${esc(o.cs)}</p>`:''}${o.link&&/^https:\/\//.test(o.link)?`<a class="btn o" style="margin-top:14px" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(t.trLink)}</a>`:''}`;}
+ $('tres').innerHTML=`<div style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px"><b style="font-weight:600">${esc(n)}${n==='FH-DEMO-001'?`<span class="pend" style="margin-left:10px">${esc(t.pnS)}</span>`:''}</b><small style="color:var(--ink3);font-size:13px">${esc(t.trEta)}: ${esc(o.eta||t.trEtaV)}</small></div><ol class="tl">${steps.map((s,i)=>`<li class="${i<o.st?'done':i===o.st?'now':''}" style="--k:${i}"><span class="d">${i<o.st?CK:''}</span><div><b>${esc(s[0])}</b><span>${esc(s[1])}</span></div><time></time></li>`).join('')}</ol><div class="docs"><span style="font-size:13px;color:var(--ink3);margin-right:4px">${esc(t.trDocs)}:</span>${o.docs.map(d=>`<span class="chip">${esc(d)}</span>`).join('')}</div>${o.cs?`<p class="fnote" style="margin-top:12px">${esc(t.trCar)}: ${esc(o.cs)}</p>`:''}${o.link&&/^https:\/\//.test(o.link)?`<a class="btn o" style="margin-top:14px" href="${esc(o.link)}" target="_blank" rel="noopener">${esc(t.trLink)}</a>`:''}`;}
 $('tform').addEventListener('submit',async e=>{e.preventDefault();const n=$('tn').value.trim().toUpperCase();if(!n)return;
  if(!FH_API||ORD[n]){showTrack(n);return;}
  $('tres').innerHTML=`<div class="empty">${esc(T[L].trWait)}</div>`;
@@ -1092,6 +1198,13 @@ const targets=document.querySelectorAll('.rv,.stg,.flow');
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target);}}),{threshold:.15,rootMargin:'0px 0px -8% 0px'}):null;
 targets.forEach(el=>io?io.observe(el):el.classList.add('in'));
 setTimeout(()=>{if(!io)targets.forEach(el=>el.classList.add('in'));},100);
+/* menú «Clientes» */
+{const c=$('cli'),b=c.querySelector('.cli-t'),set=o=>{c.classList.toggle('open',o);b.setAttribute('aria-expanded',o);};
+b.addEventListener('click',()=>set(!c.classList.contains('open')));
+document.addEventListener('click',e=>{if(!e.target.closest('#cli')||e.target.closest('.cli-m a'))set(false);});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&c.classList.contains('open')){set(false);b.focus();}});}
+/* sin conexión a datos reales, el panel enseña el pedido de ejemplo en vez de un cuadro vacío */
+if(!FH_API&&!lastTrack)showTrack('FH-DEMO-001');
 </script>
 </body>
 </html>
